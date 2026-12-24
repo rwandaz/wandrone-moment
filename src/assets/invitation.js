@@ -278,4 +278,42 @@
       }
     });
   }
+  // 8. Bilingual ID / EN quick toggle
+  const i18nDict = {
+    id: {
+      open: "Buka Undangan",
+      days: "Hari",
+      hours: "Jam",
+      minutes: "Menit",
+      seconds: "Detik",
+      coupleTitle: "Yang Berbahagia",
+      eventsTitle: "Rangkaian Acara",
+      eventsLead: "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.",
+      rsvpTitle: "RSVP & Ucapan",
+      rsvpLead: "Mohon konfirmasi kehadiran dan kirimkan doa terbaik untuk kami.",
+    },
+    en: {
+      open: "Open Invitation",
+      days: "Days",
+      hours: "Hours",
+      minutes: "Min",
+      seconds: "Sec",
+      coupleTitle: "The Happy Couple",
+      eventsTitle: "Event Schedule",
+      eventsLead: "It would be an honor and joy for us to have you join our celebration.",
+      rsvpTitle: "RSVP & Wishes",
+      rsvpLead: "Please confirm your attendance and share your warm wishes with us.",
+    },
+  };
+  const langBtns = document.querySelectorAll(".lang-btn");
+  langBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang === "en" ? "en" : "id";
+      langBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (i18nDict[lang][key]) el.textContent = i18nDict[lang][key];
+      });
+    });
+  });
 })();

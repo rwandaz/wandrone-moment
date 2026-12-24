@@ -7,6 +7,7 @@ then generates static HTML pages inside dist/ ready for Netlify.
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import html
 import json
 import shutil
@@ -177,6 +178,42 @@ def build_gift_section(gifts: list[dict]) -> str:
     )
 
 
+def build_calendar_button(client: dict) -> str:
+    iso = client.get("countdownIso", "")
+    if not iso:
+        return ""
+    try:
+        dt = datetime.fromisoformat(iso).astimezone(timezone.utc)
+    except ValueError:
+        return ""
+    end = dt + timedelta(hours=3)
+    dates = f"{dt.strftime('%Y%m%dT%H%M%SZ')}/{end.strftime('%Y%m%dT%H%M%SZ')}"
+    title = f"Undangan: {client.get('coupleShort', 'Acara')}"
+    events = client.get("events", [])
+    location = events[0].get("venue", "") if events else ""
+    url = (
+        "https://calendar.google.com/calendar/render?action=TEMPLATE"
+        f"&text={quote(title)}&dates={quote(dates)}&location={quote(location)}"
+    )
+    cal_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>'
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:1.1rem;">{cal_icon} Simpan ke Kalender</a>'
+
+
+def build_livestream_section(client: dict) -> str:
+    url = (client.get("liveStreamUrl") or "").strip()
+    if not url:
+        return ""
+    platform = client.get("liveStreamPlatform", "Live Streaming")
+    cam_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>'
+    return (
+        '<div class="event-card" style="margin-top:1.25rem;max-width:520px;margin-inline:auto;">'
+        f'<h3>{esc(platform)}</h3>'
+        '<p class="event-meta">Bagi keluarga dan sahabat yang berhalangan hadir langsung, dapat menyaksikan acara secara daring.</p>'
+        f'<a href="{esc(url)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="margin-top:0.85rem;">{cam_icon} Tonton Siaran Langsung</a>'
+        "</div>"
+    )
+
+
 def build_wishes_html(wishes: list[dict]) -> str:
     return "\n".join(
         '<article class="wish-item">'
@@ -341,6 +378,8 @@ def main() -> None:
                 "openingNote": esc(client.get("openingNote", "")),
                 "coupleHtml": build_couple_html(client),
                 "eventsHtml": build_events_html(client.get("events", [])),
+                "calendarBtn": build_calendar_button(client),
+                "liveStreamSection": build_livestream_section(client),
                 "storySection": build_story_section(client.get("story", [])),
                 "gallerySection": build_gallery_section(client.get("gallery", []), couple_short),
                 "giftSection": build_gift_section(client.get("gifts", [])),

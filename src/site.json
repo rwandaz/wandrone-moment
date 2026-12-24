@@ -1,7 +1,7 @@
 {
   "brandName": "WanDrone Moment",
-  "tagline": "Undangan Digital Elegan, Cepat Jadi & Mudah Disebar",
-  "description": "Undangan digital pernikahan, khitanan, dan acara spesial dari WanDrone. Tampilan mobile-first, ringan dibuka, lengkap dengan RSVP, amplop digital, nama tamu otomatis, dan opsi bundle dokumentasi.",
+  "tagline": "Satu Link Elegan untuk Setiap Momen Spesial",
+  "description": "Undangan digital dari WanDrone untuk pernikahan, lamaran, khitanan, aqiqah, ulang tahun, wisuda, hingga acara kantor. Preview gratis dulu, nama tamu tanpa batas, dan aktif selamanya.",
   "domain": "https://moment.wandrone.web.id",
   "whatsapp": "6285175009498",
   "instagram": "@wan.drone.plg",
@@ -13,12 +13,12 @@
       "badge": "",
       "highlight": false,
       "features": [
-        "1 pilihan tema siap pakai",
-        "Hitung mundur & Google Maps",
-        "Amplop digital (rek / e-wallet)",
-        "Galeri hingga 6 foto",
-        "1x revisi ringan",
-        "Aktif 6 bulan"
+        "1 pilihan tema dari 10 koleksi",
+        "Nama tamu personal tanpa batas (?to=)",
+        "Hitung mundur, Google Maps & Kalender",
+        "Amplop digital (rekening / e-wallet)",
+        "Galeri hingga 6 foto & 1x revisi",
+        "Masa aktif selamanya"
       ]
     },
     {
@@ -27,13 +27,13 @@
       "badge": "Paling Laris",
       "highlight": true,
       "features": [
-        "Bebas pilih semua tema",
-        "Nama tamu personal (?to=)",
-        "Form RSVP & ucapan tamu",
-        "Musik latar pilihan",
-        "Kisah cinta & galeri 12 foto",
-        "Alat generator link WhatsApp",
-        "2x revisi & aktif 1 tahun"
+        "Bebas pilih dari 10 tema unik",
+        "Nama tamu tanpa batas + generator WA",
+        "RSVP, ucapan & tombol simpan kalender",
+        "Musik latar pilihan & kisah cinta",
+        "Dukungan live streaming & bahasa ID/EN",
+        "Galeri 12 foto & 2x revisi",
+        "Masa aktif selamanya"
       ]
     },
     {
@@ -43,11 +43,11 @@
       "highlight": false,
       "features": [
         "Semua fitur paket Premium",
-        "Kustomisasi warna & nuansa",
-        "Opsi ucapan live (Google Sheets)",
+        "Kustomisasi warna & nuansa penuh",
+        "Opsi ucapan live (Supabase / Sheets)",
         "Prioritas pengerjaan 1x24 jam",
-        "3x revisi penuh",
-        "Cocok dibundle foto / video / drone"
+        "3x revisi & dukungan penuh",
+        "Siap bundle foto / video / drone WanDrone"
       ]
     }
   ]
