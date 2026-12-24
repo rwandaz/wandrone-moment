@@ -149,7 +149,226 @@ body[data-tpl="botanical-greenhouse"] .btn {
   }
 }
 
+/* =========================================================
+   COMPLETE INVITATION SECTIONS (STORY, GALLERY, GIFT, MUSIC)
+   FOR ALL 10 BESPOKE TEMPLATES
+   ========================================================= */
+.inv-section {
+  padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
+  border-top: 1px solid rgba(127, 127, 127, 0.22);
+}
+.inv-inner {
+  width: min(100%, 960px);
+  margin-inline: auto;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 140px;
+  margin: 0 auto 0.9rem;
+  opacity: 0.75;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.ornament-diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  line-height: 1.12;
+  font-weight: 600;
+}
+.section-lead {
+  max-width: 52ch;
+  margin: 0 auto 1.8rem;
+  font-size: 0.93rem;
+  opacity: 0.82;
+}
+
+/* Timeline / Kisah Cinta */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.1rem;
+  text-align: left;
+  margin-top: 1.5rem;
+}
+.timeline-item {
+  border: 1px solid rgba(127, 127, 127, 0.32);
+  padding: 1.25rem 1.35rem;
+  background: rgba(127, 127, 127, 0.05);
+}
+.timeline-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+.timeline-year::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.timeline-item h4 {
+  margin: 0.35rem 0 0.3rem;
+  font-size: 1.18rem;
+}
+.timeline-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.82;
+}
+
+/* Gallery Foto */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gallery-grid img:hover {
+  transform: scale(1.03);
+}
+@media (max-width: 720px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+}
+
+/* Amplop Digital / Rekening */
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.1rem;
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+}
+.gift-card {
+  border: 1px solid rgba(127, 127, 127, 0.38);
+  padding: 1.5rem 1.3rem;
+  background: rgba(127, 127, 127, 0.06);
+  text-align: center;
+}
+.gift-bank {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.gift-number {
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0.35rem 0 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.gift-owner {
+  font-size: 0.86rem;
+  opacity: 0.8;
+  margin: 0 0 1rem;
+}
+
+/* Template-native corner harmonies */
+body[data-tpl="songket-palembang"] .inv-section,
+body[data-tpl="minang-gadang"] .inv-section,
+body[data-tpl="cinema-reel"] .inv-section {
+  border-top-color: rgba(226, 184, 87, 0.25);
+}
+body[data-tpl="songket-palembang"] .gift-card,
+body[data-tpl="songket-palembang"] .timeline-item,
+body[data-tpl="minang-gadang"] .gift-card,
+body[data-tpl="minang-gadang"] .timeline-item {
+  border-color: rgba(226, 184, 87, 0.42);
+  background: rgba(18, 5, 8, 0.48);
+}
+body[data-tpl="songket-palembang"] .gallery-grid img,
+body[data-tpl="minang-gadang"] .gallery-grid img {
+  border-color: rgba(226, 184, 87, 0.45);
+  border-radius: 6px;
+}
+body[data-tpl="bali-resort"] .gift-card,
+body[data-tpl="bali-resort"] .timeline-item,
+body[data-tpl="botanical-greenhouse"] .gift-card,
+body[data-tpl="botanical-greenhouse"] .timeline-item,
+body[data-tpl="sunda-priangan"] .gift-card,
+body[data-tpl="sunda-priangan"] .timeline-item {
+  border-radius: 22px;
+}
+body[data-tpl="bali-resort"] .gallery-grid img,
+body[data-tpl="botanical-greenhouse"] .gallery-grid img,
+body[data-tpl="sunda-priangan"] .gallery-grid img {
+  border-radius: 20px;
+}
+body[data-tpl="wedding-gazette"] .gift-card,
+body[data-tpl="wedding-gazette"] .timeline-item,
+body[data-tpl="wedding-gazette"] .gallery-grid img {
+  border-radius: 0;
+  border-color: #151412;
+}
+body[data-tpl="wedding-gazette"] .gallery-grid img {
+  filter: grayscale(100%) contrast(1.06);
+}
+body[data-tpl="jawa-pendopo"] .gift-card,
+body[data-tpl="jawa-pendopo"] .timeline-item {
+  border-color: #8c6230;
+  border-radius: 4px;
+}
+body[data-tpl="songket-palembang"] .gallery-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Floating Music Button */
+.music-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  z-index: 120;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: rgba(20, 18, 16, 0.72);
+  color: #f6dfad;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.music-fab[hidden] { display: none; }
+.music-fab.is-playing { animation: spinFab 7s linear infinite; }
+@keyframes spinFab { to { transform: rotate(360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
-  .btn { transition: none; }
+  .btn, .gallery-grid img { transition: none; }
+  .music-fab.is-playing { animation: none; }
 }

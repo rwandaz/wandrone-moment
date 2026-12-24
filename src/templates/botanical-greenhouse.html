@@ -129,6 +129,11 @@
     {{liveStreamSection}}
   </section>
 
+
+  {{storySection}}
+  {{gallerySection}}
+  {{giftSection}}
+
   <section class="garden-sec" id="rsvp" style="padding-top:1rem;">
     <h2>RSVP &amp; Ucapan</h2>
     <form id="rsvp-form" class="oval-form" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
@@ -145,6 +150,10 @@
   <footer class="garden-sec" style="padding:2.5rem 1.5rem;font-size:0.84rem;color:#4c6652;">
     <a href="/" style="color:#2b4b33;font-weight:700;text-decoration:none;">{{brandName}}</a>
   </footer>
+  <audio id="bg-music" src="{{musicUrl}}" loop preload="none"></audio>
+  <button id="music-toggle" type="button" class="music-fab" aria-label="Putar musik" aria-pressed="false">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
   <div id="toast" class="toast" role="status"></div>
   <script src="/assets/invitation.js" defer></script>
   <script src="/assets/parallax.js" defer></script>

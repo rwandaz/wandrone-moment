@@ -122,6 +122,11 @@
     {{liveStreamSection}}
   </section>
 
+
+  {{storySection}}
+  {{gallerySection}}
+  {{giftSection}}
+
   <section class="porcelain" id="rsvp">
     <div class="porcelain-inner">
       <h2>RSVP &amp; Doa Restu</h2>
@@ -140,6 +145,10 @@
   <footer class="mist-sec" style="padding:2.5rem 1.5rem;font-size:0.84rem;color:#547087;">
     <a href="/" style="color:#244560;font-weight:700;text-decoration:none;">{{brandName}}</a>
   </footer>
+  <audio id="bg-music" src="{{musicUrl}}" loop preload="none"></audio>
+  <button id="music-toggle" type="button" class="music-fab" aria-label="Putar musik" aria-pressed="false">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
   <div id="toast" class="toast" role="status"></div>
   <script src="/assets/invitation.js" defer></script>
   <script src="/assets/parallax.js" defer></script>
