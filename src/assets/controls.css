@@ -1,0 +1,155 @@
+/* Shared Button, Icon & Indicator Polish for Bespoke Invitation Templates */
+.icon {
+  width: 1.05em;
+  height: 1.05em;
+  max-width: 20px;
+  max-height: 20px;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0.52rem 1.15rem;
+  font-size: 0.78rem;
+}
+
+/* Override calendar/maps buttons cleanly inside every bespoke template */
+.event-card .btn,
+.calendar-wrap .btn,
+a.btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+/* Ensure countdown numbers never shift or clip on narrow mobile screens */
+#countdown strong,
+[data-unit] {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+#countdown {
+  max-width: 100%;
+}
+
+/* Crisp scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  pointer-events: none;
+  background: rgba(127, 127, 127, 0.14);
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Consistent toast placement across desktop & mobile */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px);
+  max-width: min(92vw, 420px);
+  text-align: center;
+  z-index: 300;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Ensure form controls are crisp & aligned on mobile */
+form button[type="submit"] {
+  min-height: 46px;
+}
+form input,
+form select,
+form textarea {
+  font-size: max(16px, 0.94rem); /* Prevents iOS auto-zoom on focus! */
+}
+
+/* Template-specific button shapes & high-contrast harmony */
+body[data-tpl="songket-palembang"] .btn,
+body[data-tpl="minang-gadang"] .btn,
+body[data-tpl="jawa-pendopo"] .btn {
+  border-radius: 2px;
+}
+body[data-tpl="wedding-gazette"] .btn,
+body[data-tpl="cinema-reel"] .btn,
+body[data-tpl="korean-studio"] .btn,
+body[data-tpl="atelier-vogue"] .btn {
+  border-radius: 0px;
+}
+body[data-tpl="bali-resort"] .btn,
+body[data-tpl="sunda-priangan"] .btn,
+body[data-tpl="botanical-greenhouse"] .btn {
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .btn,
+  .btn-sm {
+    min-height: 42px;
+  }
+  .btn svg.icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .btn { transition: none; }
+}
