@@ -40,10 +40,11 @@
   </header>
 
   <main>
-    <!-- Layered Editorial Hero with Interactive Phone Stage -->
+    <!-- Layered Editorial Hero with Atmospheric Parallax Photo & Interactive Phone Stage -->
     <section class="lp-hero">
+      <img class="lp-hero-bg" src="/assets/photo-songket.jpg" data-parallax-bg="0.28" alt="" aria-hidden="true">
       <div class="container lp-hero-grid">
-        <div data-parallax="-0.08" data-parallax-mode="scroll">
+        <div data-parallax="-0.14" data-parallax-mode="scroll">
           <h1 class="lp-hero-title">Undangan digital dengan <em>karakter</em> yang berbeda.</h1>
           <p class="lp-hero-lead">{{description}} Setiap tema dirancang khusus untuk desktop dan mobile — dari adat daerah hingga sinematik modern.</p>
           <div class="lp-hero-actions">
@@ -61,24 +62,28 @@
         </div>
 
         <div class="stage" data-tilt-stage aria-label="Pratinjau tema interaktif">
-          <div class="stage-backdrop" data-parallax="0.14" data-parallax-mode="scroll" aria-hidden="true"></div>
-          <div class="phone-frame" data-parallax="0.06" data-parallax-mode="scroll">
+          <div class="stage-backdrop" data-parallax="0.26" data-parallax-mode="scroll" aria-hidden="true"></div>
+          <div class="phone-frame" data-parallax="0.12" data-parallax-mode="scroll">
             <div class="phone-screen">
-              <img id="stage-preview-img" data-parallax-scale="0.07" src="/assets/cover-songket.svg" alt="Pratinjau tema undangan WanDrone Moment">
+              <img id="stage-preview-img" data-parallax-scale="0.09" src="/assets/photo-songket.jpg" alt="Pratinjau tema undangan WanDrone Moment">
+              <div class="phone-screen-overlay" aria-hidden="true">
+                <small id="stage-preview-cat">Daerah &amp; Adat</small>
+                <strong id="stage-preview-title">Songket Palembang</strong>
+              </div>
               <a id="stage-preview-link" href="/demo-songket/?to=Nama+Tamu" class="phone-cta">Buka Demo Tema Ini</a>
             </div>
           </div>
           <div class="theme-pills" role="tablist" aria-label="Pilih pratinjau tema">
-            <button type="button" class="theme-pill is-active" data-preview="/assets/cover-songket.svg" data-href="/demo-songket/?to=Nama+Tamu">Songket</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-jawa.svg" data-href="/demo-jawa/?to=Nama+Tamu">Jawa</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-minang.svg" data-href="/demo-minang/?to=Nama+Tamu">Minang</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-bali.svg" data-href="/demo-bali/?to=Nama+Tamu">Bali</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-sunda.svg" data-href="/demo-sunda/?to=Nama+Tamu">Sunda</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-gazette.svg" data-href="/demo-gazette/?to=Nama+Tamu">Gazette</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-cinematic.svg" data-href="/demo-cinematic/?to=Nama+Tamu">Cinematic</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-korean.svg" data-href="/demo-korean/?to=Nama+Tamu">Seoul</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-ivory.svg" data-href="/demo-elegan/?to=Nama+Tamu">Ivory</button>
-            <button type="button" class="theme-pill" data-preview="/assets/cover-sage.svg" data-href="/demo-sage/?to=Nama+Tamu">Sage</button>
+            <button type="button" class="theme-pill is-active" data-preview="/assets/photo-songket.jpg" data-cat="Daerah & Adat" data-title="Songket Palembang" data-href="/demo-songket/?to=Nama+Tamu">Songket</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-jawa.jpg" data-cat="Daerah & Adat" data-title="Keraton Jawa" data-href="/demo-jawa/?to=Nama+Tamu">Jawa</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-minang.jpg" data-cat="Daerah & Adat" data-title="Ranah Minang" data-href="/demo-minang/?to=Nama+Tamu">Minang</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-bali.jpg" data-cat="Daerah & Adat" data-title="Lontar Bali" data-href="/demo-bali/?to=Nama+Tamu">Bali</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-sunda.jpg" data-cat="Daerah & Adat" data-title="Priangan Sunda" data-href="/demo-sunda/?to=Nama+Tamu">Sunda</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-gazette.jpg" data-cat="Modern & Editorial" data-title="Wedding Gazette" data-href="/demo-gazette/?to=Nama+Tamu">Gazette</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-cinematic.jpg" data-cat="Modern & Editorial" data-title="Dark Cinematic" data-href="/demo-cinematic/?to=Nama+Tamu">Cinematic</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-korean.jpg" data-cat="Modern & Editorial" data-title="Seoul Minimal" data-href="/demo-korean/?to=Nama+Tamu">Seoul</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-ivory.jpg" data-cat="Modern & Editorial" data-title="Atelier Ivory" data-href="/demo-elegan/?to=Nama+Tamu">Ivory</button>
+            <button type="button" class="theme-pill" data-preview="/assets/photo-sage.jpg" data-cat="Modern & Editorial" data-title="Botanical Sage" data-href="/demo-sage/?to=Nama+Tamu">Sage</button>
           </div>
         </div>
       </div>
@@ -268,6 +273,8 @@
     (function () {
       const img = document.getElementById("stage-preview-img");
       const link = document.getElementById("stage-preview-link");
+      const catEl = document.getElementById("stage-preview-cat");
+      const titleEl = document.getElementById("stage-preview-title");
       const pills = document.querySelectorAll(".theme-pill");
       pills.forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -277,6 +284,8 @@
           setTimeout(() => {
             img.src = pill.dataset.preview;
             link.href = pill.dataset.href;
+            if (catEl) catEl.textContent = pill.dataset.cat || "";
+            if (titleEl) titleEl.textContent = pill.dataset.title || "";
             img.style.opacity = "1";
           }, 140);
         });

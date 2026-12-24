@@ -12,8 +12,8 @@
   "monogram": "G&L",
   "eventDateLabel": "Sabtu, 22 Januari 2028",
   "countdownIso": "2028-01-22T09:00:00+08:00",
-  "coverImage": "/assets/cover-bali.svg",
-  "ogImage": "/assets/cover-bali.svg",
+  "coverImage": "/assets/photo-bali.jpg",
+  "ogImage": "/assets/photo-bali.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Ihaiva stam ma vi yaustam, visvam ayur vyasnutam — semoga kalian selalu bersama dalam keharmonisan sepanjang hayat.",
@@ -50,20 +50,40 @@
     }
   ],
   "story": [
-    { "year": "2024", "title": "Senja di Sanur", "text": "Satu percakapan panjang saat matahari terbenam membuka babak baru yang tak terlupakan." },
-    { "year": "2027", "title": "Menuju Pawiwahan", "text": "Didukung doa keluarga besar, kami bersiap memulai perjalanan baru bersama." }
+    {
+      "year": "2024",
+      "title": "Senja di Sanur",
+      "text": "Satu percakapan panjang saat matahari terbenam membuka babak baru yang tak terlupakan."
+    },
+    {
+      "year": "2027",
+      "title": "Menuju Pawiwahan",
+      "text": "Didukung doa keluarga besar, kami bersiap memulai perjalanan baru bersama."
+    }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-bali.jpg",
+    "/assets/photo-bali.jpg",
+    "/assets/photo-bali.jpg",
+    "/assets/photo-bali.jpg"
   ],
   "gifts": [
-    { "bank": "BCA", "number": "6110234567", "owner": "I Gede Putrawan" },
-    { "bank": "BPD Bali", "number": "01002345678", "owner": "Ni Luh Ayu Pertiwi" }
+    {
+      "bank": "BCA",
+      "number": "6110234567",
+      "owner": "I Gede Putrawan"
+    },
+    {
+      "bank": "BPD Bali",
+      "number": "01002345678",
+      "owner": "Ni Luh Ayu Pertiwi"
+    }
   ],
   "initialWishes": [
-    { "nama": "Komang & Partner", "kehadiran": "Hadir", "ucapan": "Rahajeng ngemargiang grahasta asrama Gede & Luh! Dumogi langgeng riwekasan." }
+    {
+      "nama": "Komang & Partner",
+      "kehadiran": "Hadir",
+      "ucapan": "Rahajeng ngemargiang grahasta asrama Gede & Luh! Dumogi langgeng riwekasan."
+    }
   ]
 }

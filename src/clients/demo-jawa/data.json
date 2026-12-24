@@ -12,8 +12,8 @@
   "monogram": "D&K",
   "eventDateLabel": "Minggu, 14 November 2027",
   "countdownIso": "2027-11-14T08:30:00+07:00",
-  "coverImage": "/assets/cover-jawa.svg",
-  "ogImage": "/assets/cover-jawa.svg",
+  "coverImage": "/assets/photo-jawa.jpg",
+  "ogImage": "/assets/photo-jawa.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Mugi tansah pinaringan berkah, tentrem, lan karaharjan salebeting mbangun bale wisma ingkang sakinah, mawaddah, warahmah.",
@@ -67,10 +67,10 @@
     }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-jawa.jpg",
+    "/assets/photo-jawa.jpg",
+    "/assets/photo-jawa.jpg",
+    "/assets/photo-jawa.jpg"
   ],
   "gifts": [
     {

@@ -12,8 +12,8 @@
   "monogram": "K&V",
   "eventDateLabel": "Minggu, 12 Maret 2028",
   "countdownIso": "2028-03-12T10:00:00+07:00",
-  "coverImage": "/assets/cover-gazette.svg",
-  "ogImage": "/assets/cover-gazette.svg",
+  "coverImage": "/assets/photo-gazette.jpg",
+  "ogImage": "/assets/photo-gazette.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Dari sekian banyak headline dalam hidup kami, hari ini adalah edisi paling berharga yang ingin kami bagikan bersama Anda.",
@@ -50,21 +50,45 @@
     }
   ],
   "story": [
-    { "year": "2022", "title": "Halaman Pertama", "text": "Keduanya bertemu sebagai rekan proyek majalah kampus yang tak sengaja punya selera kopi sama." },
-    { "year": "2025", "title": "Breaking News", "text": "Sebuah makan malam sederhana di tepi kota berubah menjadi momen lamaran." },
-    { "year": "2028", "title": "Edisi Utama", "text": "Hari di mana cerita mereka resmi ditulis bersama selamanya." }
+    {
+      "year": "2022",
+      "title": "Halaman Pertama",
+      "text": "Keduanya bertemu sebagai rekan proyek majalah kampus yang tak sengaja punya selera kopi sama."
+    },
+    {
+      "year": "2025",
+      "title": "Breaking News",
+      "text": "Sebuah makan malam sederhana di tepi kota berubah menjadi momen lamaran."
+    },
+    {
+      "year": "2028",
+      "title": "Edisi Utama",
+      "text": "Hari di mana cerita mereka resmi ditulis bersama selamanya."
+    }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-gazette.jpg",
+    "/assets/photo-gazette.jpg",
+    "/assets/photo-gazette.jpg",
+    "/assets/photo-gazette.jpg"
   ],
   "gifts": [
-    { "bank": "BCA", "number": "2240123456", "owner": "Kevin Wijaya" },
-    { "bank": "Mandiri", "number": "124001234567", "owner": "Vania Kusuma" }
+    {
+      "bank": "BCA",
+      "number": "2240123456",
+      "owner": "Kevin Wijaya"
+    },
+    {
+      "bank": "Mandiri",
+      "number": "124001234567",
+      "owner": "Vania Kusuma"
+    }
   ],
   "initialWishes": [
-    { "nama": "Clara & Ben", "kehadiran": "Hadir", "ucapan": "Konsep korannya keren banget! Happy wedding Kevin & Vania, cheers to forever!" }
+    {
+      "nama": "Clara & Ben",
+      "kehadiran": "Hadir",
+      "ucapan": "Konsep korannya keren banget! Happy wedding Kevin & Vania, cheers to forever!"
+    }
   ]
 }

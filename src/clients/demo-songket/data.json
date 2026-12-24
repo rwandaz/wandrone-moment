@@ -12,8 +12,8 @@
   "monogram": "B&I",
   "eventDateLabel": "Minggu, 10 Oktober 2027",
   "countdownIso": "2027-10-10T09:00:00+07:00",
-  "coverImage": "/assets/cover-songket.svg",
-  "ogImage": "/assets/cover-songket.svg",
+  "coverImage": "/assets/photo-songket.jpg",
+  "ogImage": "/assets/photo-songket.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.",
@@ -62,10 +62,10 @@
     }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-songket.jpg",
+    "/assets/photo-songket.jpg",
+    "/assets/photo-songket.jpg",
+    "/assets/photo-songket.jpg"
   ],
   "gifts": [
     {

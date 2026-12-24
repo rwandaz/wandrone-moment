@@ -12,8 +12,8 @@
   "monogram": "A&R",
   "eventDateLabel": "Selasa, 8 Februari 2028",
   "countdownIso": "2028-02-08T08:30:00+07:00",
-  "coverImage": "/assets/cover-sunda.svg",
-  "ogImage": "/assets/cover-sunda.svg",
+  "coverImage": "/assets/photo-sunda.jpg",
+  "ogImage": "/assets/photo-sunda.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Mugia rumah tangga anu bakal diwangun janten kulawargi anu sakinah, mawaddah, warahmah sarta pinuh ku kaberkahan.",
@@ -50,20 +50,40 @@
     }
   ],
   "story": [
-    { "year": "2023", "title": "Patepang di Bandung", "text": "Sore hujan di kafe kecil Dago menjadi awal dari cerita hangat kami berdua." },
-    { "year": "2027", "title": "Neundeun Omong & Lamaran", "text": "Keluarga kedua pihak berkumpul dengan penuh syukur merestui langkah kami." }
+    {
+      "year": "2023",
+      "title": "Patepang di Bandung",
+      "text": "Sore hujan di kafe kecil Dago menjadi awal dari cerita hangat kami berdua."
+    },
+    {
+      "year": "2027",
+      "title": "Neundeun Omong & Lamaran",
+      "text": "Keluarga kedua pihak berkumpul dengan penuh syukur merestui langkah kami."
+    }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-sunda.jpg",
+    "/assets/photo-sunda.jpg",
+    "/assets/photo-sunda.jpg",
+    "/assets/photo-sunda.jpg"
   ],
   "gifts": [
-    { "bank": "Bank BJB", "number": "001234567890", "owner": "Arif Hidayat" },
-    { "bank": "BCA", "number": "7770123456", "owner": "Rania Putri" }
+    {
+      "bank": "Bank BJB",
+      "number": "001234567890",
+      "owner": "Arif Hidayat"
+    },
+    {
+      "bank": "BCA",
+      "number": "7770123456",
+      "owner": "Rania Putri"
+    }
   ],
   "initialWishes": [
-    { "nama": "Teh Dini & Family", "kehadiran": "Hadir", "ucapan": "Wilujeng ngawangun rumah tangga Arif & Rania. Mugia langgeng salamina." }
+    {
+      "nama": "Teh Dini & Family",
+      "kehadiran": "Hadir",
+      "ucapan": "Wilujeng ngawangun rumah tangga Arif & Rania. Mugia langgeng salamina."
+    }
   ]
 }

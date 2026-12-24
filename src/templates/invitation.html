@@ -25,8 +25,10 @@
     <div class="ambient-line ambient-line--1" data-parallax="-0.2" data-parallax-mode="scroll"></div>
     <div class="ambient-line ambient-line--2" data-parallax="0.16" data-parallax-mode="scroll"></div>
   </div>
-  <!-- Cover Overlay -->
+  <!-- Cover Overlay with Full-Bleed Photograph -->
   <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <img class="cover-bg-photo" src="{{coverImage}}" alt="" aria-hidden="true">
+    <div class="cover-scrim" aria-hidden="true"></div>
     <div class="cover-card">
       <div class="cover-monogram" aria-hidden="true">{{monogram}}</div>
       <p class="cover-subtitle">{{subtitle}}</p>
@@ -67,13 +69,15 @@
     </aside>
 
     <main class="inv-shell">
-      <!-- Hero -->
+      <!-- Hero with Full-Bleed Scrubbed Photo Parallax -->
       <section class="inv-hero" id="sampul">
+        <img class="inv-hero-bg" src="{{coverImage}}" data-parallax-bg="0.34" alt="" aria-hidden="true">
+        <div class="inv-hero-scrim" aria-hidden="true"></div>
         <div class="inv-hero-inner">
-          <div class="hero-frame" data-parallax="0.1" data-parallax-mode="scroll">
-            <img src="{{coverImage}}" data-parallax-scale="0.09" alt="Sampul undangan {{coupleShort}}" fetchpriority="high">
+          <div class="hero-frame" data-parallax="0.16" data-parallax-mode="scroll">
+            <img src="{{coverImage}}" data-parallax-scale="0.1" alt="Sampul undangan {{coupleShort}}" fetchpriority="high">
           </div>
-          <div class="inv-hero-copy" data-parallax="-0.06" data-parallax-mode="scroll">
+          <div class="inv-hero-copy" data-parallax="-0.12" data-parallax-mode="scroll">
             <p class="cover-subtitle">{{subtitle}}</p>
             <h2 class="cover-title">{{coupleShort}}</h2>
             <p class="cover-date">{{eventDateLabel}}</p>
@@ -110,6 +114,13 @@
             {{coupleHtml}}
           </div>
         </div>
+      </section>
+
+      <!-- Full-Bleed Parallax Interlude Window -->
+      <section class="parallax-interlude" aria-label="Kutipan momen">
+        <img class="parallax-interlude-bg" src="{{coverImage}}" data-parallax-bg="0.38" alt="" aria-hidden="true">
+        <div class="parallax-interlude-scrim" aria-hidden="true"></div>
+        <p class="parallax-interlude-text" data-parallax="0.14">{{coupleShort}} — {{eventDateLabel}}</p>
       </section>
 
       <!-- Rangkaian Acara -->

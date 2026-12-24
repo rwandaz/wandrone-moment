@@ -12,8 +12,8 @@
   "monogram": "R&T",
   "eventDateLabel": "Sabtu, 18 September 2027",
   "countdownIso": "2027-09-18T09:00:00+07:00",
-  "coverImage": "/assets/cover-cinematic.svg",
-  "ogImage": "/assets/cover-cinematic.svg",
+  "coverImage": "/assets/photo-cinematic.jpg",
+  "ogImage": "/assets/photo-cinematic.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Cinta bukan hanya tentang menatap satu sama lain, melainkan melihat bersama ke arah tujuan yang sama.",
@@ -62,10 +62,10 @@
     }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-cinematic.jpg",
+    "/assets/photo-cinematic.jpg",
+    "/assets/photo-cinematic.jpg",
+    "/assets/photo-cinematic.jpg"
   ],
   "gifts": [
     {

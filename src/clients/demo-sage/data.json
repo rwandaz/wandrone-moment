@@ -12,8 +12,8 @@
   "monogram": "N&F",
   "eventDateLabel": "Minggu, 15 Agustus 2027",
   "countdownIso": "2027-08-15T09:00:00+07:00",
-  "coverImage": "/assets/cover-sage.svg",
-  "ogImage": "/assets/cover-sage.svg",
+  "coverImage": "/assets/photo-sage.jpg",
+  "ogImage": "/assets/photo-sage.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Semoga Allah memberkahi kalian berdua dalam kebaikan dan menghimpun kalian berdua dalam kebaikan.",
@@ -62,10 +62,10 @@
     }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-sage.jpg",
+    "/assets/photo-sage.jpg",
+    "/assets/photo-sage.jpg",
+    "/assets/photo-sage.jpg"
   ],
   "gifts": [
     {

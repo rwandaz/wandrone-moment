@@ -12,8 +12,8 @@
   "monogram": "H·S",
   "eventDateLabel": "Senin, 4 September 2028",
   "countdownIso": "2028-09-04T09:00:00+07:00",
-  "coverImage": "/assets/cover-korean.svg",
-  "ogImage": "/assets/cover-korean.svg",
+  "coverImage": "/assets/photo-korean.jpg",
+  "ogImage": "/assets/photo-korean.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Dalam kesederhanaan hari-hari biasa, kami menemukan rumah yang paling tenang di dalam diri satu sama lain.",
@@ -50,19 +50,35 @@
     }
   ],
   "story": [
-    { "year": "2025", "title": "Musim Gugur yang Singkat", "text": "Bertemu di pameran fotografi kecil di sudut kota." },
-    { "year": "2028", "title": "Langkah Baru", "text": "Merayakan cinta yang tenang bersama keluarga terdekat." }
+    {
+      "year": "2025",
+      "title": "Musim Gugur yang Singkat",
+      "text": "Bertemu di pameran fotografi kecil di sudut kota."
+    },
+    {
+      "year": "2028",
+      "title": "Langkah Baru",
+      "text": "Merayakan cinta yang tenang bersama keluarga terdekat."
+    }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-korean.jpg",
+    "/assets/photo-korean.jpg",
+    "/assets/photo-korean.jpg",
+    "/assets/photo-korean.jpg"
   ],
   "gifts": [
-    { "bank": "BCA", "number": "8810123456", "owner": "Satya Pramudya" }
+    {
+      "bank": "BCA",
+      "number": "8810123456",
+      "owner": "Satya Pramudya"
+    }
   ],
   "initialWishes": [
-    { "nama": "Mina & Leo", "kehadiran": "Hadir", "ucapan": "Sangat menenangkan & estetik sekali. Selamat berbahagia Hana & Satya!" }
+    {
+      "nama": "Mina & Leo",
+      "kehadiran": "Hadir",
+      "ucapan": "Sangat menenangkan & estetik sekali. Selamat berbahagia Hana & Satya!"
+    }
   ]
 }

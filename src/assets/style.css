@@ -1368,6 +1368,242 @@ body.theme-ranah-minang .lang-btn.is-active {
 }
 
 /* =========================================================
+   RICH PHOTOGRAPHIC COVERS, INTERLUDES & VISIBLE PARALLAX
+   ========================================================= */
+.cover-overlay {
+  overflow: hidden;
+}
+.cover-bg-photo {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: saturate(1.05);
+  z-index: 0;
+  pointer-events: none;
+}
+.cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 12, 10, 0.42), rgba(16, 12, 10, 0.72));
+  z-index: 1;
+  pointer-events: none;
+}
+.cover-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 253, 249, 0.92);
+  color: #221c17;
+  backdrop-filter: blur(12px);
+}
+.cover-card .cover-subtitle,
+.cover-card .cover-date,
+.cover-card .guest-box small {
+  color: #5b4e43;
+}
+.cover-card .guest-box {
+  background: rgba(244, 237, 226, 0.88);
+  border-color: rgba(156, 119, 60, 0.38);
+}
+body.theme-dark-cinematic .cover-card,
+body.theme-songket-maroon .cover-card,
+body.theme-ranah-minang .cover-card {
+  background: rgba(16, 14, 14, 0.82);
+  color: #f8f1e6;
+  border-color: var(--line-strong);
+}
+body.theme-dark-cinematic .cover-card .cover-subtitle,
+body.theme-dark-cinematic .cover-card .cover-date,
+body.theme-dark-cinematic .cover-card .guest-box small,
+body.theme-songket-maroon .cover-card .cover-subtitle,
+body.theme-songket-maroon .cover-card .cover-date,
+body.theme-songket-maroon .cover-card .guest-box small,
+body.theme-ranah-minang .cover-card .cover-subtitle,
+body.theme-ranah-minang .cover-card .cover-date,
+body.theme-ranah-minang .cover-card .guest-box small {
+  color: rgba(248, 241, 230, 0.78);
+}
+body.theme-dark-cinematic .cover-card .guest-box,
+body.theme-songket-maroon .cover-card .guest-box,
+body.theme-ranah-minang .cover-card .guest-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line-strong);
+}
+
+/* Full-bleed Scrubbed Parallax Hero */
+.inv-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 92dvh;
+}
+.inv-hero-bg {
+  position: absolute;
+  inset: -14% 0;
+  width: 100%;
+  height: 128%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.inv-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(16, 12, 10, 0.36) 0%, rgba(16, 12, 10, 0.68) 100%);
+  pointer-events: none;
+}
+.inv-hero-inner {
+  position: relative;
+  z-index: 2;
+  color: #fdf9f2;
+}
+.inv-hero-inner .cover-subtitle,
+.inv-hero-inner .cover-date {
+  color: rgba(253, 249, 242, 0.88);
+}
+.inv-hero-inner .cover-title {
+  color: #fffdf8;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.38);
+}
+.inv-hero-inner .countdown-item {
+  background: rgba(20, 16, 13, 0.56);
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+}
+.inv-hero-inner .countdown-item strong {
+  color: #f3d796;
+}
+.inv-hero-inner .countdown-item span {
+  color: rgba(253, 249, 242, 0.82);
+}
+.inv-hero-inner .btn-outline {
+  background: rgba(20, 16, 13, 0.45);
+  border-color: rgba(255, 255, 255, 0.52);
+  color: #fffdf8;
+  backdrop-filter: blur(8px);
+}
+.inv-hero-inner .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Mid-Page Full-Bleed Parallax Interlude Window */
+.parallax-interlude {
+  position: relative;
+  height: clamp(240px, 42vw, 390px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.parallax-interlude-bg {
+  position: absolute;
+  inset: -18% 0;
+  width: 100%;
+  height: 136%;
+  object-fit: cover;
+  z-index: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.parallax-interlude-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(16, 12, 10, 0.48), rgba(16, 12, 10, 0.62));
+  pointer-events: none;
+}
+.parallax-interlude-text {
+  position: relative;
+  z-index: 2;
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.65rem, 4vw, 2.75rem);
+  line-height: 1.22;
+  color: #fffdf8;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Showcase Photographic Cards Overlay */
+.showcase-art-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.8rem 1rem 0.95rem;
+  background: linear-gradient(180deg, transparent, rgba(12, 10, 8, 0.84));
+  color: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.showcase-art-caption small {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #edd097;
+  font-weight: 700;
+}
+.showcase-art-caption strong {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Landing Hero Atmospheric Parallax Background */
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+}
+.lp-hero-bg {
+  position: absolute;
+  inset: -12% 0;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  opacity: 0.18;
+  z-index: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.lp-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Phone Preview Screen Text Overlay for Photo Covers */
+.phone-screen-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 10, 8, 0.25) 0%, rgba(12, 10, 8, 0.15) 45%, rgba(12, 10, 8, 0.78) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem 1.1rem 4.3rem;
+  text-align: center;
+  color: #fffdf8;
+  pointer-events: none;
+}
+.phone-screen-overlay small {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f0d394;
+}
+.phone-screen-overlay strong {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1.05;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+/* =========================================================
    FULL PARALLAX SYSTEM & AMBIENT DEPTH PLANES
    ========================================================= */
 .scroll-progress {

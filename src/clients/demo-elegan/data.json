@@ -12,8 +12,8 @@
   "monogram": "R&A",
   "eventDateLabel": "Sabtu, 20 Juni 2027",
   "countdownIso": "2027-06-20T09:00:00+07:00",
-  "coverImage": "/assets/cover-ivory.svg",
-  "ogImage": "/assets/cover-ivory.svg",
+  "coverImage": "/assets/photo-ivory.jpg",
+  "ogImage": "/assets/photo-ivory.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.",
@@ -67,10 +67,10 @@
     }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-ivory.jpg",
+    "/assets/photo-ivory.jpg",
+    "/assets/photo-ivory.jpg",
+    "/assets/photo-ivory.jpg"
   ],
   "gifts": [
     {

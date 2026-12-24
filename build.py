@@ -256,12 +256,15 @@ def build_landing(site: dict, demos: list[dict]) -> None:
         cat_label = demo.get("category", "Modern")
         cat_slug = demo.get("categorySlug", "modern")
         demo_cards.append(
-            f'<article class="showcase-item" data-category="{esc(cat_slug)}" data-parallax="{"-0.035" if len(demo_cards) % 2 == 0 else "0.035"}" data-parallax-desktop-only="true">'
+            f'<article class="showcase-item" data-category="{esc(cat_slug)}" data-parallax="{"-0.08" if len(demo_cards) % 2 == 0 else "0.08"}" data-parallax-desktop-only="true">'
             f'<a class="showcase-art" href="/{esc(slug)}/?to=Nama+Tamu">'
-            f'<img src="{esc(demo.get("coverImage", "/assets/cover-ivory.svg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
+            f'<img src="{esc(demo.get("coverImage", "/assets/photo-ivory.jpg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
+            '<div class="showcase-art-caption">'
+            f'<small>{esc(cat_label)}</small>'
+            f'<strong>{esc(demo.get("coupleShort", slug))}</strong>'
+            "</div>"
             "</a>"
             '<div class="showcase-meta">'
-            f'<span class="showcase-cat">{esc(cat_label)}</span>'
             f'<h3>{esc(demo.get("themeLabel", slug))}</h3>'
             f'<p>{esc(demo.get("themeDescription", ""))}</p>'
             f'<a href="/{esc(slug)}/?to=Nama+Tamu" class="showcase-link">Buka Demo {arrow_icon}</a>'

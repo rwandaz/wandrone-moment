@@ -12,8 +12,8 @@
   "monogram": "F&N",
   "eventDateLabel": "Minggu, 5 Desember 2027",
   "countdownIso": "2027-12-05T09:00:00+07:00",
-  "coverImage": "/assets/cover-minang.svg",
-  "ogImage": "/assets/cover-minang.svg",
+  "coverImage": "/assets/photo-minang.jpg",
+  "ogImage": "/assets/photo-minang.jpg",
   "musicUrl": "",
   "googleSheetsUrl": "",
   "quoteText": "Adat basandi syarak, syarak basandi Kitabullah. Semoga pernikahan ini diberkahi ketentraman dan kemuliaan dunia akhirat.",
@@ -50,20 +50,40 @@
     }
   ],
   "story": [
-    { "year": "2023", "title": "Pertemuan di Rantau", "text": "Berawal dari silaturahmi perantau Minang yang hangat dan penuh canda." },
-    { "year": "2026", "title": "Manjapuik Marapulai", "text": "Keluarga kedua pihak sepakat melangkah dalam ikatan adat dan agama." }
+    {
+      "year": "2023",
+      "title": "Pertemuan di Rantau",
+      "text": "Berawal dari silaturahmi perantau Minang yang hangat dan penuh canda."
+    },
+    {
+      "year": "2026",
+      "title": "Manjapuik Marapulai",
+      "text": "Keluarga kedua pihak sepakat melangkah dalam ikatan adat dan agama."
+    }
   ],
   "gallery": [
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg",
-    "/assets/placeholder-gallery.svg"
+    "/assets/photo-minang.jpg",
+    "/assets/photo-minang.jpg",
+    "/assets/photo-minang.jpg",
+    "/assets/photo-minang.jpg"
   ],
   "gifts": [
-    { "bank": "BSI", "number": "7001234567", "owner": "Fadli Ramadhan" },
-    { "bank": "Bank Nagari", "number": "210012345678", "owner": "Nadira Aulia" }
+    {
+      "bank": "BSI",
+      "number": "7001234567",
+      "owner": "Fadli Ramadhan"
+    },
+    {
+      "bank": "Bank Nagari",
+      "number": "210012345678",
+      "owner": "Nadira Aulia"
+    }
   ],
   "initialWishes": [
-    { "nama": "Keluarga Bukittinggi", "kehadiran": "Hadir", "ucapan": "Salamaik menempuh hidup baru Fadli & Nadira. Samawa selalu sampai tuo." }
+    {
+      "nama": "Keluarga Bukittinggi",
+      "kehadiran": "Hadir",
+      "ucapan": "Salamaik menempuh hidup baru Fadli & Nadira. Samawa selalu sampai tuo."
+    }
   ]
 }
