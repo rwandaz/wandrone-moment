@@ -822,6 +822,50 @@ body.theme-keraton-jawa .btn { border-radius: 4px; }
   border: 1px solid var(--accent);
   background: var(--accent-soft);
 }
+.couple-medallion {
+  position: relative;
+  width: 148px;
+  height: 184px;
+  margin: 0 auto 1.2rem;
+  border-radius: 999px 999px 14px 14px;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+}
+.couple-medallion-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 12, 10, 0.32), rgba(16, 12, 10, 0.7));
+}
+.couple-medallion-initial {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3.6rem;
+  line-height: 1;
+  color: #fffdf8;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+.couple-medallion-role {
+  position: relative;
+  z-index: 2;
+  margin-top: 0.35rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f2d493;
+  font-weight: 700;
+}
+body.theme-wedding-gazette .couple-medallion { border-radius: 0px; }
+body.theme-dark-cinematic .couple-medallion { border-radius: 2px; }
+body.theme-korean-quiet .couple-medallion { border-radius: 2px; }
 .couple-name { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.1rem); margin: 0; color: var(--accent-strong); line-height: 1.12; }
 .couple-parents { color: var(--ink-muted); font-size: 0.88rem; margin: 0.5rem 0 0.7rem; }
 .couple-amp { font-family: var(--font-display); font-style: italic; font-size: 2.6rem; color: var(--accent); text-align: center; }

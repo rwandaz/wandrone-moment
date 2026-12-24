@@ -41,18 +41,32 @@ def render_template(template: str, context: dict[str, str]) -> str:
 
 
 def build_couple_html(client: dict) -> str:
-    def card(person: dict, speed: str) -> str:
+    cover = client.get("coverImage") or "/assets/photo-ivory.jpg"
+
+    def card(person: dict, speed: str, role_label: str) -> str:
+        full_name = person.get("fullName", "").strip()
+        initial = full_name[:1].upper() if full_name else "&"
         ig = person.get("instagram", "")
         ig_html = (
             f'<p style="margin:0;font-size:0.82rem;color:var(--accent-strong);font-weight:600;">{esc(ig)}</p>'
             if ig
             else ""
         )
-        photo = person.get("photo") or "/assets/placeholder-couple.svg"
+        photo = person.get("photo", "")
+        if photo and "placeholder-couple.svg" not in photo:
+            media_html = f'<img class="couple-avatar" src="{esc(photo)}" alt="{esc(full_name)}" loading="lazy">'
+        else:
+            media_html = (
+                f'<div class="couple-medallion" style="background-image:url(\'{esc(cover)}\')" role="img" aria-label="{esc(full_name)}">'
+                f'<span class="couple-medallion-scrim" aria-hidden="true"></span>'
+                f'<span class="couple-medallion-initial" aria-hidden="true">{esc(initial)}</span>'
+                f'<small class="couple-medallion-role" aria-hidden="true">{esc(role_label)}</small>'
+                '</div>'
+            )
         return (
             f'<article class="couple-card" data-parallax="{speed}" data-parallax-desktop-only="true">'
-            f'<img class="couple-avatar" src="{esc(photo)}" alt="{esc(person.get("fullName", ""))}" loading="lazy">'
-            f'<h3 class="couple-name">{esc(person.get("fullName", ""))}</h3>'
+            f"{media_html}"
+            f'<h3 class="couple-name">{esc(full_name)}</h3>'
             f'<p class="couple-parents">{esc(person.get("parents", ""))}</p>'
             f"{ig_html}"
             "</article>"
@@ -60,7 +74,7 @@ def build_couple_html(client: dict) -> str:
 
     groom = client.get("groom", {})
     bride = client.get("bride", {})
-    return f'{card(groom, "-0.05")}<div class="couple-amp" aria-hidden="true">&amp;</div>{card(bride, "0.05")}'
+    return f'{card(groom, "-0.05", "Mempelai Pria")}<div class="couple-amp" aria-hidden="true">&amp;</div>{card(bride, "0.05", "Mempelai Wanita")}'
 
 
 def build_events_html(events: list[dict]) -> str:
