@@ -1,0 +1,54 @@
+{
+  "brandName": "WanDrone Moment",
+  "tagline": "Undangan Digital Elegan, Cepat Jadi & Mudah Disebar",
+  "description": "Undangan digital pernikahan, khitanan, dan acara spesial dari WanDrone. Tampilan mobile-first, ringan dibuka, lengkap dengan RSVP, amplop digital, nama tamu otomatis, dan opsi bundle dokumentasi.",
+  "domain": "https://moment.wandrone.web.id",
+  "whatsapp": "6285175009498",
+  "instagram": "@wan.drone.plg",
+  "city": "Palembang",
+  "packages": [
+    {
+      "name": "Basic",
+      "price": "Rp69.000",
+      "badge": "",
+      "highlight": false,
+      "features": [
+        "1 pilihan tema siap pakai",
+        "Hitung mundur & Google Maps",
+        "Amplop digital (rek / e-wallet)",
+        "Galeri hingga 6 foto",
+        "1x revisi ringan",
+        "Aktif 6 bulan"
+      ]
+    },
+    {
+      "name": "Premium",
+      "price": "Rp129.000",
+      "badge": "Paling Laris",
+      "highlight": true,
+      "features": [
+        "Bebas pilih semua tema",
+        "Nama tamu personal (?to=)",
+        "Form RSVP & ucapan tamu",
+        "Musik latar pilihan",
+        "Kisah cinta & galeri 12 foto",
+        "Alat generator link WhatsApp",
+        "2x revisi & aktif 1 tahun"
+      ]
+    },
+    {
+      "name": "Eksklusif",
+      "price": "Rp249.000",
+      "badge": "Bundle Ready",
+      "highlight": false,
+      "features": [
+        "Semua fitur paket Premium",
+        "Kustomisasi warna & nuansa",
+        "Opsi ucapan live (Google Sheets)",
+        "Prioritas pengerjaan 1x24 jam",
+        "3x revisi penuh",
+        "Cocok dibundle foto / video / drone"
+      ]
+    }
+  ]
+}

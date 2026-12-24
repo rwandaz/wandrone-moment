@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator Link Undangan WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="container" style="padding:2.5rem 0 4rem;max-width:720px;">
+    <a href="/" style="color:var(--accent-dark);font-weight:600;font-size:0.9rem;">← Kembali ke Beranda</a>
+    <h1 class="section-title" style="margin-top:0.8rem;">Generator Link Tamu WhatsApp</h1>
+    <p class="section-lead" style="margin-inline:0;max-width:60ch;">Masukkan link undangan dan daftar nama tamu (1 nama per baris). Setiap nama otomatis menjadi link personal <code>?to=</code> siap salin atau kirim via WhatsApp.</p>
+
+    <div class="rsvp-form" style="margin-bottom:1.5rem;">
+      <div class="field">
+        <label for="base-url">Link Undangan Utama</label>
+        <input id="base-url" type="url" placeholder="https://domainanda.com/demo-elegan">
+      </div>
+      <div class="field">
+        <label for="couple-label">Nama Acara / Mempelai</label>
+        <input id="couple-label" type="text" placeholder="Raka & Aulia" value="Raka & Aulia">
+      </div>
+      <div class="field">
+        <label for="guest-list">Daftar Nama Tamu (1 nama per baris)</label>
+        <textarea id="guest-list" rows="5" placeholder="Budi Santoso&#10;Ibu Sari & Keluarga&#10;Tim Kantor"></textarea>
+      </div>
+      <div class="field">
+        <label for="msg-template">Template Pesan WhatsApp (gunakan {nama}, {acara}, {link})</label>
+        <textarea id="msg-template" rows="6">Assalamu’alaikum Wr. Wb.
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *{nama}* untuk hadir di acara pernikahan kami *{acara}*.
+
+Info lengkap & konfirmasi kehadiran:
+{link}
+
+Merupakan kebahagiaan bagi kami apabila berkenan hadir dan memberikan doa restu.
+Terima kasih.</textarea>
+      </div>
+      <button id="generate-btn" type="button" class="btn btn-primary">Generate Daftar Link</button>
+    </div>
+
+    <div id="results" style="display:grid;gap:0.8rem;"></div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const baseUrlInput = document.getElementById("base-url");
+      baseUrlInput.value = window.location.origin + "/demo-elegan";
+
+      const coupleInput = document.getElementById("couple-label");
+      const listInput = document.getElementById("guest-list");
+      const tplInput = document.getElementById("msg-template");
+      const resultsEl = document.getElementById("results");
+      const toastEl = document.getElementById("toast");
+      let t = null;
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(t);
+        t = setTimeout(() => toastEl.classList.remove("is-show"), 2200);
+      }
+
+      document.getElementById("generate-btn").addEventListener("click", () => {
+        const base = baseUrlInput.value.trim().replace(/\/$/, "");
+        const acara = coupleInput.value.trim() || "Kami";
+        const tpl = tplInput.value;
+        const names = listInput.value.split("\n").map((s) => s.trim()).filter(Boolean);
+
+        resultsEl.innerHTML = "";
+        if (!base || names.length === 0) {
+          toast("Isi link undangan & minimal 1 nama tamu.");
+          return;
+        }
+
+        names.forEach((nama) => {
+          const link = base + (base.includes("?") ? "&" : "?") + "to=" + encodeURIComponent(nama).replace(/%20/g, "+");
+          const message = tpl
+            .replaceAll("{nama}", nama)
+            .replaceAll("{acara}", acara)
+            .replaceAll("{link}", link);
+
+          const card = document.createElement("div");
+          card.className = "lp-card";
+          card.style.padding = "1.1rem";
+
+          const title = document.createElement("strong");
+          title.textContent = nama;
+
+          const urlP = document.createElement("small");
+          urlP.style.cssText = "display:block;color:var(--text-muted);word-break:break-all;margin:0.25rem 0 0.75rem;";
+          urlP.textContent = link;
+
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex;flex-wrap:wrap;gap:0.5rem;";
+
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "btn btn-outline btn-sm";
+          copyBtn.textContent = "Salin Pesan";
+          copyBtn.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(message);
+            toast("Pesan untuk " + nama + " disalin!");
+          });
+
+          const waBtn = document.createElement("a");
+          waBtn.className = "btn btn-primary btn-sm";
+          waBtn.target = "_blank";
+          waBtn.rel = "noopener";
+          waBtn.href = "https://wa.me/?text=" + encodeURIComponent(message);
+          waBtn.textContent = "Kirim WA";
+
+          row.appendChild(copyBtn);
+          row.appendChild(waBtn);
+          card.appendChild(title);
+          card.appendChild(urlP);
+          card.appendChild(row);
+          resultsEl.appendChild(card);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

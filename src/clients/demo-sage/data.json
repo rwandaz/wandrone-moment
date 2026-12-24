@@ -1,0 +1,81 @@
+{
+  "slug": "demo-sage",
+  "theme": "modern-sage",
+  "themeLabel": "Modern Botanical Sage",
+  "themeDescription": "Gaya minimalis modern bernuansa hijau sage yang sejuk, segar, dan estetik.",
+  "isDemo": true,
+  "subtitle": "Walimatul Ursy",
+  "coupleShort": "Nadia & Fajar",
+  "monogram": "N&F",
+  "eventDateLabel": "Minggu, 15 Agustus 2027",
+  "countdownIso": "2027-08-15T09:00:00+07:00",
+  "coverImage": "/assets/placeholder-cover.svg",
+  "ogImage": "/assets/placeholder-cover.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Semoga Allah memberkahi kalian berdua dalam kebaikan dan menghimpun kalian berdua dalam kebaikan.",
+  "quoteSource": "Doa Pernikahan",
+  "openingNote": "Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada acara pernikahan kami:",
+  "groom": {
+    "fullName": "Fajar Nugroho, S.T",
+    "parents": "Putra dari Bapak Joko Santoso & Ibu Dewi Kusuma",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@fajarnugroho"
+  },
+  "bride": {
+    "fullName": "Nadia Safitri, S.E",
+    "parents": "Putri dari Bapak Budi Hartono & Ibu Rina Marlina",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@nadiasafitri"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "Minggu, 15 Agustus 2027",
+      "time": "08.30 – 10.00 WIB",
+      "venue": "Paviliun Taman Contoh",
+      "address": "Jl. Anggrek No. 45, Bandung",
+      "mapsUrl": "https://maps.google.com/?q=Bandung"
+    },
+    {
+      "title": "Resepsi Siang",
+      "date": "Minggu, 15 Agustus 2027",
+      "time": "11.00 – 14.30 WIB",
+      "venue": "Paviliun Taman Contoh",
+      "address": "Jl. Anggrek No. 45, Bandung",
+      "mapsUrl": "https://maps.google.com/?q=Bandung"
+    }
+  ],
+  "story": [
+    {
+      "year": "2024",
+      "title": "Kenalan di Kampus",
+      "text": "Bertemu di acara seminar dan mulai sering bertukar cerita tentang mimpi masa depan."
+    },
+    {
+      "year": "2026",
+      "title": "Khutbah & Khitbah",
+      "text": "Keluarga kedua belah pihak bertemu dalam suasana hangat dan penuh syukur."
+    }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    {
+      "bank": "BRI",
+      "number": "112233445566",
+      "owner": "Fajar Nugroho"
+    }
+  ],
+  "initialWishes": [
+    {
+      "nama": "Siti Aisyah",
+      "kehadiran": "Hadir",
+      "ucapan": "Barakallahu lakuma wa baraka ‘alaikuma! Lancar sampai hari H ya Nadia & Fajar."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "demo-songket",
+  "theme": "songket-maroon",
+  "themeLabel": "Songket Maroon Palembang",
+  "themeDescription": "Nuansa maroon dan emas klasik khas budaya Palembang yang mewah dan berwibawa.",
+  "isDemo": true,
+  "subtitle": "Walimatul Ursy",
+  "coupleShort": "Bayu & Indah",
+  "monogram": "B&I",
+  "eventDateLabel": "Minggu, 10 Oktober 2027",
+  "countdownIso": "2027-10-10T09:00:00+07:00",
+  "coverImage": "/assets/placeholder-cover.svg",
+  "ogImage": "/assets/placeholder-cover.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.",
+  "quoteSource": "QS. Ar-Rum: 21",
+  "openingNote": "Dengan memohon rahmat dan ridho Allah SWT, serta menjunjung tinggi adat dan restu keluarga besar, kami mengundang Bapak/Ibu/Saudara/i:",
+  "groom": {
+    "fullName": "Bayu Saputra, S.H",
+    "parents": "Putra dari Bapak H. Rahman & Ibu Hj. Aminah",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@bayusaputra"
+  },
+  "bride": {
+    "fullName": "Indah Permata, S.Farm",
+    "parents": "Putri dari Bapak H. Iskandar & Ibu Hj. Fatimah",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@indahpermata"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "Minggu, 10 Oktober 2027",
+      "time": "08.00 – 10.00 WIB",
+      "venue": "Masjid Contoh Palembang",
+      "address": "Ilir Barat I, Kota Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    },
+    {
+      "title": "Resepsi Adat",
+      "date": "Minggu, 10 Oktober 2027",
+      "time": "11.00 – 15.00 WIB",
+      "venue": "Gedung Adat Palembang",
+      "address": "Jl. Demang Lebar Daun, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [
+    {
+      "year": "2024",
+      "title": "Ta’aruf & Pertemuan",
+      "text": "Dipertemukan melalui silaturahmi keluarga besar di Palembang."
+    },
+    {
+      "year": "2026",
+      "title": "Lamaran",
+      "text": "Alhamdulillah kedua keluarga menyepakati hari bahagia kami."
+    }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    {
+      "bank": "BSI",
+      "number": "7123456789",
+      "owner": "Bayu Saputra"
+    },
+    {
+      "bank": "Bank Sumsel Babel",
+      "number": "1401234567",
+      "owner": "Indah Permata"
+    }
+  ],
+  "initialWishes": [
+    {
+      "nama": "Keluarga Besar Palembang",
+      "kehadiran": "Hadir",
+      "ucapan": "Selamat berbahagia Bayu & Indah, semoga sakinah mawaddah warahmah dunia akhirat."
+    }
+  ]
+}

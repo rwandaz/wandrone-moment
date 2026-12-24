@@ -1,0 +1,81 @@
+{
+  "slug": "demo-cinematic",
+  "theme": "dark-cinematic",
+  "themeLabel": "Dark Cinematic Gold",
+  "themeDescription": "Tampilan malam elegan ala sinema modern dengan aksen emas hangat — ciri khas WanDrone.",
+  "isDemo": true,
+  "subtitle": "The Wedding of",
+  "coupleShort": "Rizal & Tari",
+  "monogram": "R&T",
+  "eventDateLabel": "Sabtu, 18 September 2027",
+  "countdownIso": "2027-09-18T09:00:00+07:00",
+  "coverImage": "/assets/placeholder-cover.svg",
+  "ogImage": "/assets/placeholder-cover.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Cinta bukan hanya tentang menatap satu sama lain, melainkan melihat bersama ke arah tujuan yang sama.",
+  "quoteSource": "Doa & Harapan",
+  "openingNote": "Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir menyaksikan dan merayakan hari bahagia kami:",
+  "groom": {
+    "fullName": "Rizal Mahendra, S.T",
+    "parents": "Putra dari Bapak Surya Pratama & Ibu Lina Marlina",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@rizalmahendra"
+  },
+  "bride": {
+    "fullName": "Tari Anggraini, S.Ds",
+    "parents": "Putri dari Bapak Dedi Kurniawan & Ibu Maya Sari",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@tarianggraini"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "Sabtu, 18 September 2027",
+      "time": "08.00 – 10.00 WIB",
+      "venue": "Sky Lounge Palembang",
+      "address": "Jl. Kapten A. Rivai, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    },
+    {
+      "title": "Resepsi Malam",
+      "date": "Sabtu, 18 September 2027",
+      "time": "19.00 – 21.30 WIB",
+      "venue": "Ballroom Hotel Contoh",
+      "address": "Jl. Sudirman No. 88, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [
+    {
+      "year": "2023",
+      "title": "Satu Frame",
+      "text": "Bertemu di sebuah proyek dokumentasi kota yang ternyata membuka cerita panjang kami."
+    },
+    {
+      "year": "2026",
+      "title": "Menuju Halal",
+      "text": "Memutuskan melangkah bersama dengan restu penuh dari kedua keluarga."
+    }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    {
+      "bank": "BCA",
+      "number": "5566778899",
+      "owner": "Rizal Mahendra"
+    }
+  ],
+  "initialWishes": [
+    {
+      "nama": "Andi & Rekan",
+      "kehadiran": "Hadir",
+      "ucapan": "Keren banget undangannya! Selamat untuk Rizal & Tari, semoga langgeng selalu."
+    }
+  ]
+}

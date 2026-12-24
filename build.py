@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Zero-dependency static builder for Karsa Undangan.
+
+Reads src/site.json and every src/clients/<slug>/data.json,
+then generates static HTML pages inside dist/ ready for Netlify.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import shutil
+from pathlib import Path
+from urllib.parse import quote, urlparse
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+DIST = ROOT / "dist"
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value or ""), quote=True)
+
+
+def abs_url(domain: str, path: str) -> str:
+    if not path:
+        return ""
+    if path.startswith(("http://", "https://")):
+        return path
+    base = domain.rstrip("/")
+    rel = path if path.startswith("/") else f"/{path}"
+    return f"{base}{rel}"
+
+
+def render_template(template: str, context: dict[str, str]) -> str:
+    output = template
+    for key, value in context.items():
+        output = output.replace(f"{{{{{key}}}}}", value)
+    return output
+
+
+def build_couple_html(client: dict) -> str:
+    def card(person: dict) -> str:
+        ig = person.get("instagram", "")
+        ig_html = (
+            f'<p style="margin:0;font-size:0.82rem;color:var(--accent-dark);font-weight:600;">{esc(ig)}</p>'
+            if ig
+            else ""
+        )
+        photo = person.get("photo") or "/assets/placeholder-couple.svg"
+        return (
+            '<article class="couple-card">'
+            f'<img class="couple-avatar" src="{esc(photo)}" alt="{esc(person.get("fullName", ""))}" loading="lazy">'
+            f'<h3 class="couple-name">{esc(person.get("fullName", ""))}</h3>'
+            f'<p class="couple-parents">{esc(person.get("parents", ""))}</p>'
+            f"{ig_html}"
+            "</article>"
+        )
+
+    groom = client.get("groom", {})
+    bride = client.get("bride", {})
+    return f'{card(groom)}<div class="couple-amp" aria-hidden="true">&amp;</div>{card(bride)}'
+
+
+def build_events_html(events: list[dict]) -> str:
+    parts = []
+    for ev in events:
+        maps_url = ev.get("mapsUrl", "")
+        maps_btn = (
+            f'<a href="{esc(maps_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:0.85rem;">Buka Google Maps</a>'
+            if maps_url
+            else ""
+        )
+        parts.append(
+            '<article class="event-card">'
+            f'<h3>{esc(ev.get("title", ""))}</h3>'
+            f'<p class="event-meta"><strong>{esc(ev.get("date", ""))}</strong></p>'
+            f'<p class="event-meta">{esc(ev.get("time", ""))}</p>'
+            f'<p class="event-meta" style="margin-top:0.65rem;color:var(--text);font-weight:600;">{esc(ev.get("venue", ""))}</p>'
+            f'<p class="event-meta">{esc(ev.get("address", ""))}</p>'
+            f"{maps_btn}"
+            "</article>"
+        )
+    return "\n".join(parts)
+
+
+def build_story_section(story: list[dict]) -> str:
+    if not story:
+        return ""
+    items = "\n".join(
+        '<article class="timeline-item">'
+        f'<small>{esc(item.get("year", ""))}</small>'
+        f'<h4>{esc(item.get("title", ""))}</h4>'
+        f'<p>{esc(item.get("text", ""))}</p>'
+        "</article>"
+        for item in story
+    )
+    return (
+        '<section class="inv-section reveal">'
+        '<span class="eyebrow">Perjalanan</span>'
+        '<h2 class="section-title">Kisah Kami</h2>'
+        f'<div class="timeline">{items}</div>'
+        "</section>"
+    )
+
+
+def build_gallery_section(gallery: list[str], couple_short: str) -> str:
+    if not gallery:
+        return ""
+    imgs = "\n".join(
+        f'<img src="{esc(src)}" alt="Galeri {esc(couple_short)}" loading="lazy">'
+        for src in gallery
+    )
+    return (
+        '<section class="inv-section inv-section--alt reveal">'
+        '<span class="eyebrow">Momen</span>'
+        '<h2 class="section-title">Galeri Foto</h2>'
+        f'<div class="gallery-grid">{imgs}</div>'
+        "</section>"
+    )
+
+
+def build_gift_section(gifts: list[dict]) -> str:
+    if not gifts:
+        return ""
+    cards = "\n".join(
+        '<article class="gift-card">'
+        f'<div class="gift-bank">{esc(g.get("bank", ""))}</div>'
+        f'<div class="gift-number">{esc(g.get("number", ""))}</div>'
+        f'<p class="gift-owner">a.n. {esc(g.get("owner", ""))}</p>'
+        f'<button type="button" class="btn btn-outline btn-sm" data-copy="{esc(g.get("number", ""))}">Salin Nomor</button>'
+        "</article>"
+        for g in gifts
+    )
+    return (
+        '<section class="inv-section reveal">'
+        '<span class="eyebrow">Tanda Kasih</span>'
+        '<h2 class="section-title">Amplop Digital</h2>'
+        '<p class="section-lead">Doa restu Anda merupakan karunia terindah bagi kami. Jika berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>'
+        f"{cards}"
+        "</section>"
+    )
+
+
+def build_wishes_html(wishes: list[dict]) -> str:
+    return "\n".join(
+        '<article class="wish-item">'
+        '<div class="wish-head">'
+        f'<strong>{esc(w.get("nama", "Tamu"))}</strong>'
+        f'<span class="wish-badge">{esc(w.get("kehadiran", "Hadir"))}</span>'
+        "</div>"
+        f'<p>{esc(w.get("ucapan", ""))}</p>'
+        "</article>"
+        for w in wishes
+    )
+
+
+def build_landing(site: dict, demos: list[dict]) -> None:
+    template = (SRC / "landing.html").read_text(encoding="utf-8")
+    wa_text = f"Halo {site['brandName']}, saya mau tanya paket undangan digital."
+    wa_url = f"https://wa.me/{site['whatsapp']}?text={quote(wa_text)}"
+
+    demo_cards = []
+    for demo in demos:
+        slug = demo["slug"]
+        demo_cards.append(
+            '<article class="lp-card">'
+            '<div class="demo-thumb">'
+            f'<img src="{esc(demo.get("coverImage", "/assets/placeholder-cover.svg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
+            "</div>"
+            f'<span class="eyebrow">{esc(demo.get("subtitle", "Undangan"))}</span>'
+            f'<h3 style="margin:0.3rem 0 0.45rem;">{esc(demo.get("themeLabel", slug))}</h3>'
+            f'<p style="margin:0 0 1.2rem;color:var(--text-muted);font-size:0.9rem;flex:1;">{esc(demo.get("themeDescription", ""))}</p>'
+            f'<a href="/{esc(slug)}/?to=Nama+Tamu" class="btn btn-outline btn-sm">Buka Demo</a>'
+            "</article>"
+        )
+
+    pkg_cards = []
+    for pkg in site.get("packages", []):
+        highlight = " lp-card--highlight" if pkg.get("highlight") else ""
+        badge = f'<span class="lp-badge">{esc(pkg["badge"])}</span>' if pkg.get("badge") else ""
+        features = "\n".join(f"<li>{esc(f)}</li>" for f in pkg.get("features", []))
+        msg = f"Halo {site['brandName']}, saya tertarik paket *{pkg['name']}* ({pkg['price']})."
+        order_url = f"https://wa.me/{site['whatsapp']}?text={quote(msg)}"
+        btn_cls = "btn btn-primary" if pkg.get("highlight") else "btn btn-outline"
+        pkg_cards.append(
+            f'<article class="lp-card{highlight}">'
+            f"{badge}"
+            f'<h3 style="margin:0;">{esc(pkg.get("name", ""))}</h3>'
+            f'<div class="lp-price">{esc(pkg.get("price", ""))}</div>'
+            f'<ul class="lp-list">{features}</ul>'
+            f'<a href="{esc(order_url)}" target="_blank" rel="noopener" class="{btn_cls}" style="width:100%;">Pilih {esc(pkg.get("name", ""))}</a>'
+            "</article>"
+        )
+
+    html_out = render_template(
+        template,
+        {
+            "brandName": esc(site["brandName"]),
+            "tagline": esc(site["tagline"]),
+            "description": esc(site["description"]),
+            "domain": esc(site["domain"].rstrip("/")),
+            "instagram": esc(site["instagram"]),
+            "city": esc(site["city"]),
+            "waOrderUrl": esc(wa_url),
+            "demosHtml": "\n".join(demo_cards),
+            "packagesHtml": "\n".join(pkg_cards),
+        },
+    )
+    (DIST / "index.html").write_text(html_out, encoding="utf-8")
+
+
+def main() -> None:
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir(parents=True)
+
+    # Copy shared assets
+    shutil.copytree(SRC / "assets", DIST / "assets")
+
+    # Copy tools (e.g., WhatsApp link generator)
+    tools_src = ROOT / "tools"
+    if tools_src.exists():
+        shutil.copytree(tools_src, DIST / "tools")
+
+    site = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
+    inv_template = (SRC / "templates" / "invitation.html").read_text(encoding="utf-8")
+    domain = site.get("domain", "https://domainanda.com").rstrip("/")
+
+    demos: list[dict] = []
+    client_count = 0
+
+    for data_file in sorted((SRC / "clients").glob("*/data.json")):
+        client_dir = data_file.parent
+        client = json.loads(data_file.read_text(encoding="utf-8"))
+        slug = client.get("slug") or client_dir.name
+        out_dir = DIST / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        # Copy optional per-client media (photos / audio)
+        for item in client_dir.iterdir():
+            if item.name != "data.json":
+                dest = out_dir / item.name
+                if item.is_dir():
+                    shutil.copytree(item, dest)
+                else:
+                    shutil.copy2(item, dest)
+
+        couple_short = client.get("coupleShort", slug)
+        page_title = f"Undangan Pernikahan — {couple_short}"
+        meta_desc = f"{client.get('subtitle', 'The Wedding of')} {couple_short} | {client.get('eventDateLabel', '')}"
+        og_image = abs_url(domain, client.get("ogImage") or client.get("coverImage") or "/assets/placeholder-cover.svg")
+        canonical = f"{domain}/{slug}/"
+
+        is_demo = bool(client.get("isDemo"))
+        robots_meta = "" if is_demo else '<meta name="robots" content="noindex, nofollow">'
+
+        rendered = render_template(
+            inv_template,
+            {
+                "robotsMeta": robots_meta,
+                "pageTitle": esc(page_title),
+                "metaDescription": esc(meta_desc),
+                "ogImage": esc(og_image),
+                "canonicalUrl": esc(canonical),
+                "theme": esc(client.get("theme", "elegan-ivory")),
+                "monogram": esc(client.get("monogram", "&")),
+                "subtitle": esc(client.get("subtitle", "The Wedding of")),
+                "coupleShort": esc(couple_short),
+                "eventDateLabel": esc(client.get("eventDateLabel", "")),
+                "countdownIso": esc(client.get("countdownIso", "")),
+                "coverImage": esc(client.get("coverImage") or "/assets/placeholder-cover.svg"),
+                "musicUrl": esc(client.get("musicUrl", "")),
+                "quoteText": esc(client.get("quoteText", "")),
+                "quoteSource": esc(client.get("quoteSource", "")),
+                "openingNote": esc(client.get("openingNote", "")),
+                "coupleHtml": build_couple_html(client),
+                "eventsHtml": build_events_html(client.get("events", [])),
+                "storySection": build_story_section(client.get("story", [])),
+                "gallerySection": build_gallery_section(client.get("gallery", []), couple_short),
+                "giftSection": build_gift_section(client.get("gifts", [])),
+                "googleSheetsUrl": esc(client.get("googleSheetsUrl", "")),
+                "rsvpWhatsapp": esc(client.get("rsvpWhatsapp") or site.get("whatsapp", "")),
+                "slug": esc(slug),
+                "initialWishesHtml": build_wishes_html(client.get("initialWishes", [])),
+                "brandName": esc(site["brandName"]),
+            },
+        )
+        (out_dir / "index.html").write_text(rendered, encoding="utf-8")
+        client_count += 1
+        if client.get("isDemo"):
+            demos.append(client)
+
+    build_landing(site, demos)
+
+    # GitHub Pages: write .nojekyll and CNAME automatically from site.json domain
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
+    hostname = urlparse(domain).hostname
+    if hostname and hostname not in ("localhost", "127.0.0.1"):
+        (DIST / "CNAME").write_text(hostname + "\n", encoding="utf-8")
+
+    print(f"Build selesai: 1 landing page + {client_count} undangan di {DIST}")
+
+
+if __name__ == "__main__":
+    main()

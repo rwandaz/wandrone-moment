@@ -1,0 +1,91 @@
+{
+  "slug": "demo-elegan",
+  "theme": "elegan-ivory",
+  "themeLabel": "Elegan Ivory & Gold",
+  "themeDescription": "Nuansa krem hangat dan emas sampanye yang klasik, bersih, dan timeless.",
+  "isDemo": true,
+  "subtitle": "The Wedding of",
+  "coupleShort": "Raka & Aulia",
+  "monogram": "R&A",
+  "eventDateLabel": "Sabtu, 20 Juni 2027",
+  "countdownIso": "2027-06-20T09:00:00+07:00",
+  "coverImage": "/assets/placeholder-cover.svg",
+  "ogImage": "/assets/placeholder-cover.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.",
+  "quoteSource": "QS. Ar-Rum: 21",
+  "openingNote": "Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:",
+  "groom": {
+    "fullName": "Raka Pratama, S.Kom",
+    "parents": "Putra pertama dari Bapak Hendra Wijaya & Ibu Sari Lestari",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@rakapratama"
+  },
+  "bride": {
+    "fullName": "Aulia Rahma, S.Pd",
+    "parents": "Putri kedua dari Bapak Ahmad Fauzi & Ibu Nur Hidayah",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@auliarahma"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "Sabtu, 20 Juni 2027",
+      "time": "08.00 – 10.00 WIB",
+      "venue": "Masjid Agung Palembang",
+      "address": "Jl. Jenderal Sudirman No. 1, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Masjid+Agung+Palembang"
+    },
+    {
+      "title": "Resepsi",
+      "date": "Sabtu, 20 Juni 2027",
+      "time": "11.00 – 14.00 WIB",
+      "venue": "Gedung Serbaguna Contoh",
+      "address": "Jl. Merdeka No. 123, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [
+    {
+      "year": "2023",
+      "title": "Pertama Bertemu",
+      "text": "Berawal dari sebuah proyek komunitas di akhir tahun yang mempertemukan kami secara tidak sengaja."
+    },
+    {
+      "year": "2025",
+      "title": "Lamaran",
+      "text": "Dengan restu kedua keluarga besar, kami sepakat melangkah ke tahap yang lebih serius."
+    },
+    {
+      "year": "2027",
+      "title": "Hari Bahagia",
+      "text": "InsyaAllah kami akan memulai babak baru sebagai pasangan suami istri."
+    }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    {
+      "bank": "BCA",
+      "number": "1234567890",
+      "owner": "Raka Pratama"
+    },
+    {
+      "bank": "Bank Mandiri",
+      "number": "9876543210",
+      "owner": "Aulia Rahma"
+    }
+  ],
+  "initialWishes": [
+    {
+      "nama": "Dimas & Keluarga",
+      "kehadiran": "Hadir",
+      "ucapan": "Selamat menempuh hidup baru Raka & Aulia! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah."
+    }
+  ]
+}

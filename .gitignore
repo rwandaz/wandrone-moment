@@ -1,0 +1,17 @@
+# Build output (generated automatically by GitHub Actions)
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Secrets / local env
+.env
+.env.*
+*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{brandName}} — {{tagline}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{brandName}} — {{tagline}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{domain}}/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="lp-nav">
+    <div class="container lp-nav-inner">
+      <a href="/" class="lp-brand">{{brandName}}</a>
+      <a href="#harga" class="btn btn-primary btn-sm">Lihat Paket</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="lp-hero">
+      <div class="container">
+        <span class="eyebrow">Undangan Digital Mobile-First</span>
+        <h1>{{tagline}}</h1>
+        <p>{{description}}</p>
+        <div class="lp-actions">
+          <a href="{{waOrderUrl}}" class="btn btn-primary" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+          <a href="#demo" class="btn btn-outline">Lihat Demo Tema</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="lp-section" style="background:var(--surface-alt);">
+      <div class="container">
+        <div class="lp-section-head">
+          <span class="eyebrow">Katalog</span>
+          <h2 class="section-title">Pilihan Tema Siap Pakai</h2>
+          <p class="section-lead" style="max-width:48ch;">Ringan dibuka di semua HP, tampil rapi saat dibagikan ke WhatsApp, dan bisa diisi nama tamu otomatis.</p>
+        </div>
+        <div class="lp-grid">
+          {{demosHtml}}
+        </div>
+      </div>
+    </section>
+
+    <section id="harga" class="lp-section">
+      <div class="container">
+        <div class="lp-section-head">
+          <span class="eyebrow">Harga Transparan</span>
+          <h2 class="section-title">Pilih Paket Sesuai Kebutuhan</h2>
+        </div>
+        <div class="lp-grid">
+          {{packagesHtml}}
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" style="background:var(--surface-alt);">
+      <div class="container">
+        <div class="lp-section-head">
+          <span class="eyebrow">Alur Mudah</span>
+          <h2 class="section-title">3 Langkah Undangan Langsung Jadi</h2>
+        </div>
+        <div class="lp-grid">
+          <article class="lp-card">
+            <span class="eyebrow">01</span>
+            <h3 style="margin:0.4rem 0 0.5rem;">Pilih Tema &amp; Kirim Data</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">Kirim nama mempelai, tanggal, lokasi maps, rekening amplop digital, dan foto pilihan lewat WhatsApp.</p>
+          </article>
+          <article class="lp-card">
+            <span class="eyebrow">02</span>
+            <h3 style="margin:0.4rem 0 0.5rem;">Preview &amp; Revisi</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">Kami buatkan tampilan awalnya dengan cepat. Cek setiap detail dan ajukan revisi sebelum dipublikasikan.</p>
+          </article>
+          <article class="lp-card">
+            <span class="eyebrow">03</span>
+            <h3 style="margin:0.4rem 0 0.5rem;">Tayang &amp; Sebar ke Tamu</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.92rem;">Dapatkan link undangan aktif + alat generator nama tamu otomatis untuk broadcast ke WhatsApp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="container">
+      <p style="margin:0 0 0.35rem;"><strong>{{brandName}}</strong> — {{city}}</p>
+      <p style="margin:0;">Instagram: {{instagram}} • WhatsApp: <a href="{{waOrderUrl}}" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:600;">Chat Admin</a> • <a href="/tools/wa-generator.html" style="color:var(--accent-dark);font-weight:600;">Generator Link WA</a></p>
+    </div>
+  </footer>
+</body>
+</html>
