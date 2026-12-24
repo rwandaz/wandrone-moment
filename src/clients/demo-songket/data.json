@@ -1,8 +1,11 @@
 {
   "slug": "demo-songket",
   "theme": "songket-maroon",
+  "layout": "royal-split",
+  "category": "Daerah & Adat",
+  "categorySlug": "daerah",
   "themeLabel": "Songket Maroon Palembang",
-  "themeDescription": "Nuansa maroon dan emas klasik khas budaya Palembang yang mewah dan berwibawa.",
+  "themeDescription": "Split-screen kerajaan dengan motif songket emas Palembang, panel sampul tetap di desktop, dan tipografi klasik berwibawa.",
   "isDemo": true,
   "subtitle": "Walimatul Ursy",
   "coupleShort": "Bayu & Indah",

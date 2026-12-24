@@ -85,6 +85,23 @@ def build_events_html(events: list[dict]) -> str:
     return "\n".join(parts)
 
 
+FONT_MAP = {
+    "songket-maroon": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "keraton-jawa": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
+    "dark-cinematic": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+    "elegan-ivory": "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "modern-sage": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap",
+}
+
+DEFAULT_LAYOUT = {
+    "songket-maroon": "royal-split",
+    "keraton-jawa": "heritage-scroll",
+    "dark-cinematic": "cinema-wide",
+    "elegan-ivory": "editorial-mag",
+    "modern-sage": "botanical-garden",
+}
+
+
 def build_story_section(story: list[dict]) -> str:
     if not story:
         return ""
@@ -98,9 +115,11 @@ def build_story_section(story: list[dict]) -> str:
     )
     return (
         '<section class="inv-section reveal">'
+        '<div class="inv-inner">'
         '<div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>'
         '<h2 class="section-title">Kisah Kami</h2>'
         f'<div class="timeline">{items}</div>'
+        "</div>"
         "</section>"
     )
 
@@ -114,9 +133,11 @@ def build_gallery_section(gallery: list[str], couple_short: str) -> str:
     )
     return (
         '<section class="inv-section inv-section--alt reveal" id="galeri">'
+        '<div class="inv-inner">'
         '<div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>'
         '<h2 class="section-title">Galeri Foto</h2>'
         f'<div class="gallery-grid">{imgs}</div>'
+        "</div>"
         "</section>"
     )
 
@@ -136,10 +157,12 @@ def build_gift_section(gifts: list[dict]) -> str:
     )
     return (
         '<section class="inv-section reveal">'
+        '<div class="inv-inner">'
         '<div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>'
         '<h2 class="section-title">Amplop Digital</h2>'
         '<p class="section-lead">Doa restu Anda merupakan karunia terindah bagi kami. Jika berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>'
-        f"{cards}"
+        f'<div class="gift-grid">{cards}</div>'
+        "</div>"
         "</section>"
     )
 
@@ -165,19 +188,22 @@ def build_landing(site: dict, demos: list[dict]) -> None:
     arrow_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
     check_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>'
 
-    # Order demos cleanly so flagship local/cinematic themes lead
-    order = {"demo-songket": 0, "demo-cinematic": 1, "demo-elegan": 2, "demo-sage": 3}
+    # Order demos cleanly so regional/heritage + cinematic lead
+    order = {"demo-songket": 0, "demo-jawa": 1, "demo-cinematic": 2, "demo-elegan": 3, "demo-sage": 4}
     demos_sorted = sorted(demos, key=lambda d: order.get(d["slug"], 99))
 
     demo_cards = []
     for demo in demos_sorted:
         slug = demo["slug"]
+        cat_label = demo.get("category", "Modern")
+        cat_slug = demo.get("categorySlug", "modern")
         demo_cards.append(
-            '<article class="showcase-item">'
+            f'<article class="showcase-item" data-category="{esc(cat_slug)}">'
             f'<a class="showcase-art" href="/{esc(slug)}/?to=Nama+Tamu">'
             f'<img src="{esc(demo.get("coverImage", "/assets/cover-ivory.svg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
             "</a>"
             '<div class="showcase-meta">'
+            f'<span class="showcase-cat">{esc(cat_label)}</span>'
             f'<h3>{esc(demo.get("themeLabel", slug))}</h3>'
             f'<p>{esc(demo.get("themeDescription", ""))}</p>'
             f'<a href="/{esc(slug)}/?to=Nama+Tamu" class="showcase-link">Buka Demo {arrow_icon}</a>'
@@ -267,6 +293,10 @@ def main() -> None:
         is_demo = bool(client.get("isDemo"))
         robots_meta = "" if is_demo else '<meta name="robots" content="noindex, nofollow">'
 
+        theme_key = client.get("theme", "elegan-ivory")
+        layout_key = client.get("layout") or DEFAULT_LAYOUT.get(theme_key, "editorial-mag")
+        font_href = FONT_MAP.get(theme_key, FONT_MAP["elegan-ivory"])
+
         rendered = render_template(
             inv_template,
             {
@@ -275,7 +305,9 @@ def main() -> None:
                 "metaDescription": esc(meta_desc),
                 "ogImage": esc(og_image),
                 "canonicalUrl": esc(canonical),
-                "theme": esc(client.get("theme", "elegan-ivory")),
+                "fontHref": esc(font_href),
+                "theme": esc(theme_key),
+                "layout": esc(layout_key),
                 "monogram": esc(client.get("monogram", "&")),
                 "subtitle": esc(client.get("subtitle", "The Wedding of")),
                 "coupleShort": esc(couple_short),

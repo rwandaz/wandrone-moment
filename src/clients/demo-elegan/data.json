@@ -1,8 +1,11 @@
 {
   "slug": "demo-elegan",
   "theme": "elegan-ivory",
-  "themeLabel": "Elegan Ivory & Gold",
-  "themeDescription": "Nuansa krem hangat dan emas sampanye yang klasik, bersih, dan timeless.",
+  "layout": "editorial-mag",
+  "category": "Modern",
+  "categorySlug": "modern",
+  "themeLabel": "Atelier Ivory Editorial",
+  "themeDescription": "Tata letak majalah Eropa asimetris dengan serif miring ekspresif, galeri 3 kolom di desktop, dan ruang putih bersih.",
   "isDemo": true,
   "subtitle": "The Wedding of",
   "coupleShort": "Raka & Aulia",

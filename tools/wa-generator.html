@@ -13,30 +13,33 @@
   <header class="lp-nav">
     <div class="container lp-nav-inner">
       <a href="/" class="lp-brand">WanDrone <em>Moment</em></a>
-      <a href="/" class="btn btn-outline btn-sm">Kembali ke Beranda</a>
+      <a href="/" class="btn btn-outline btn-sm">Beranda</a>
     </div>
   </header>
 
-  <main class="container" style="padding:3rem 0 5rem;max-width:740px;">
-    <h1 class="lp-h2" style="margin-bottom:0.65rem;">Generator Link <em>Tamu</em> WhatsApp</h1>
-    <p class="lp-sub" style="max-width:60ch;margin-bottom:2rem;">Masukkan link undangan dan daftar nama tamu (1 nama per baris). Setiap nama otomatis menjadi link personal <code>?to=</code> siap salin atau kirim langsung ke WhatsApp.</p>
+  <main class="container" style="padding:3rem 0 5rem;">
+    <div style="max-width:640px;margin-bottom:2rem;">
+      <h1 class="lp-h2" style="margin-bottom:0.55rem;">Generator Link <em>Tamu</em> WhatsApp</h1>
+      <p class="lp-sub" style="max-width:60ch;">Masukkan link undangan dan daftar nama tamu (1 nama per baris). Setiap nama otomatis menjadi link personal <code>?to=</code> siap salin atau kirim langsung via WhatsApp.</p>
+    </div>
 
-    <div class="rsvp-form" style="margin-bottom:1.75rem;">
-      <div class="field">
-        <label for="base-url">Link Undangan Utama</label>
-        <input id="base-url" type="url" placeholder="https://moment.wandrone.web.id/demo-songket">
-      </div>
-      <div class="field">
-        <label for="couple-label">Nama Acara / Mempelai</label>
-        <input id="couple-label" type="text" placeholder="Bayu & Indah" value="Bayu & Indah">
-      </div>
-      <div class="field">
-        <label for="guest-list">Daftar Nama Tamu (1 nama per baris)</label>
-        <textarea id="guest-list" rows="5" placeholder="Budi Santoso&#10;Ibu Sari & Keluarga&#10;Tim Kantor"></textarea>
-      </div>
-      <div class="field">
-        <label for="msg-template">Template Pesan WhatsApp (gunakan {nama}, {acara}, {link})</label>
-        <textarea id="msg-template" rows="6">Assalamu’alaikum Wr. Wb.
+    <div class="tool-grid">
+      <div class="rsvp-form">
+        <div class="field">
+          <label for="base-url">Link Undangan Utama</label>
+          <input id="base-url" type="url" placeholder="https://moment.wandrone.web.id/demo-songket">
+        </div>
+        <div class="field">
+          <label for="couple-label">Nama Acara / Mempelai</label>
+          <input id="couple-label" type="text" placeholder="Bayu & Indah" value="Bayu & Indah">
+        </div>
+        <div class="field">
+          <label for="guest-list">Daftar Nama Tamu (1 nama per baris)</label>
+          <textarea id="guest-list" rows="5" placeholder="Budi Santoso&#10;Ibu Sari & Keluarga&#10;Tim Kantor"></textarea>
+        </div>
+        <div class="field">
+          <label for="msg-template">Template Pesan WhatsApp (gunakan {nama}, {acara}, {link})</label>
+          <textarea id="msg-template" rows="6">Assalamu’alaikum Wr. Wb.
 Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *{nama}* untuk hadir di acara pernikahan kami *{acara}*.
 
 Info lengkap & konfirmasi kehadiran:
@@ -44,11 +47,18 @@ Info lengkap & konfirmasi kehadiran:
 
 Merupakan kebahagiaan bagi kami apabila berkenan hadir dan memberikan doa restu.
 Terima kasih.</textarea>
+        </div>
+        <button id="generate-btn" type="button" class="btn btn-primary" style="width:100%;">Generate Daftar Link</button>
       </div>
-      <button id="generate-btn" type="button" class="btn btn-primary" style="width:100%;">Generate Daftar Link</button>
-    </div>
 
-    <div id="results" style="display:grid;gap:0.85rem;"></div>
+      <div>
+        <div id="results" style="display:grid;gap:0.85rem;">
+          <div style="border:1px dashed var(--line-strong);border-radius:var(--radius-md);padding:2rem 1.5rem;text-align:center;color:var(--ink-muted);font-size:0.9rem;">
+            Hasil link &amp; tombol kirim WhatsApp akan muncul di sini setelah Anda klik <strong>Generate Daftar Link</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

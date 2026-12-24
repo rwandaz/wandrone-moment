@@ -13,10 +13,10 @@
   <meta property="og:url" content="{{canonicalUrl}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="{{fontHref}}" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body class="theme-{{theme}}">
+<body class="theme-{{theme}} layout-{{layout}}">
   <!-- Cover Overlay -->
   <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="cover-title">
     <div class="cover-card">
@@ -41,120 +41,148 @@
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
   </button>
 
-  <main class="inv-shell">
-    <!-- Hero -->
-    <section class="inv-hero" id="sampul">
+  <div class="inv-page">
+    <!-- Sticky Side Panel (shown on desktop for royal-split layout) -->
+    <aside class="inv-side-panel" aria-label="Sampul utama">
+      <div class="side-frame">
+        <img src="{{coverImage}}" alt="Sampul undangan {{coupleShort}}">
+      </div>
       <p class="cover-subtitle">{{subtitle}}</p>
-      <div class="hero-frame">
-        <img src="{{coverImage}}" alt="Sampul undangan {{coupleShort}}" fetchpriority="high">
-      </div>
-      <h2 class="cover-title">{{coupleShort}}</h2>
+      <h2 class="cover-title" style="font-size:2.4rem;">{{coupleShort}}</h2>
       <p class="cover-date">{{eventDateLabel}}</p>
-      <div id="countdown" class="countdown" data-target="{{countdownIso}}" aria-label="Hitung mundur acara">
-        <div class="countdown-item"><strong data-unit="days">00</strong><span>Hari</span></div>
-        <div class="countdown-item"><strong data-unit="hours">00</strong><span>Jam</span></div>
-        <div class="countdown-item"><strong data-unit="minutes">00</strong><span>Menit</span></div>
-        <div class="countdown-item"><strong data-unit="seconds">00</strong><span>Detik</span></div>
-      </div>
-    </section>
+    </aside>
 
-    <!-- Doa & Quote -->
-    <section class="inv-section inv-section--alt reveal">
-      <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
-      <h2 class="section-title">Doa &amp; Harapan</h2>
-      <blockquote class="quote-card">
-        “{{quoteText}}”
-        <cite>{{quoteSource}}</cite>
-      </blockquote>
-    </section>
-
-    <!-- Mempelai -->
-    <section class="inv-section reveal" id="mempelai">
-      <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
-      <h2 class="section-title">Yang Berbahagia</h2>
-      <p class="section-lead">{{openingNote}}</p>
-      {{coupleHtml}}
-    </section>
-
-    <!-- Rangkaian Acara -->
-    <section class="inv-section inv-section--alt reveal" id="acara">
-      <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
-      <h2 class="section-title">Rangkaian Acara</h2>
-      <p class="section-lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
-      <div class="event-stack">
-        {{eventsHtml}}
-      </div>
-    </section>
-
-    <!-- Kisah Cinta -->
-    {{storySection}}
-
-    <!-- Galeri -->
-    {{gallerySection}}
-
-    <!-- Amplop Digital -->
-    {{giftSection}}
-
-    <!-- RSVP & Ucapan -->
-    <section class="inv-section inv-section--alt reveal" id="rsvp">
-      <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
-      <h2 class="section-title">RSVP &amp; Ucapan</h2>
-      <p class="section-lead">Mohon konfirmasi kehadiran dan kirimkan doa terbaik untuk kami.</p>
-
-      <form
-        id="rsvp-form"
-        class="rsvp-form"
-        name="rsvp"
-        data-sheets-url="{{googleSheetsUrl}}"
-        data-wa-fallback="{{rsvpWhatsapp}}"
-      >
-        <input type="hidden" name="slug" value="{{slug}}">
-
-        <div class="field">
-          <label for="rsvp-name">Nama Lengkap</label>
-          <input id="rsvp-name" name="nama" type="text" required placeholder="Masukkan nama Anda">
+    <main class="inv-shell">
+      <!-- Hero -->
+      <section class="inv-hero" id="sampul">
+        <div class="inv-hero-inner">
+          <div class="hero-frame">
+            <img src="{{coverImage}}" alt="Sampul undangan {{coupleShort}}" fetchpriority="high">
+          </div>
+          <div class="inv-hero-copy">
+            <p class="cover-subtitle">{{subtitle}}</p>
+            <h2 class="cover-title">{{coupleShort}}</h2>
+            <p class="cover-date">{{eventDateLabel}}</p>
+            <div id="countdown" class="countdown" data-target="{{countdownIso}}" aria-label="Hitung mundur acara">
+              <div class="countdown-item"><strong data-unit="days">00</strong><span>Hari</span></div>
+              <div class="countdown-item"><strong data-unit="hours">00</strong><span>Jam</span></div>
+              <div class="countdown-item"><strong data-unit="minutes">00</strong><span>Menit</span></div>
+              <div class="countdown-item"><strong data-unit="seconds">00</strong><span>Detik</span></div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="field">
-          <label for="rsvp-status">Konfirmasi Kehadiran</label>
-          <select id="rsvp-status" name="kehadiran" required>
-            <option value="Hadir">InsyaAllah Hadir</option>
-            <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
-            <option value="Ragu-ragu">Masih Ragu-ragu</option>
-          </select>
+      <!-- Doa & Quote -->
+      <section class="inv-section inv-section--alt reveal">
+        <div class="inv-inner">
+          <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
+          <h2 class="section-title">Doa &amp; Harapan</h2>
+          <blockquote class="quote-card">
+            “{{quoteText}}”
+            <cite>{{quoteSource}}</cite>
+          </blockquote>
         </div>
+      </section>
 
-        <div class="field">
-          <label for="rsvp-count">Jumlah Tamu</label>
-          <select id="rsvp-count" name="jumlah">
-            <option value="1">1 Orang</option>
-            <option value="2">2 Orang</option>
-            <option value="3">3 Orang</option>
-            <option value="4">4 Orang</option>
-          </select>
+      <!-- Mempelai -->
+      <section class="inv-section reveal" id="mempelai">
+        <div class="inv-inner">
+          <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
+          <h2 class="section-title">Yang Berbahagia</h2>
+          <p class="section-lead">{{openingNote}}</p>
+          <div class="couple-grid">
+            {{coupleHtml}}
+          </div>
         </div>
+      </section>
 
-        <div class="field">
-          <label for="rsvp-wish">Ucapan &amp; Doa</label>
-          <textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Tulis doa dan ucapan terbaik Anda..."></textarea>
+      <!-- Rangkaian Acara -->
+      <section class="inv-section inv-section--alt reveal" id="acara">
+        <div class="inv-inner">
+          <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
+          <h2 class="section-title">Rangkaian Acara</h2>
+          <p class="section-lead">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+          <div class="event-stack">
+            {{eventsHtml}}
+          </div>
         </div>
+      </section>
 
-        <button type="submit" class="btn btn-primary" style="width:100%;">Kirim RSVP &amp; Ucapan</button>
-      </form>
+      <!-- Kisah Cinta -->
+      {{storySection}}
 
-      <div id="wishes-list" class="wishes-list" aria-live="polite">
-        {{initialWishesHtml}}
-      </div>
-    </section>
+      <!-- Galeri -->
+      {{gallerySection}}
 
-    <footer class="inv-footer">
-      <p style="margin:0 0 0.4rem;">Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Anda.</p>
-      <p style="margin:0 0 1.2rem;font-family:var(--font-display);font-size:1.6rem;color:var(--accent-strong);font-weight:700;">{{coupleShort}}</p>
-      <p style="margin:0;">Undangan digital oleh <a href="/">{{brandName}}</a></p>
-    </footer>
-  </main>
+      <!-- Amplop Digital -->
+      {{giftSection}}
 
-  <!-- Bottom Quick-Nav Dock -->
+      <!-- RSVP & Ucapan -->
+      <section class="inv-section inv-section--alt reveal" id="rsvp">
+        <div class="inv-inner">
+          <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
+          <h2 class="section-title">RSVP &amp; Ucapan</h2>
+          <p class="section-lead">Mohon konfirmasi kehadiran dan kirimkan doa terbaik untuk kami.</p>
+
+          <div class="rsvp-wrap">
+            <form
+              id="rsvp-form"
+              class="rsvp-form"
+              name="rsvp"
+              data-sheets-url="{{googleSheetsUrl}}"
+              data-wa-fallback="{{rsvpWhatsapp}}"
+            >
+              <input type="hidden" name="slug" value="{{slug}}">
+
+              <div class="field">
+                <label for="rsvp-name">Nama Lengkap</label>
+                <input id="rsvp-name" name="nama" type="text" required placeholder="Masukkan nama Anda">
+              </div>
+
+              <div class="field">
+                <label for="rsvp-status">Konfirmasi Kehadiran</label>
+                <select id="rsvp-status" name="kehadiran" required>
+                  <option value="Hadir">InsyaAllah Hadir</option>
+                  <option value="Tidak Hadir">Maaf, Belum Bisa Hadir</option>
+                  <option value="Ragu-ragu">Masih Ragu-ragu</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rsvp-count">Jumlah Tamu</label>
+                <select id="rsvp-count" name="jumlah">
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                  <option value="4">4 Orang</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="rsvp-wish">Ucapan &amp; Doa</label>
+                <textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Tulis doa dan ucapan terbaik Anda..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Kirim RSVP &amp; Ucapan</button>
+            </form>
+
+            <div id="wishes-list" class="wishes-list" aria-live="polite">
+              {{initialWishesHtml}}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="inv-footer">
+        <p style="margin:0 0 0.4rem;">Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Anda.</p>
+        <p style="margin:0 0 1.2rem;font-family:var(--font-display);font-size:1.6rem;color:var(--accent-strong);font-weight:700;">{{coupleShort}}</p>
+        <p style="margin:0;">Undangan digital oleh <a href="/">{{brandName}}</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Quick-Nav Dock (compact pill on mobile, clean inline pill on desktop) -->
   <nav class="quick-dock" aria-label="Navigasi undangan">
     <a href="#sampul" class="is-active">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>

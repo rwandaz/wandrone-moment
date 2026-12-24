@@ -1,0 +1,94 @@
+{
+  "slug": "demo-jawa",
+  "theme": "keraton-jawa",
+  "layout": "heritage-scroll",
+  "category": "Daerah & Adat",
+  "categorySlug": "daerah",
+  "themeLabel": "Keraton Jawa Sogan",
+  "themeDescription": "Tradisional klasik bernuansa batik kawung, cokelat sogan, dan emas kuno dengan tata letak manuskrip lebar di desktop.",
+  "isDemo": true,
+  "subtitle": "Pawiwahan Agung",
+  "coupleShort": "Dimas & Kirana",
+  "monogram": "D&K",
+  "eventDateLabel": "Minggu, 14 November 2027",
+  "countdownIso": "2027-11-14T08:30:00+07:00",
+  "coverImage": "/assets/cover-jawa.svg",
+  "ogImage": "/assets/cover-jawa.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Mugi tansah pinaringan berkah, tentrem, lan karaharjan salebeting mbangun bale wisma ingkang sakinah, mawaddah, warahmah.",
+  "quoteSource": "Doa Pawiwahan",
+  "openingNote": "Kanthi nyuwun sih nugraha saha berkahing Gusti Ingkang Maha Kuwaos, kepareng kula sakaluwarga ngaturi rawuh panjenengan ing pawiwahan putra-putri kula:",
+  "groom": {
+    "fullName": "Dimas Aryo Wibowo, S.T",
+    "parents": "Putra Bapak H. Suryanto Wibowo & Ibu Hj. Sri Rahayu",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@dimaswibowo"
+  },
+  "bride": {
+    "fullName": "Kirana Larasati, S.Pd",
+    "parents": "Putri Bapak Drs. Bambang Sudjatmiko & Ibu Endah Pratiwi",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@kiranalarasati"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah & Ijab",
+      "date": "Minggu, 14 November 2027",
+      "time": "08.00 – 09.30 WIB",
+      "venue": "Pendopo Joglo Contoh",
+      "address": "Jl. Malioboro Selatan No. 12, Yogyakarta",
+      "mapsUrl": "https://maps.google.com/?q=Yogyakarta"
+    },
+    {
+      "title": "Panggih & Resepsi",
+      "date": "Minggu, 14 November 2027",
+      "time": "11.00 – 14.30 WIB",
+      "venue": "Gedung Sasana Contoh",
+      "address": "Jl. Panembahan Senopati No. 5, Yogyakarta",
+      "mapsUrl": "https://maps.google.com/?q=Yogyakarta"
+    }
+  ],
+  "story": [
+    {
+      "year": "2023",
+      "title": "Wiwitan Tepang",
+      "text": "Berawal dari pertemuan sederhana di acara kebudayaan yang mempertemukan dua keluarga."
+    },
+    {
+      "year": "2026",
+      "title": "Lamaran & Paningset",
+      "text": "Keluarga besar kedua belah pihak bersepakat menyatukan niat suci menuju pelaminan."
+    },
+    {
+      "year": "2027",
+      "title": "Dina Bahagia",
+      "text": "Dengan doa restu sesepuh dan seluruh kerabat, kami melangkah ke babak kehidupan baru."
+    }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    {
+      "bank": "BCA",
+      "number": "3456789012",
+      "owner": "Dimas Aryo Wibowo"
+    },
+    {
+      "bank": "Bank Mandiri",
+      "number": "1370001234567",
+      "owner": "Kirana Larasati"
+    }
+  ],
+  "initialWishes": [
+    {
+      "nama": "Keluarga Solo",
+      "kehadiran": "Hadir",
+      "ucapan": "Sugeng mangayu bagya Dimas & Kirana. Mugi dados kaluwarga ingkang ayem tentrem lan langgeng."
+    }
+  ]
+}

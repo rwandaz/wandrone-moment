@@ -1,8 +1,11 @@
 {
   "slug": "demo-sage",
   "theme": "modern-sage",
-  "themeLabel": "Modern Botanical Sage",
-  "themeDescription": "Gaya minimalis modern bernuansa hijau sage yang sejuk, segar, dan estetik.",
+  "layout": "botanical-garden",
+  "category": "Modern",
+  "categorySlug": "modern",
+  "themeLabel": "Kebun Botanical Sage",
+  "themeDescription": "Gaya garden-party bernuansa hijau sage sejuk, lengkungan organik lembut, dan tata letak santai untuk acara outdoor.",
   "isDemo": true,
   "subtitle": "Walimatul Ursy",
   "coupleShort": "Nadia & Fajar",
