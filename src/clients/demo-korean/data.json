@@ -1,0 +1,68 @@
+{
+  "slug": "demo-korean",
+  "theme": "korean-quiet",
+  "layout": "korean-quiet",
+  "category": "Modern & Editorial",
+  "categorySlug": "modern",
+  "themeLabel": "Seoul Quiet Minimal",
+  "themeDescription": "Terinspirasi estetika Korea quiet luxury: ruang kosong luas, warna batu oatmeal lembut, dan ketenangan tipografi tipis.",
+  "isDemo": true,
+  "subtitle": "We Are Getting Married",
+  "coupleShort": "Hana & Satya",
+  "monogram": "H·S",
+  "eventDateLabel": "Senin, 4 September 2028",
+  "countdownIso": "2028-09-04T09:00:00+07:00",
+  "coverImage": "/assets/cover-korean.svg",
+  "ogImage": "/assets/cover-korean.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Dalam kesederhanaan hari-hari biasa, kami menemukan rumah yang paling tenang di dalam diri satu sama lain.",
+  "quoteSource": "Hana & Satya",
+  "openingNote": "Dengan penuh kelembutan dan syukur, kami mengundang orang-orang terkasih untuk hadir merayakan hari pernikahan kami:",
+  "groom": {
+    "fullName": "Satya Pramudya",
+    "parents": "Putra Bapak Arifin Pramudya & Ibu Rina Wijaya",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@satyapramudya"
+  },
+  "bride": {
+    "fullName": "Hana Larissa",
+    "parents": "Putri Bapak Danu Saputra & Ibu Yuni Kartika",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@hanalarissa"
+  },
+  "events": [
+    {
+      "title": "Intimate Vows",
+      "date": "Senin, 4 September 2028",
+      "time": "09.00 – 10.30 WIB",
+      "venue": "Atelier Glass Studio",
+      "address": "Kemang, Jakarta Selatan",
+      "mapsUrl": "https://maps.google.com/?q=Kemang+Jakarta"
+    },
+    {
+      "title": "Afternoon Tea",
+      "date": "Senin, 4 September 2028",
+      "time": "14.00 – 17.00 WIB",
+      "venue": "Courtyard Conservatory",
+      "address": "Senopati, Jakarta Selatan",
+      "mapsUrl": "https://maps.google.com/?q=Senopati+Jakarta"
+    }
+  ],
+  "story": [
+    { "year": "2025", "title": "Musim Gugur yang Singkat", "text": "Bertemu di pameran fotografi kecil di sudut kota." },
+    { "year": "2028", "title": "Langkah Baru", "text": "Merayakan cinta yang tenang bersama keluarga terdekat." }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    { "bank": "BCA", "number": "8810123456", "owner": "Satya Pramudya" }
+  ],
+  "initialWishes": [
+    { "nama": "Mina & Leo", "kehadiran": "Hadir", "ucapan": "Sangat menenangkan & estetik sekali. Selamat berbahagia Hana & Satya!" }
+  ]
+}

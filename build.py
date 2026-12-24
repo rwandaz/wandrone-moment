@@ -88,17 +88,27 @@ def build_events_html(events: list[dict]) -> str:
 FONT_MAP = {
     "songket-maroon": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
     "keraton-jawa": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
+    "ranah-minang": "https://fonts.googleapis.com/css2?family=Prata&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "lontar-bali": "https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "priangan-sunda": "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap",
     "dark-cinematic": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap",
     "elegan-ivory": "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
     "modern-sage": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap",
+    "wedding-gazette": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap",
+    "korean-quiet": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap",
 }
 
 DEFAULT_LAYOUT = {
     "songket-maroon": "royal-split",
     "keraton-jawa": "heritage-scroll",
+    "ranah-minang": "minang-gable",
+    "lontar-bali": "bali-coastal",
+    "priangan-sunda": "sunda-grace",
     "dark-cinematic": "cinema-wide",
     "elegan-ivory": "editorial-mag",
     "modern-sage": "botanical-garden",
+    "wedding-gazette": "gazette-press",
+    "korean-quiet": "korean-quiet",
 }
 
 
@@ -188,8 +198,19 @@ def build_landing(site: dict, demos: list[dict]) -> None:
     arrow_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
     check_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>'
 
-    # Order demos cleanly so regional/heritage + cinematic lead
-    order = {"demo-songket": 0, "demo-jawa": 1, "demo-cinematic": 2, "demo-elegan": 3, "demo-sage": 4}
+    # Order demos cleanly: 5 Daerah & Adat first, then 5 Modern & Editorial
+    order = {
+        "demo-songket": 0,
+        "demo-jawa": 1,
+        "demo-minang": 2,
+        "demo-bali": 3,
+        "demo-sunda": 4,
+        "demo-gazette": 5,
+        "demo-cinematic": 6,
+        "demo-korean": 7,
+        "demo-elegan": 8,
+        "demo-sage": 9,
+    }
     demos_sorted = sorted(demos, key=lambda d: order.get(d["slug"], 99))
 
     demo_cards = []

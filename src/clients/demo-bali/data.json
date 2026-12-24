@@ -1,0 +1,69 @@
+{
+  "slug": "demo-bali",
+  "theme": "lontar-bali",
+  "layout": "bali-coastal",
+  "category": "Daerah & Adat",
+  "categorySlug": "daerah",
+  "themeLabel": "Lontar Bali Terracotta",
+  "themeDescription": "Terinspirasi vila pesisir Ubud & gerbang Candi Bentar: terakota hangat, pasir vulkanik, dan tata letak resort asimetris.",
+  "isDemo": true,
+  "subtitle": "Pawiwahan Bali",
+  "coupleShort": "Gede & Luh",
+  "monogram": "G&L",
+  "eventDateLabel": "Sabtu, 22 Januari 2028",
+  "countdownIso": "2028-01-22T09:00:00+08:00",
+  "coverImage": "/assets/cover-bali.svg",
+  "ogImage": "/assets/cover-bali.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Ihaiva stam ma vi yaustam, visvam ayur vyasnutam — semoga kalian selalu bersama dalam keharmonisan sepanjang hayat.",
+  "quoteSource": "Rg Veda X.85.42",
+  "openingNote": "Om Swastiastu. Atas asung kerta wara nugraha Ida Sang Hyang Widhi Wasa, kami mengundang Bapak/Ibu/Saudara/i menghadiri upacara pawiwahan kami:",
+  "groom": {
+    "fullName": "I Gede Putrawan, S.Ars",
+    "parents": "Putra Bapak I Wayan Sudarma & Ibu Ni Made Sari",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@gedeputrawan"
+  },
+  "bride": {
+    "fullName": "Ni Luh Ayu Pertiwi, S.Par",
+    "parents": "Putri Bapak I Nyoman Artana & Ibu Ni Ketut Lestari",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@luhayupertiwi"
+  },
+  "events": [
+    {
+      "title": "Upacara Pawiwahan",
+      "date": "Sabtu, 22 Januari 2028",
+      "time": "09.00 – 12.00 WITA",
+      "venue": "Villa Taman Ubud",
+      "address": "Jl. Raya Sanggingan, Ubud, Bali",
+      "mapsUrl": "https://maps.google.com/?q=Ubud+Bali"
+    },
+    {
+      "title": "Resepsi Sunset",
+      "date": "Sabtu, 22 Januari 2028",
+      "time": "16.30 – 20.00 WITA",
+      "venue": "Cliff Terrace Jimbaran",
+      "address": "Jimbaran, Badung, Bali",
+      "mapsUrl": "https://maps.google.com/?q=Jimbaran+Bali"
+    }
+  ],
+  "story": [
+    { "year": "2024", "title": "Senja di Sanur", "text": "Satu percakapan panjang saat matahari terbenam membuka babak baru yang tak terlupakan." },
+    { "year": "2027", "title": "Menuju Pawiwahan", "text": "Didukung doa keluarga besar, kami bersiap memulai perjalanan baru bersama." }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    { "bank": "BCA", "number": "6110234567", "owner": "I Gede Putrawan" },
+    { "bank": "BPD Bali", "number": "01002345678", "owner": "Ni Luh Ayu Pertiwi" }
+  ],
+  "initialWishes": [
+    { "nama": "Komang & Partner", "kehadiran": "Hadir", "ucapan": "Rahajeng ngemargiang grahasta asrama Gede & Luh! Dumogi langgeng riwekasan." }
+  ]
+}

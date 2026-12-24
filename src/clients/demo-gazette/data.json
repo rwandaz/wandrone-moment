@@ -1,0 +1,70 @@
+{
+  "slug": "demo-gazette",
+  "theme": "wedding-gazette",
+  "layout": "gazette-press",
+  "category": "Modern & Editorial",
+  "categorySlug": "modern",
+  "themeLabel": "The Wedding Gazette",
+  "themeDescription": "Terinspirasi koran vintage & edisi spesial Vogue: kertas berita monokrom, garis masthead tegas, dan grid broadsheet 0px.",
+  "isDemo": true,
+  "subtitle": "Edisi Spesial · Vol. 01",
+  "coupleShort": "Kevin & Vania",
+  "monogram": "K&V",
+  "eventDateLabel": "Minggu, 12 Maret 2028",
+  "countdownIso": "2028-03-12T10:00:00+07:00",
+  "coverImage": "/assets/cover-gazette.svg",
+  "ogImage": "/assets/cover-gazette.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Dari sekian banyak headline dalam hidup kami, hari ini adalah edisi paling berharga yang ingin kami bagikan bersama Anda.",
+  "quoteSource": "Catatan Redaksi",
+  "openingNote": "Dengan penuh sukacita, redaksi keluarga besar mengumumkan pernikahan dua pemeran utama kami:",
+  "groom": {
+    "fullName": "Kevin Wijaya, B.Bus",
+    "parents": "Putra Bapak Hendro Wijaya & Ibu Ratna Tan",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@kevinwijaya"
+  },
+  "bride": {
+    "fullName": "Vania Kusuma, S.Ds",
+    "parents": "Putri Bapak Anton Kusuma & Ibu Mei Ling",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@vaniakusuma"
+  },
+  "events": [
+    {
+      "title": "Pemberkatan",
+      "date": "Minggu, 12 Maret 2028",
+      "time": "10.00 – 11.30 WIB",
+      "venue": "Glasshouse Chapel Menteng",
+      "address": "Jl. Teuku Umar, Jakarta Pusat",
+      "mapsUrl": "https://maps.google.com/?q=Menteng+Jakarta"
+    },
+    {
+      "title": "Gala Dinner",
+      "date": "Minggu, 12 Maret 2028",
+      "time": "18.30 – 21.30 WIB",
+      "venue": "The Heritage Ballroom",
+      "address": "SCBD, Jakarta Selatan",
+      "mapsUrl": "https://maps.google.com/?q=SCBD+Jakarta"
+    }
+  ],
+  "story": [
+    { "year": "2022", "title": "Halaman Pertama", "text": "Keduanya bertemu sebagai rekan proyek majalah kampus yang tak sengaja punya selera kopi sama." },
+    { "year": "2025", "title": "Breaking News", "text": "Sebuah makan malam sederhana di tepi kota berubah menjadi momen lamaran." },
+    { "year": "2028", "title": "Edisi Utama", "text": "Hari di mana cerita mereka resmi ditulis bersama selamanya." }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    { "bank": "BCA", "number": "2240123456", "owner": "Kevin Wijaya" },
+    { "bank": "Mandiri", "number": "124001234567", "owner": "Vania Kusuma" }
+  ],
+  "initialWishes": [
+    { "nama": "Clara & Ben", "kehadiran": "Hadir", "ucapan": "Konsep korannya keren banget! Happy wedding Kevin & Vania, cheers to forever!" }
+  ]
+}

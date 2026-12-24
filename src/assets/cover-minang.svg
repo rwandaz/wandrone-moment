@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="mn-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#11382c"/>
+      <stop offset="55%" stop-color="#0b261e"/>
+      <stop offset="100%" stop-color="#071913"/>
+    </linearGradient>
+    <pattern id="minang-weave" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M26 2 L50 26 L26 50 L2 26 Z" fill="none" stroke="#e2b857" stroke-width="0.8" opacity="0.18"/>
+      <path d="M26 14 L38 26 L26 38 L14 26 Z" fill="none" stroke="#e2b857" stroke-width="0.7" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#mn-bg)"/>
+  <rect width="600" height="800" fill="url(#minang-weave)"/>
+  <rect x="42" y="42" width="516" height="716" fill="none" stroke="#e2b857" stroke-width="1.5" opacity="0.6"/>
+  <rect x="54" y="54" width="492" height="692" fill="#0b261e" fill-opacity="0.62" stroke="#e2b857" stroke-width="0.8" opacity="0.45"/>
+  <!-- Stylized Rumah Gadang Gonjong horns -->
+  <path d="M120 262 C180 250, 222 185, 240 120 C248 188, 272 222, 300 226 C328 222, 352 188, 360 120 C378 185, 420 250, 480 262 C410 252, 345 256, 300 260 C255 256, 190 252, 120 262 Z" fill="none" stroke="#e2b857" stroke-width="1.6" opacity="0.85"/>
+  <text x="300" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="108" font-style="italic" fill="#f3d485">F&amp;N</text>
+  <line x1="185" y1="432" x2="415" y2="432" stroke="#e2b857" stroke-width="1" opacity="0.7"/>
+  <text x="300" y="478" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="5" fill="#f4efe4">RANAH MINANG</text>
+  <text x="300" y="528" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="4" fill="#e2b857">05 · 12 · 2027</text>
+</svg>

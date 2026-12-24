@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <rect width="600" height="800" fill="#f5f2ed"/>
+  <rect x="92" y="128" width="416" height="516" fill="#ebe5dc"/>
+  <line x1="92" y1="100" x2="508" y2="100" stroke="#8f8275" stroke-width="0.8" opacity="0.5"/>
+  <text x="92" y="90" font-family="sans-serif" font-size="11" letter-spacing="4" fill="#6f655b">04 . 09 . 2028</text>
+  <text x="508" y="90" text-anchor="end" font-family="sans-serif" font-size="11" letter-spacing="4" fill="#6f655b">SEOUL STYLE</text>
+  <text x="300" y="396" text-anchor="middle" font-family="Georgia, serif" font-size="78" font-weight="400" letter-spacing="6" fill="#2b2927">H · S</text>
+  <text x="300" y="456" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="5" fill="#6f655b">QUIET MINIMAL</text>
+  <line x1="250" y1="690" x2="350" y2="690" stroke="#8f8275" stroke-width="0.8" opacity="0.6"/>
+  <text x="300" y="722" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-style="italic" fill="#4f4841">Hana &amp; Satya</text>
+</svg>

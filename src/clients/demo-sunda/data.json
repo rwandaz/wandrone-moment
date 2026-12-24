@@ -1,0 +1,69 @@
+{
+  "slug": "demo-sunda",
+  "theme": "priangan-sunda",
+  "layout": "sunda-grace",
+  "category": "Daerah & Adat",
+  "categorySlug": "daerah",
+  "themeLabel": "Priangan Sunda Ivory",
+  "themeDescription": "Nuansa biru Mega Mendung dan porselen bersih berpadu bingkai klasik lembut — anggun untuk pernikahan adat Sunda modern.",
+  "isDemo": true,
+  "subtitle": "Walimatul Ursy",
+  "coupleShort": "Arif & Rania",
+  "monogram": "A&R",
+  "eventDateLabel": "Selasa, 8 Februari 2028",
+  "countdownIso": "2028-02-08T08:30:00+07:00",
+  "coverImage": "/assets/cover-sunda.svg",
+  "ogImage": "/assets/cover-sunda.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Mugia rumah tangga anu bakal diwangun janten kulawargi anu sakinah, mawaddah, warahmah sarta pinuh ku kaberkahan.",
+  "quoteSource": "Doa Priangan",
+  "openingNote": "Sampurasun. Kalayan nyuhunkeun rido Allah SWT, sim kuring ngahaturanan linggih ka Bapa/Ibu/Sadérék dina acara pernikahan:",
+  "groom": {
+    "fullName": "Arif Hidayat, S.Kom",
+    "parents": "Putra Bapak H. Asep Supriatna & Ibu Hj. Euis Kartika",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@arifhidayat"
+  },
+  "bride": {
+    "fullName": "Rania Putri, S.Psi",
+    "parents": "Putri Bapak Ir. Dadan Darmawan & Ibu Nenden Suryani",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@raniaputri"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "Selasa, 8 Februari 2028",
+      "time": "08.00 – 09.30 WIB",
+      "venue": "Masjid Al-Ikhlas Dago",
+      "address": "Jl. Ir. H. Juanda, Bandung",
+      "mapsUrl": "https://maps.google.com/?q=Dago+Bandung"
+    },
+    {
+      "title": "Resepsi & Sungkeman",
+      "date": "Selasa, 8 Februari 2028",
+      "time": "11.00 – 14.00 WIB",
+      "venue": "Bale Priangan Contoh",
+      "address": "Jl. Riau No. 77, Bandung",
+      "mapsUrl": "https://maps.google.com/?q=Bandung"
+    }
+  ],
+  "story": [
+    { "year": "2023", "title": "Patepang di Bandung", "text": "Sore hujan di kafe kecil Dago menjadi awal dari cerita hangat kami berdua." },
+    { "year": "2027", "title": "Neundeun Omong & Lamaran", "text": "Keluarga kedua pihak berkumpul dengan penuh syukur merestui langkah kami." }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    { "bank": "Bank BJB", "number": "001234567890", "owner": "Arif Hidayat" },
+    { "bank": "BCA", "number": "7770123456", "owner": "Rania Putri" }
+  ],
+  "initialWishes": [
+    { "nama": "Teh Dini & Family", "kehadiran": "Hadir", "ucapan": "Wilujeng ngawangun rumah tangga Arif & Rania. Mugia langgeng salamina." }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "demo-minang",
+  "theme": "ranah-minang",
+  "layout": "minang-gable",
+  "category": "Daerah & Adat",
+  "categorySlug": "daerah",
+  "themeLabel": "Ranah Minang Emas",
+  "themeDescription": "Hijau zamrud pekat dan emas tenun terinspirasi atap Rumah Gadang dengan bingkai berwibawa khas Sumatera Barat.",
+  "isDemo": true,
+  "subtitle": "Baralek Gadang",
+  "coupleShort": "Fadli & Nadira",
+  "monogram": "F&N",
+  "eventDateLabel": "Minggu, 5 Desember 2027",
+  "countdownIso": "2027-12-05T09:00:00+07:00",
+  "coverImage": "/assets/cover-minang.svg",
+  "ogImage": "/assets/cover-minang.svg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Adat basandi syarak, syarak basandi Kitabullah. Semoga pernikahan ini diberkahi ketentraman dan kemuliaan dunia akhirat.",
+  "quoteSource": "Petuah Adat Minang",
+  "openingNote": "Dengan memohon rahmat Allah SWT serta menjunjung tinggi adat dan restu mamak serta keluarga besar, kami mengundang Bapak/Ibu/Saudara/i:",
+  "groom": {
+    "fullName": "Fadli Ramadhan, S.E",
+    "parents": "Putra Bapak H. Zainal Abidin & Ibu Hj. Rahmawati",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@fadliramadhan"
+  },
+  "bride": {
+    "fullName": "Nadira Aulia, S.Ked",
+    "parents": "Putri Bapak H. Syafriadi & Ibu Hj. Desmawati",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@nadiraaulia"
+  },
+  "events": [
+    {
+      "title": "Akad Nikah",
+      "date": "Minggu, 5 Desember 2027",
+      "time": "08.00 – 10.00 WIB",
+      "venue": "Masjid Raya Sumatera Barat",
+      "address": "Jl. Khatib Sulaiman, Padang",
+      "mapsUrl": "https://maps.google.com/?q=Masjid+Raya+Sumatera+Barat"
+    },
+    {
+      "title": "Resepsi Baralek",
+      "date": "Minggu, 5 Desember 2027",
+      "time": "11.00 – 15.00 WIB",
+      "venue": "Balairung Adat Contoh",
+      "address": "Jl. Jenderal Sudirman, Padang",
+      "mapsUrl": "https://maps.google.com/?q=Padang"
+    }
+  ],
+  "story": [
+    { "year": "2023", "title": "Pertemuan di Rantau", "text": "Berawal dari silaturahmi perantau Minang yang hangat dan penuh canda." },
+    { "year": "2026", "title": "Manjapuik Marapulai", "text": "Keluarga kedua pihak sepakat melangkah dalam ikatan adat dan agama." }
+  ],
+  "gallery": [
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg",
+    "/assets/placeholder-gallery.svg"
+  ],
+  "gifts": [
+    { "bank": "BSI", "number": "7001234567", "owner": "Fadli Ramadhan" },
+    { "bank": "Bank Nagari", "number": "210012345678", "owner": "Nadira Aulia" }
+  ],
+  "initialWishes": [
+    { "nama": "Keluarga Bukittinggi", "kehadiran": "Hadir", "ucapan": "Salamaik menempuh hidup baru Fadli & Nadira. Samawa selalu sampai tuo." }
+  ]
+}
