@@ -1,0 +1,51 @@
+{
+  "slug": "demo-lamaran",
+  "pageTitle": "Undangan Lamaran — Farhan & Citra",
+  "theme": "priangan-sunda",
+  "layout": "sunda-grace",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "The Engagement of",
+  "coupleShort": "Farhan & Citra",
+  "monogram": "F&C",
+  "eventDateLabel": "Sabtu, 15 Mei 2027",
+  "countdownIso": "2027-05-15T10:00:00+07:00",
+  "coverImage": "/assets/photo-sunda.jpg",
+  "ogImage": "/assets/photo-sunda.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Setiap perjalanan besar dimulai dari satu niat baik dan doa restu kedua keluarga.",
+  "quoteSource": "Doa Lamaran",
+  "openingNote": "Dengan memohon rahmat Allah SWT, kami mengundang keluarga besar serta kerabat terdekat untuk menghadiri acara lamaran kami:",
+  "groom": {
+    "fullName": "Farhan Maulana, S.T",
+    "parents": "Putra Bapak H. Ridwan & Ibu Hj. Melati",
+    "photo": "/assets/groom-modern.jpg",
+    "instagram": "@farhanmaulana"
+  },
+  "bride": {
+    "fullName": "Citra Kirani, S.Psi",
+    "parents": "Putri Bapak Ir. Wahyu & Ibu Sri Handayani",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@citrakirani"
+  },
+  "events": [
+    {
+      "title": "Prosesi Lamaran & Tukar Cincin",
+      "date": "Sabtu, 15 Mei 2027",
+      "time": "10.00 – 12.30 WIB",
+      "venue": "Kediaman Mempelai Wanita",
+      "address": "Jl. Anggrek Raya No. 18, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [
+    { "year": "2024", "title": "Awal Kenalan", "text": "Bertemu di lingkungan kerja dan mulai sering berbagi cerita tentang masa depan." },
+    { "year": "2027", "title": "Mengikat Niat", "text": "Melangkah ke tahap khitbah bersama restu kedua orang tua." }
+  ],
+  "gallery": ["/assets/photo-sunda.jpg", "/assets/photo-ivory.jpg"],
+  "gifts": [],
+  "initialWishes": [
+    { "nama": "Keluarga Bandung", "kehadiran": "Hadir", "ucapan": "Selamat lamaran Farhan & Citra! Lancar sampai hari pernikahan." }
+  ]
+}

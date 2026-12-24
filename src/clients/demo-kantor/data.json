@@ -1,0 +1,51 @@
+{
+  "slug": "demo-kantor",
+  "pageTitle": "Annual Gala & Gathering 2027",
+  "theme": "dark-cinematic",
+  "layout": "cinema-wide",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "Corporate Gathering",
+  "coupleShort": "Annual Gala 2027",
+  "monogram": "27",
+  "eventDateLabel": "Jumat, 12 November 2027",
+  "countdownIso": "2027-11-12T18:30:00+07:00",
+  "coverImage": "/assets/photo-cinematic.jpg",
+  "ogImage": "/assets/photo-cinematic.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Merayakan pencapaian bersama sepanjang tahun, sekaligus menyatukan semangat menuju target baru 2028.",
+  "quoteSource": "Manajemen WanDrone Group",
+  "openingNote": "Dengan hormat, kami mengundang seluruh rekan tim, mitra, dan tamu undangan VIP untuk menghadiri acara Annual Gala Dinner & Appreciation Night:",
+  "honoreeRole": "Acara Resmi Perusahaan",
+  "honoree": {
+    "fullName": "Annual Gala & Appreciation Night",
+    "parents": "WanDrone Group & Partners · Palembang",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@wan.drone.plg"
+  },
+  "events": [
+    {
+      "title": "Registrasi & Cocktail Reception",
+      "date": "Jumat, 12 November 2027",
+      "time": "18.30 – 19.15 WIB",
+      "venue": "Foyer Grand Ballroom",
+      "address": "Jl. Jenderal Sudirman, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    },
+    {
+      "title": "Gala Dinner & Awarding",
+      "date": "Jumat, 12 November 2027",
+      "time": "19.15 – 22.00 WIB",
+      "venue": "Grand Ballroom Lantai 3",
+      "address": "Jl. Jenderal Sudirman, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [],
+  "gallery": ["/assets/photo-cinematic.jpg", "/assets/photo-gazette.jpg"],
+  "gifts": [],
+  "initialWishes": [
+    { "nama": "Tim Kreatif Palembang", "kehadiran": "Hadir", "ucapan": "Terima kasih atas undangannya, siap hadir dan sukseskan acara!" }
+  ]
+}

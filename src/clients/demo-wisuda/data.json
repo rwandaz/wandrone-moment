@@ -1,0 +1,43 @@
+{
+  "slug": "demo-wisuda",
+  "pageTitle": "Undangan Syukuran Wisuda — Bima Santoso, S.Kom",
+  "theme": "wedding-gazette",
+  "layout": "gazette-press",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "Edisi Kelulusan · Class of 2027",
+  "coupleShort": "Bima, S.Kom",
+  "monogram": "BS",
+  "eventDateLabel": "Sabtu, 24 Juli 2027",
+  "countdownIso": "2027-07-24T13:00:00+07:00",
+  "coverImage": "/assets/photo-gazette.jpg",
+  "ogImage": "/assets/photo-gazette.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Perjalanan empat tahun penuh tugas dan doa akhirnya sampai di garis finis — terima kasih telah menjadi bagian dari cerita ini.",
+  "quoteSource": "Bima Santoso",
+  "openingNote": "Dengan rasa syukur, saya mengundang keluarga, dosen, dan seluruh sahabat untuk merayakan momen kelulusan saya:",
+  "honoreeRole": "Wisudawan Teknik Informatika",
+  "honoree": {
+    "fullName": "Bima Santoso, S.Kom",
+    "parents": "Universitas Sriwijaya · Angkatan 2023",
+    "photo": "/assets/groom-modern.jpg",
+    "instagram": "@bimasantoso"
+  },
+  "events": [
+    {
+      "title": "Foto Bersama & Syukuran",
+      "date": "Sabtu, 24 Juli 2027",
+      "time": "13.00 – 16.00 WIB",
+      "venue": "Auditorium Kampus & Kopi Sudut",
+      "address": "Palembang, Sumatera Selatan",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [],
+  "gallery": ["/assets/photo-gazette.jpg", "/assets/photo-cinematic.jpg"],
+  "gifts": [],
+  "initialWishes": [
+    { "nama": "Geng Lab Komputer", "kehadiran": "Hadir", "ucapan": "Congrats bro!! Akhirnya lulus juga, sukses terus karier ke depannya!" }
+  ]
+}

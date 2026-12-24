@@ -1,0 +1,45 @@
+{
+  "slug": "demo-khitanan",
+  "pageTitle": "Walimatul Khitan — Muhammad Rayyan",
+  "theme": "ranah-minang",
+  "layout": "minang-gable",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "Walimatul Khitan",
+  "coupleShort": "Muhammad Rayyan",
+  "monogram": "MR",
+  "eventDateLabel": "Minggu, 23 Mei 2027",
+  "countdownIso": "2027-05-23T09:00:00+07:00",
+  "coverImage": "/assets/photo-minang.jpg",
+  "ogImage": "/assets/photo-minang.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Ya Allah, jadikanlah putra kami anak yang shaleh, berbakti kepada kedua orang tua, cerdas, sehat, dan bermanfaat bagi agama serta sesama.",
+  "quoteSource": "Doa Orang Tua",
+  "openingNote": "Assalamu’alaikum Wr. Wb. Dengan penuh rasa syukur atas nikmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri tasyakuran khitan putra kami:",
+  "honoreeRole": "Putra yang Dikhitan",
+  "honoree": {
+    "fullName": "Muhammad Rayyan Al-Fatih",
+    "parents": "Putra dari Bapak Ahmad Fauzi & Ibu Nur Aini",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": ""
+  },
+  "events": [
+    {
+      "title": "Doa Bersama & Tasyakuran",
+      "date": "Minggu, 23 Mei 2027",
+      "time": "09.00 – 13.00 WIB",
+      "venue": "Kediaman Keluarga Besar",
+      "address": "Komplek Bukit Sejahtera Blok C-12, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [],
+  "gallery": ["/assets/photo-minang.jpg", "/assets/photo-jawa.jpg"],
+  "gifts": [
+    { "bank": "BSI", "number": "7112233445", "owner": "Ahmad Fauzi" }
+  ],
+  "initialWishes": [
+    { "nama": "Om Rudi & Tante Dewi", "kehadiran": "Hadir", "ucapan": "Barakallah Rayyan, semoga lekas pulih dan tumbuh menjadi anak yang shaleh & membanggakan!" }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "demo-reuni",
+  "pageTitle": "Reuni Akbar Alumni 2017",
+  "theme": "lontar-bali",
+  "layout": "bali-coastal",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "10 Years Reunion",
+  "coupleShort": "Alumni 2017",
+  "monogram": "17",
+  "eventDateLabel": "Minggu, 22 Agustus 2027",
+  "countdownIso": "2027-08-22T15:00:00+07:00",
+  "coverImage": "/assets/photo-bali.jpg",
+  "ogImage": "/assets/photo-bali.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Sepuluh tahun berlalu dengan cerita yang berbeda-beda — saatnya duduk bersama lagi, tertawa, dan bernostalgia.",
+  "quoteSource": "Panitia Reuni 2017",
+  "openingNote": "Halo kawan-kawan angkatan 2017! Yuk kosongkan jadwal untuk temu kangen, ramah tamah, doorprize, dan sesi foto bersama:",
+  "honoreeRole": "Reuni & Temu Kangen",
+  "honoree": {
+    "fullName": "Keluarga Besar Alumni 2017",
+    "parents": "SMA Negeri Contoh Palembang",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@alumni2017plg"
+  },
+  "events": [
+    {
+      "title": "Temu Kangen & Sunset Dinner",
+      "date": "Minggu, 22 Agustus 2027",
+      "time": "15.00 – 19.30 WIB",
+      "venue": "Riverside Garden Terrace",
+      "address": "Tepian Sungai Musi, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [],
+  "gallery": ["/assets/photo-bali.jpg", "/assets/photo-sage.jpg"],
+  "gifts": [
+    { "bank": "Mandiri (Iuran Panitia)", "number": "113001234567", "owner": "Bendahara Reuni" }
+  ],
+  "initialWishes": [
+    { "nama": "Kelas XII IPA 2", "kehadiran": "Hadir", "ucapan": "Siap kumpul full team! Kangen banget suasana sekolah dulu." }
+  ]
+}

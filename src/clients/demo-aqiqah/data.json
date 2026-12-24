@@ -1,0 +1,45 @@
+{
+  "slug": "demo-aqiqah",
+  "pageTitle": "Tasyakuran Aqiqah — Ayesha Humaira",
+  "theme": "modern-sage",
+  "layout": "botanical-garden",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "Tasyakuran Aqiqah",
+  "coupleShort": "Ayesha Humaira",
+  "monogram": "AH",
+  "eventDateLabel": "Minggu, 6 Juni 2027",
+  "countdownIso": "2027-06-06T09:00:00+07:00",
+  "coverImage": "/assets/photo-sage.jpg",
+  "ogImage": "/assets/photo-sage.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Setiap anak yang lahir tergadai dengan aqiqahnya yang disembelih untuknya pada hari ketujuh, dicukur rambutnya, dan diberi nama.",
+  "quoteSource": "HR. Tirmidzi",
+  "openingNote": "Dengan mengucapkan syukur Alhamdulillah atas lahirnya putri pertama kami, kami mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa terbaik:",
+  "honoreeRole": "Putri Tercinta",
+  "honoree": {
+    "fullName": "Ayesha Humaira Azzahra",
+    "parents": "Putri dari Bapak Rizky Pratama & Ibu Nabila Putri",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": ""
+  },
+  "events": [
+    {
+      "title": "Pengajian & Aqiqah",
+      "date": "Minggu, 6 Juni 2027",
+      "time": "09.00 – 12.00 WIB",
+      "venue": "Kediaman Kami",
+      "address": "Jl. Basuki Rahmat No. 40, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [],
+  "gallery": ["/assets/photo-sage.jpg", "/assets/photo-ivory.jpg"],
+  "gifts": [
+    { "bank": "BCA", "number": "0213456789", "owner": "Nabila Putri" }
+  ],
+  "initialWishes": [
+    { "nama": "Bude Sari", "kehadiran": "Hadir", "ucapan": "MasyaAllah selamat atas kelahiran dek Ayesha! Sehat selalu ya nak." }
+  ]
+}

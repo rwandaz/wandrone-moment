@@ -72,6 +72,11 @@ def build_couple_html(client: dict) -> str:
             "</article>"
         )
 
+    honoree = client.get("honoree")
+    if honoree:
+        role = client.get("honoreeRole", "Acara Spesial")
+        return card(honoree, "0", role)
+
     groom = client.get("groom", {})
     bride = client.get("bride", {})
     return f'{card(groom, "-0.05", "Mempelai Pria")}<div class="couple-amp" aria-hidden="true">&amp;</div>{card(bride, "0.05", "Mempelai Wanita")}'
@@ -360,13 +365,15 @@ def main() -> None:
                     shutil.copy2(item, dest)
 
         couple_short = client.get("coupleShort", slug)
-        page_title = f"Undangan Pernikahan — {couple_short}"
-        meta_desc = f"{client.get('subtitle', 'The Wedding of')} {couple_short} | {client.get('eventDateLabel', '')}"
-        og_image = abs_url(domain, client.get("ogImage") or client.get("coverImage") or "/assets/placeholder-cover.svg")
+        page_title = client.get("pageTitle") or f"Undangan — {couple_short}"
+        couple_grid_class = "couple-grid couple-grid--single" if client.get("honoree") else "couple-grid"
+        meta_desc = f"{client.get('subtitle', 'Undangan')} {couple_short} | {client.get('eventDateLabel', '')}"
+        og_image = abs_url(domain, client.get("ogImage") or client.get("coverImage") or "/assets/photo-ivory.jpg")
         canonical = f"{domain}/{slug}/"
 
         is_demo = bool(client.get("isDemo"))
-        robots_meta = "" if is_demo else '<meta name="robots" content="noindex, nofollow">'
+        is_event_demo = bool(client.get("isEventDemo"))
+        robots_meta = "" if (is_demo or is_event_demo) else '<meta name="robots" content="noindex, nofollow">'
 
         theme_key = client.get("theme", "elegan-ivory")
         layout_key = client.get("layout") or DEFAULT_LAYOUT.get(theme_key, "editorial-mag")
@@ -393,6 +400,7 @@ def main() -> None:
                 "quoteText": esc(client.get("quoteText", "")),
                 "quoteSource": esc(client.get("quoteSource", "")),
                 "openingNote": esc(client.get("openingNote", "")),
+                "coupleGridClass": esc(couple_grid_class),
                 "coupleHtml": build_couple_html(client),
                 "eventsHtml": build_events_html(client.get("events", [])),
                 "calendarBtn": build_calendar_button(client),

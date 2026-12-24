@@ -1,0 +1,43 @@
+{
+  "slug": "demo-ulangtahun",
+  "pageTitle": "Sweet Seventeen — Kayla Nadhira",
+  "theme": "elegan-ivory",
+  "layout": "editorial-mag",
+  "isDemo": false,
+  "isEventDemo": true,
+  "subtitle": "Sweet Seventeen Party",
+  "coupleShort": "Kayla Turns 17",
+  "monogram": "17",
+  "eventDateLabel": "Sabtu, 19 Juni 2027",
+  "countdownIso": "2027-06-19T18:30:00+07:00",
+  "coverImage": "/assets/photo-ivory.jpg",
+  "ogImage": "/assets/photo-ivory.jpg",
+  "musicUrl": "",
+  "googleSheetsUrl": "",
+  "quoteText": "Chapter seventeen — grateful for the memories, excited for every adventure ahead.",
+  "quoteSource": "Kayla Nadhira",
+  "openingNote": "Yuk datang dan rayakan malam ulang tahun ke-17 aku bersama teman-teman terbaik! Dress code: Warm Ivory / Beige.",
+  "honoreeRole": "Birthday Girl",
+  "honoree": {
+    "fullName": "Kayla Nadhira Putri",
+    "parents": "Putri dari Bapak Hendra & Ibu Maya",
+    "photo": "/assets/placeholder-couple.svg",
+    "instagram": "@kaylanadhira"
+  },
+  "events": [
+    {
+      "title": "Dinner & Celebration",
+      "date": "Sabtu, 19 Juni 2027",
+      "time": "18.30 – 21.30 WIB",
+      "venue": "Glasshouse Cafe & Bistro",
+      "address": "Jl. Demang Lebar Daun, Palembang",
+      "mapsUrl": "https://maps.google.com/?q=Palembang"
+    }
+  ],
+  "story": [],
+  "gallery": ["/assets/photo-ivory.jpg", "/assets/photo-korean.jpg"],
+  "gifts": [],
+  "initialWishes": [
+    { "nama": "Dinda & Circle", "kehadiran": "Hadir", "ucapan": "Happy sweet 17 Kayla!! Pasti datang dong!" }
+  ]
+}

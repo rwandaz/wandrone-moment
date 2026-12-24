@@ -400,37 +400,46 @@ body.theme-keraton-jawa .btn { border-radius: 4px; }
 }
 .lp-hero-note span { display: inline-flex; align-items: center; gap: 0.35rem; }
 
-/* Interactive Stage */
+/* Interactive Stage — Clean, Zero Overlap at Every Scroll Position */
 .stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1.4rem;
+}
+
+.stage-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
 }
 
 .stage-backdrop {
   position: absolute;
-  width: min(350px, 86%);
-  aspect-ratio: 3 / 4;
-  border-radius: 190px 190px 26px 26px;
+  width: min(312px, 82vw);
+  aspect-ratio: 9 / 16.4;
+  border-radius: 40px;
   border: 1px solid var(--line-strong);
-  transform: translate(18px, 16px);
+  transform: translate(16px, 14px);
   pointer-events: none;
+  z-index: 1;
 }
 
 .phone-frame {
   position: relative;
   z-index: 2;
-  width: min(292px, 78vw);
-  aspect-ratio: 9 / 17.2;
+  width: min(286px, 76vw);
+  aspect-ratio: 9 / 16.4;
   border-radius: 36px;
-  padding: 10px;
+  padding: 9px;
   background: #171411;
   box-shadow: var(--shadow-frame);
-  transition: transform 0.7s var(--ease-out);
+  transition: transform 0.6s var(--ease-out);
 }
-.phone-frame:hover { transform: translateY(-6px); }
+.phone-frame:hover { transform: translateY(-4px); }
 
 .phone-screen {
   position: relative;
@@ -457,7 +466,30 @@ body.theme-keraton-jawa .btn { border-radius: 4px; }
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
-.theme-pills, .filter-pills {
+.theme-pills {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, auto));
+  justify-content: center;
+  gap: 0.42rem;
+  width: 100%;
+  max-width: 440px;
+  padding: 0.65rem;
+  border-radius: 18px;
+  background: rgba(255, 253, 249, 0.88);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 480px) {
+  .theme-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 320px;
+  }
+}
+
+.filter-pills {
   position: relative;
   z-index: 3;
   display: flex;
@@ -470,12 +502,14 @@ body.theme-keraton-jawa .btn { border-radius: 4px; }
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink-muted);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.4rem 0.9rem;
+  padding: 0.36rem 0.68rem;
   border-radius: 999px;
   cursor: pointer;
-  min-height: 36px;
+  min-height: 34px;
+  text-align: center;
+  white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .theme-pill:hover, .filter-pill:hover { color: var(--ink); border-color: var(--accent); }
@@ -1409,6 +1443,73 @@ body.theme-ranah-minang .lang-btn.is-active {
 }
 @media (max-width: 640px) {
   .features-band { grid-template-columns: 1fr; }
+}
+
+/* Prominent Cultural & Editorial Surface Motifs per Template */
+body.theme-songket-maroon .inv-section,
+body.theme-songket-maroon .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23dfb45b' stroke-width='1' opacity='0.14'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z' fill='none' stroke='%23dfb45b' stroke-width='0.9' opacity='0.11'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23dfb45b' opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+body.theme-keraton-jawa .inv-section,
+body.theme-keraton-jawa .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cellipse cx='16' cy='16' rx='11' ry='7.5' transform='rotate(45 16 16)' fill='none' stroke='%236f4e32' stroke-width='1' opacity='0.13'/%3E%3Cellipse cx='40' cy='16' rx='11' ry='7.5' transform='rotate(-45 40 16)' fill='none' stroke='%236f4e32' stroke-width='1' opacity='0.13'/%3E%3Cellipse cx='16' cy='40' rx='11' ry='7.5' transform='rotate(-45 16 40)' fill='none' stroke='%236f4e32' stroke-width='1' opacity='0.13'/%3E%3Cellipse cx='40' cy='40' rx='11' ry='7.5' transform='rotate(45 40 40)' fill='none' stroke='%236f4e32' stroke-width='1' opacity='0.13'/%3E%3Ccircle cx='28' cy='28' r='2.2' fill='%238c6533' opacity='0.16'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+body.theme-ranah-minang .inv-section,
+body.theme-ranah-minang .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cpath d='M34 4 L64 34 L34 64 L4 34 Z' fill='none' stroke='%23e2b857' stroke-width='1' opacity='0.14'/%3E%3Cpath d='M0 34 L34 0 M34 68 L68 34 M0 34 L34 68 M34 0 L68 34' stroke='%23e2b857' stroke-width='0.6' opacity='0.09'/%3E%3Ccircle cx='34' cy='34' r='3' fill='none' stroke='%23e2b857' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 68px 68px;
+}
+
+body.theme-lontar-bali .inv-section,
+body.theme-lontar-bali .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 8 L42 26 L60 20 L48 34 L64 44 L45 46 L48 64 L36 50 L24 64 L27 46 L8 44 L24 34 L12 20 L30 26 Z' fill='none' stroke='%23a64b30' stroke-width='0.8' opacity='0.09'/%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+body.theme-priangan-sunda .inv-section,
+body.theme-priangan-sunda .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cpath d='M0 32 Q24 12 48 32 T96 32' fill='none' stroke='%232c5270' stroke-width='1.1' opacity='0.11'/%3E%3Cpath d='M0 44 Q24 24 48 44 T96 44' fill='none' stroke='%232c5270' stroke-width='0.8' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 96px 48px;
+}
+
+body.theme-wedding-gazette .inv-section,
+body.theme-wedding-gazette .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='24' viewBox='0 0 80 24'%3E%3Cline x1='0' y1='23' x2='80' y2='23' stroke='%23141414' stroke-width='0.6' opacity='0.07'/%3E%3C/svg%3E");
+  background-size: 80px 24px;
+}
+
+body.theme-dark-cinematic .inv-section,
+body.theme-dark-cinematic .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cpath d='M0 0 H10 M0 0 V10 M84 0 H74 M84 0 V10' fill='none' stroke='%23d8b26e' stroke-width='0.8' opacity='0.11'/%3E%3C/svg%3E");
+  background-size: 84px 84px;
+}
+
+body.theme-modern-sage .inv-section,
+body.theme-modern-sage .inv-section--alt {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M16 64 C24 44, 42 30, 62 18' fill='none' stroke='%233b5f44' stroke-width='0.9' opacity='0.09'/%3E%3Cellipse cx='34' cy='46' rx='7' ry='4' transform='rotate(-35 34 46)' fill='none' stroke='%233b5f44' stroke-width='0.8' opacity='0.1'/%3E%3Cellipse cx='50' cy='32' rx='7' ry='4' transform='rotate(-25 50 32)' fill='none' stroke='%233b5f44' stroke-width='0.8' opacity='0.1'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Single-Honoree Center Card for Non-Wedding Events (Khitanan, Aqiqah, Ultah, Wisuda, Reuni, Kantor) */
+.couple-grid--single {
+  grid-template-columns: 1fr !important;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+/* Occasion chip hover state */
+a.occasion-chip {
+  transition: transform 0.25s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+a.occasion-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffdf8;
 }
 
 /* =========================================================
