@@ -18,9 +18,8 @@
   const rawGuest = params.get("to");
   const guestName = rawGuest ? rawGuest.replace(/\+/g, " ").trim() : "";
   if (guestName) {
-    const guestEl = document.getElementById("guest-name");
+    document.querySelectorAll("#guest-name, [data-guest-name]").forEach((el) => { el.textContent = guestName; });
     const rsvpNameEl = document.getElementById("rsvp-name");
-    if (guestEl) guestEl.textContent = guestName;
     if (rsvpNameEl && !rsvpNameEl.value) rsvpNameEl.value = guestName;
   }
 
