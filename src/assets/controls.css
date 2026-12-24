@@ -1,4 +1,18 @@
-/* Shared Button, Icon & Indicator Polish for Bespoke Invitation Templates */
+/* Shared Button, Icon, Section & Responsive Polish for ALL 10 Bespoke Templates */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+h1, h2, h3, h4, p, a, span, strong, small {
+  overflow-wrap: break-word;
+}
+img {
+  max-width: 100%;
+}
+
 .icon {
   width: 1.05em;
   height: 1.05em;
@@ -344,6 +358,68 @@ body[data-tpl="jawa-pendopo"] .timeline-item {
 }
 body[data-tpl="songket-palembang"] .gallery-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Native Typography & Exact Edge Alignment per Template on Desktop & Mobile */
+body[data-tpl="songket-palembang"] .section-title { font-family: "Cinzel", Georgia, serif; color: #f6d992; }
+body[data-tpl="songket-palembang"] .inv-section { padding-inline: clamp(1.25rem, 4vw, 2.8rem); }
+body[data-tpl="songket-palembang"] .inv-inner { width: min(100%, 540px); }
+body[data-tpl="songket-palembang"] .timeline { grid-template-columns: 1fr; }
+
+body[data-tpl="wedding-gazette"] .section-title { font-family: "Libre Baskerville", Georgia, serif; color: #151412; }
+body[data-tpl="wedding-gazette"] .inv-section { border-top: 1px solid #151412; padding: 2.2rem clamp(1.2rem, 3vw, 1.8rem); }
+body[data-tpl="wedding-gazette"] .inv-inner { width: 100%; text-align: left; }
+body[data-tpl="wedding-gazette"] .ornament { display: none; }
+body[data-tpl="wedding-gazette"] .section-title { border-bottom: 2px solid #151412; padding-bottom: 0.45rem; }
+
+body[data-tpl="cinema-reel"] .section-title { font-family: "Bodoni Moda", Georgia, serif; font-weight: 500; }
+body[data-tpl="cinema-reel"] .inv-section { max-width: 1200px; margin-inline: auto; padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 5rem); }
+body[data-tpl="cinema-reel"] .inv-inner { width: 100%; }
+body[data-tpl="cinema-reel"] .timeline-item,
+body[data-tpl="cinema-reel"] .gift-card { background: transparent; border-color: rgba(214, 177, 106, 0.35); border-radius: 2px; }
+body[data-tpl="cinema-reel"] .gallery-grid img { border-radius: 2px; border-color: rgba(214, 177, 106, 0.32); }
+
+body[data-tpl="korean-studio"] .section-title { font-family: "Newsreader", Georgia, serif; font-weight: 300; font-style: italic; }
+body[data-tpl="korean-studio"] .inv-section { max-width: 780px; margin-inline: auto; border-top-color: rgba(43, 41, 38, 0.1); padding: 4rem clamp(1.25rem, 4vw, 2rem); }
+body[data-tpl="korean-studio"] .inv-inner { width: 100%; }
+body[data-tpl="korean-studio"] .ornament { display: none; }
+body[data-tpl="korean-studio"] .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+body[data-tpl="korean-studio"] .gallery-grid img { border: none; border-radius: 2px; }
+body[data-tpl="korean-studio"] .timeline-item,
+body[data-tpl="korean-studio"] .gift-card { background: transparent; border: none; border-top: 1px solid rgba(43, 41, 38, 0.14); border-radius: 0; padding-inline: 0; }
+
+body[data-tpl="bali-resort"] .section-title { font-family: "Cormorant Infant", Georgia, serif; font-style: italic; color: #9c4b32; }
+body[data-tpl="bali-resort"] .inv-section { max-width: 960px; margin-inline: auto; border-top-color: rgba(166, 75, 48, 0.16); }
+
+body[data-tpl="jawa-pendopo"] .section-title { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #4d321c; }
+body[data-tpl="jawa-pendopo"] .inv-section { border-top-color: rgba(90, 60, 34, 0.25); }
+body[data-tpl="jawa-pendopo"] .inv-inner { width: min(100%, 880px); }
+
+body[data-tpl="minang-gadang"] .section-title { font-family: "Prata", Georgia, serif; font-weight: 400; color: #f4d685; }
+body[data-tpl="minang-gadang"] .inv-section { max-width: 1040px; margin-inline: auto; border-inline: 1px solid rgba(226, 184, 87, 0.38); background: rgba(9, 33, 26, 0.72); }
+
+body[data-tpl="sunda-priangan"] .section-title { font-family: "EB Garamond", Georgia, serif; font-style: italic; color: #244560; }
+body[data-tpl="sunda-priangan"] .inv-section { max-width: 960px; margin-inline: auto; border-top-color: rgba(36, 69, 96, 0.14); }
+
+body[data-tpl="atelier-vogue"] .section-title { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-style: italic; }
+body[data-tpl="atelier-vogue"] .inv-section { max-width: 1080px; margin-inline: auto; border-top-color: rgba(32, 26, 21, 0.14); }
+body[data-tpl="atelier-vogue"] .timeline-item,
+body[data-tpl="atelier-vogue"] .gift-card { background: transparent; border-color: rgba(32, 26, 21, 0.2); border-radius: 0; }
+body[data-tpl="atelier-vogue"] .gallery-grid img { border-radius: 0; }
+
+body[data-tpl="botanical-greenhouse"] .section-title { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; color: #2b4b33; }
+body[data-tpl="botanical-greenhouse"] .inv-section { max-width: 960px; margin-inline: auto; border-top-color: rgba(54, 88, 62, 0.16); }
+
+/* Strict Mobile Safety (320px - 640px) across ALL templates */
+@media (max-width: 640px) {
+  .inv-section { padding: 2.5rem 1.15rem; }
+  .timeline { grid-template-columns: 1fr; }
+  .gift-grid { grid-template-columns: 1fr; }
+  .gift-number { font-size: 1.16rem; }
+  #countdown { gap: 0.38rem !important; }
+  #countdown strong { font-size: clamp(1.2rem, 5.5vw, 1.55rem) !important; }
+  #countdown span { font-size: 0.58rem !important; letter-spacing: 0.08em !important; }
+  body[data-tpl="minang-gadang"] .inv-section { border-inline: none; }
 }
 
 /* Floating Music Button */
