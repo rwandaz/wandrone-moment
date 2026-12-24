@@ -43,7 +43,7 @@ def build_couple_html(client: dict) -> str:
     def card(person: dict) -> str:
         ig = person.get("instagram", "")
         ig_html = (
-            f'<p style="margin:0;font-size:0.82rem;color:var(--accent-dark);font-weight:600;">{esc(ig)}</p>'
+            f'<p style="margin:0;font-size:0.82rem;color:var(--accent-strong);font-weight:600;">{esc(ig)}</p>'
             if ig
             else ""
         )
@@ -63,11 +63,12 @@ def build_couple_html(client: dict) -> str:
 
 
 def build_events_html(events: list[dict]) -> str:
+    pin_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>'
     parts = []
     for ev in events:
         maps_url = ev.get("mapsUrl", "")
         maps_btn = (
-            f'<a href="{esc(maps_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:0.85rem;">Buka Google Maps</a>'
+            f'<a href="{esc(maps_url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:0.95rem;">{pin_icon} Buka Google Maps</a>'
             if maps_url
             else ""
         )
@@ -76,7 +77,7 @@ def build_events_html(events: list[dict]) -> str:
             f'<h3>{esc(ev.get("title", ""))}</h3>'
             f'<p class="event-meta"><strong>{esc(ev.get("date", ""))}</strong></p>'
             f'<p class="event-meta">{esc(ev.get("time", ""))}</p>'
-            f'<p class="event-meta" style="margin-top:0.65rem;color:var(--text);font-weight:600;">{esc(ev.get("venue", ""))}</p>'
+            f'<p class="event-meta" style="margin-top:0.7rem;color:var(--ink);font-weight:600;">{esc(ev.get("venue", ""))}</p>'
             f'<p class="event-meta">{esc(ev.get("address", ""))}</p>'
             f"{maps_btn}"
             "</article>"
@@ -89,7 +90,7 @@ def build_story_section(story: list[dict]) -> str:
         return ""
     items = "\n".join(
         '<article class="timeline-item">'
-        f'<small>{esc(item.get("year", ""))}</small>'
+        f'<span class="timeline-year">{esc(item.get("year", ""))}</span>'
         f'<h4>{esc(item.get("title", ""))}</h4>'
         f'<p>{esc(item.get("text", ""))}</p>'
         "</article>"
@@ -97,7 +98,7 @@ def build_story_section(story: list[dict]) -> str:
     )
     return (
         '<section class="inv-section reveal">'
-        '<span class="eyebrow">Perjalanan</span>'
+        '<div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>'
         '<h2 class="section-title">Kisah Kami</h2>'
         f'<div class="timeline">{items}</div>'
         "</section>"
@@ -112,8 +113,8 @@ def build_gallery_section(gallery: list[str], couple_short: str) -> str:
         for src in gallery
     )
     return (
-        '<section class="inv-section inv-section--alt reveal">'
-        '<span class="eyebrow">Momen</span>'
+        '<section class="inv-section inv-section--alt reveal" id="galeri">'
+        '<div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>'
         '<h2 class="section-title">Galeri Foto</h2>'
         f'<div class="gallery-grid">{imgs}</div>'
         "</section>"
@@ -123,18 +124,19 @@ def build_gallery_section(gallery: list[str], couple_short: str) -> str:
 def build_gift_section(gifts: list[dict]) -> str:
     if not gifts:
         return ""
+    copy_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
     cards = "\n".join(
         '<article class="gift-card">'
         f'<div class="gift-bank">{esc(g.get("bank", ""))}</div>'
         f'<div class="gift-number">{esc(g.get("number", ""))}</div>'
         f'<p class="gift-owner">a.n. {esc(g.get("owner", ""))}</p>'
-        f'<button type="button" class="btn btn-outline btn-sm" data-copy="{esc(g.get("number", ""))}">Salin Nomor</button>'
+        f'<button type="button" class="btn btn-outline btn-sm" data-copy="{esc(g.get("number", ""))}">{copy_icon} Salin Nomor</button>'
         "</article>"
         for g in gifts
     )
     return (
         '<section class="inv-section reveal">'
-        '<span class="eyebrow">Tanda Kasih</span>'
+        '<div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>'
         '<h2 class="section-title">Amplop Digital</h2>'
         '<p class="section-lead">Doa restu Anda merupakan karunia terindah bagi kami. Jika berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>'
         f"{cards}"
@@ -160,35 +162,45 @@ def build_landing(site: dict, demos: list[dict]) -> None:
     wa_text = f"Halo {site['brandName']}, saya mau tanya paket undangan digital."
     wa_url = f"https://wa.me/{site['whatsapp']}?text={quote(wa_text)}"
 
+    arrow_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+    check_icon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>'
+
+    # Order demos cleanly so flagship local/cinematic themes lead
+    order = {"demo-songket": 0, "demo-cinematic": 1, "demo-elegan": 2, "demo-sage": 3}
+    demos_sorted = sorted(demos, key=lambda d: order.get(d["slug"], 99))
+
     demo_cards = []
-    for demo in demos:
+    for demo in demos_sorted:
         slug = demo["slug"]
         demo_cards.append(
-            '<article class="lp-card">'
-            '<div class="demo-thumb">'
-            f'<img src="{esc(demo.get("coverImage", "/assets/placeholder-cover.svg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
+            '<article class="showcase-item">'
+            f'<a class="showcase-art" href="/{esc(slug)}/?to=Nama+Tamu">'
+            f'<img src="{esc(demo.get("coverImage", "/assets/cover-ivory.svg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
+            "</a>"
+            '<div class="showcase-meta">'
+            f'<h3>{esc(demo.get("themeLabel", slug))}</h3>'
+            f'<p>{esc(demo.get("themeDescription", ""))}</p>'
+            f'<a href="/{esc(slug)}/?to=Nama+Tamu" class="showcase-link">Buka Demo {arrow_icon}</a>'
             "</div>"
-            f'<span class="eyebrow">{esc(demo.get("subtitle", "Undangan"))}</span>'
-            f'<h3 style="margin:0.3rem 0 0.45rem;">{esc(demo.get("themeLabel", slug))}</h3>'
-            f'<p style="margin:0 0 1.2rem;color:var(--text-muted);font-size:0.9rem;flex:1;">{esc(demo.get("themeDescription", ""))}</p>'
-            f'<a href="/{esc(slug)}/?to=Nama+Tamu" class="btn btn-outline btn-sm">Buka Demo</a>'
             "</article>"
         )
 
     pkg_cards = []
     for pkg in site.get("packages", []):
-        highlight = " lp-card--highlight" if pkg.get("highlight") else ""
-        badge = f'<span class="lp-badge">{esc(pkg["badge"])}</span>' if pkg.get("badge") else ""
-        features = "\n".join(f"<li>{esc(f)}</li>" for f in pkg.get("features", []))
+        featured = " pricing-col--featured" if pkg.get("highlight") else ""
+        tag = f'<span class="pricing-tag">{esc(pkg["badge"])}</span>' if pkg.get("badge") else ""
+        features = "\n".join(f"<li>{check_icon}<span>{esc(f)}</span></li>" for f in pkg.get("features", []))
         msg = f"Halo {site['brandName']}, saya tertarik paket *{pkg['name']}* ({pkg['price']})."
         order_url = f"https://wa.me/{site['whatsapp']}?text={quote(msg)}"
         btn_cls = "btn btn-primary" if pkg.get("highlight") else "btn btn-outline"
         pkg_cards.append(
-            f'<article class="lp-card{highlight}">'
-            f"{badge}"
-            f'<h3 style="margin:0;">{esc(pkg.get("name", ""))}</h3>'
-            f'<div class="lp-price">{esc(pkg.get("price", ""))}</div>'
-            f'<ul class="lp-list">{features}</ul>'
+            f'<article class="pricing-col{featured}">'
+            '<div class="pricing-head">'
+            f'<h3>{esc(pkg.get("name", ""))}</h3>'
+            f"{tag}"
+            "</div>"
+            f'<div class="pricing-price">{esc(pkg.get("price", ""))}</div>'
+            f'<ul class="pricing-features">{features}</ul>'
             f'<a href="{esc(order_url)}" target="_blank" rel="noopener" class="{btn_cls}" style="width:100%;">Pilih {esc(pkg.get("name", ""))}</a>'
             "</article>"
         )

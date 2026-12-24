@@ -34,7 +34,6 @@
     musicBtn.classList.toggle("is-playing", isPlaying);
     musicBtn.setAttribute("aria-pressed", String(isPlaying));
     musicBtn.setAttribute("aria-label", isPlaying ? "Matikan musik" : "Putar musik");
-    musicBtn.textContent = isPlaying ? "♫" : "♪";
   }
 
   function tryPlayMusic() {
@@ -132,7 +131,7 @@
     });
   });
 
-  // 6. Scroll reveal
+  // 6. Scroll reveal + quick-nav dock active state
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length > 0) {
     const io = new IntersectionObserver(
@@ -149,6 +148,29 @@
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  const dockLinks = Array.from(document.querySelectorAll(".quick-dock a"));
+  if ("IntersectionObserver" in window && dockLinks.length > 0) {
+    const sectionMap = new Map();
+    dockLinks.forEach((a) => {
+      const id = a.getAttribute("href")?.slice(1);
+      const sec = id ? document.getElementById(id) : null;
+      if (sec) sectionMap.set(sec, a);
+    });
+    const dockObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            dockLinks.forEach((l) => l.classList.remove("is-active"));
+            const active = sectionMap.get(entry.target);
+            if (active) active.classList.add("is-active");
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px" }
+    );
+    sectionMap.forEach((_, sec) => dockObserver.observe(sec));
   }
 
   // 7. RSVP & Ucapan (Google Sheets live endpoint, atau fallback WhatsApp untuk GitHub Pages)

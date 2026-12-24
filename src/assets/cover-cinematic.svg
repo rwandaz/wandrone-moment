@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="cn-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191d24"/>
+      <stop offset="55%" stop-color="#101318"/>
+      <stop offset="100%" stop-color="#090b0e"/>
+    </linearGradient>
+    <radialGradient id="cn-glow" cx="50%" cy="35%" r="52%">
+      <stop offset="0%" stop-color="#d4af6a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d4af6a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#cn-bg)"/>
+  <rect width="600" height="800" fill="url(#cn-glow)"/>
+  <rect x="46" y="46" width="508" height="708" fill="none" stroke="#d4af6a" stroke-width="1" opacity="0.38"/>
+  <path d="M46 96 V46 H96 M504 46 H554 V96 M554 704 V754 H504 M96 754 H46 V704" fill="none" stroke="#d4af6a" stroke-width="2" opacity="0.72"/>
+  <circle cx="300" cy="340" r="145" fill="none" stroke="#d4af6a" stroke-width="0.9" opacity="0.3"/>
+  <line x1="215" y1="458" x2="385" y2="458" stroke="#d4af6a" stroke-width="1" opacity="0.6"/>
+  <text x="300" y="348" text-anchor="middle" font-family="Georgia, serif" font-size="112" font-style="italic" fill="#e6c585">R&amp;T</text>
+  <text x="300" y="424" text-anchor="middle" font-family="Georgia, serif" font-size="21" letter-spacing="5" fill="#f3efe8" opacity="0.86">DARK CINEMATIC</text>
+  <text x="300" y="510" text-anchor="middle" font-family="sans-serif" font-size="15" letter-spacing="4" fill="#d4af6a" opacity="0.78">18 · 09 · 2027</text>
+</svg>
