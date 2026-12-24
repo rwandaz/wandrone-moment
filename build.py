@@ -40,7 +40,7 @@ def render_template(template: str, context: dict[str, str]) -> str:
 
 
 def build_couple_html(client: dict) -> str:
-    def card(person: dict) -> str:
+    def card(person: dict, speed: str) -> str:
         ig = person.get("instagram", "")
         ig_html = (
             f'<p style="margin:0;font-size:0.82rem;color:var(--accent-strong);font-weight:600;">{esc(ig)}</p>'
@@ -49,7 +49,7 @@ def build_couple_html(client: dict) -> str:
         )
         photo = person.get("photo") or "/assets/placeholder-couple.svg"
         return (
-            '<article class="couple-card">'
+            f'<article class="couple-card" data-parallax="{speed}" data-parallax-desktop-only="true">'
             f'<img class="couple-avatar" src="{esc(photo)}" alt="{esc(person.get("fullName", ""))}" loading="lazy">'
             f'<h3 class="couple-name">{esc(person.get("fullName", ""))}</h3>'
             f'<p class="couple-parents">{esc(person.get("parents", ""))}</p>'
@@ -59,7 +59,7 @@ def build_couple_html(client: dict) -> str:
 
     groom = client.get("groom", {})
     bride = client.get("bride", {})
-    return f'{card(groom)}<div class="couple-amp" aria-hidden="true">&amp;</div>{card(bride)}'
+    return f'{card(groom, "-0.05")}<div class="couple-amp" aria-hidden="true">&amp;</div>{card(bride, "0.05")}'
 
 
 def build_events_html(events: list[dict]) -> str:
@@ -138,8 +138,8 @@ def build_gallery_section(gallery: list[str], couple_short: str) -> str:
     if not gallery:
         return ""
     imgs = "\n".join(
-        f'<img src="{esc(src)}" alt="Galeri {esc(couple_short)}" loading="lazy">'
-        for src in gallery
+        f'<img src="{esc(src)}" data-parallax="{"-0.06" if i % 2 == 0 else "0.06"}" data-parallax-desktop-only="true" alt="Galeri {esc(couple_short)}" loading="lazy">'
+        for i, src in enumerate(gallery)
     )
     return (
         '<section class="inv-section inv-section--alt reveal" id="galeri">'
@@ -219,7 +219,7 @@ def build_landing(site: dict, demos: list[dict]) -> None:
         cat_label = demo.get("category", "Modern")
         cat_slug = demo.get("categorySlug", "modern")
         demo_cards.append(
-            f'<article class="showcase-item" data-category="{esc(cat_slug)}">'
+            f'<article class="showcase-item" data-category="{esc(cat_slug)}" data-parallax="{"-0.035" if len(demo_cards) % 2 == 0 else "0.035"}" data-parallax-desktop-only="true">'
             f'<a class="showcase-art" href="/{esc(slug)}/?to=Nama+Tamu">'
             f'<img src="{esc(demo.get("coverImage", "/assets/cover-ivory.svg"))}" alt="Preview tema {esc(demo.get("themeLabel", slug))}" loading="lazy">'
             "</a>"

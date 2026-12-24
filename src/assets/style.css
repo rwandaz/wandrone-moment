@@ -1225,11 +1225,99 @@ body.theme-keraton-jawa .btn { border-radius: 4px; }
   .inv-section { padding: 2.75rem 1.15rem; }
 }
 
+/* =========================================================
+   FULL PARALLAX SYSTEM & AMBIENT DEPTH PLANES
+   ========================================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 95;
+  pointer-events: none;
+  background: transparent;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.parallax-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.ambient-orb--1 {
+  width: clamp(220px, 34vw, 460px);
+  height: clamp(220px, 34vw, 460px);
+  top: -80px;
+  right: -120px;
+}
+
+.ambient-orb--2 {
+  width: clamp(180px, 28vw, 380px);
+  height: clamp(180px, 28vw, 380px);
+  top: 42vh;
+  left: -130px;
+}
+
+.ambient-orb--3 {
+  width: clamp(160px, 24vw, 320px);
+  height: clamp(160px, 24vw, 320px);
+  bottom: 10vh;
+  right: -90px;
+  border-style: dashed;
+}
+
+.ambient-line {
+  position: absolute;
+  width: 1px;
+  height: 38vh;
+  background: linear-gradient(180deg, transparent, var(--line-strong), transparent);
+  opacity: 0.45;
+  will-change: transform;
+}
+.ambient-line--1 { top: 18vh; left: 8vw; }
+.ambient-line--2 { top: 55vh; right: 9vw; }
+
+.inv-page, main, .lp-hero, .lp-band, .lp-closing, .lp-footer {
+  position: relative;
+  z-index: 1;
+}
+
+[data-parallax], [data-parallax-scale] {
+  will-change: transform;
+}
+
+.hero-frame img, .phone-screen img {
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .scroll-progress { display: none; }
+  .ambient-orb, .ambient-line { opacity: 0.25; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .cover-overlay { transition: opacity 0.2s ease; clip-path: none; }
   .music-fab.is-playing { animation: none; }
   .phone-frame:hover { transform: none; }
   .showcase-item:hover .showcase-art img { transform: none; }
+  [data-parallax], [data-parallax-scale] { transform: none !important; }
 }

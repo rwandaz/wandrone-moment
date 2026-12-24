@@ -17,6 +17,14 @@
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body class="theme-{{theme}} layout-{{layout}}">
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
+  <div class="parallax-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1" data-parallax="-0.15" data-parallax-mode="scroll"></div>
+    <div class="ambient-orb ambient-orb--2" data-parallax="0.11" data-parallax-mode="scroll"></div>
+    <div class="ambient-orb ambient-orb--3" data-parallax="-0.09" data-parallax-mode="scroll"></div>
+    <div class="ambient-line ambient-line--1" data-parallax="-0.2" data-parallax-mode="scroll"></div>
+    <div class="ambient-line ambient-line--2" data-parallax="0.16" data-parallax-mode="scroll"></div>
+  </div>
   <!-- Cover Overlay -->
   <div id="cover-overlay" class="cover-overlay" role="dialog" aria-modal="true" aria-labelledby="cover-title">
     <div class="cover-card">
@@ -56,10 +64,10 @@
       <!-- Hero -->
       <section class="inv-hero" id="sampul">
         <div class="inv-hero-inner">
-          <div class="hero-frame">
-            <img src="{{coverImage}}" alt="Sampul undangan {{coupleShort}}" fetchpriority="high">
+          <div class="hero-frame" data-parallax="0.1" data-parallax-mode="scroll">
+            <img src="{{coverImage}}" data-parallax-scale="0.09" alt="Sampul undangan {{coupleShort}}" fetchpriority="high">
           </div>
-          <div class="inv-hero-copy">
+          <div class="inv-hero-copy" data-parallax="-0.06" data-parallax-mode="scroll">
             <p class="cover-subtitle">{{subtitle}}</p>
             <h2 class="cover-title">{{coupleShort}}</h2>
             <p class="cover-date">{{eventDateLabel}}</p>
@@ -76,9 +84,9 @@
       <!-- Doa & Quote -->
       <section class="inv-section inv-section--alt reveal">
         <div class="inv-inner">
-          <div class="ornament" aria-hidden="true"><span class="ornament-diamond"></span></div>
+          <div class="ornament" data-parallax="-0.05" aria-hidden="true"><span class="ornament-diamond"></span></div>
           <h2 class="section-title">Doa &amp; Harapan</h2>
-          <blockquote class="quote-card">
+          <blockquote class="quote-card" data-parallax="0.045">
             “{{quoteText}}”
             <cite>{{quoteSource}}</cite>
           </blockquote>
@@ -208,5 +216,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
 </body>
 </html>
