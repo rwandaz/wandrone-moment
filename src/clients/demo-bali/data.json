@@ -22,13 +22,13 @@
   "groom": {
     "fullName": "I Gede Putrawan, S.Ars",
     "parents": "Putra Bapak I Wayan Sudarma & Ibu Ni Made Sari",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/bali-groom.jpg",
     "instagram": "@gedeputrawan"
   },
   "bride": {
     "fullName": "Ni Luh Ayu Pertiwi, S.Par",
     "parents": "Putri Bapak I Nyoman Artana & Ibu Ni Ketut Lestari",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/bali-bride.jpg",
     "instagram": "@luhayupertiwi"
   },
   "events": [
@@ -62,10 +62,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-bali.jpg",
-    "/assets/photo-bali.jpg",
-    "/assets/photo-bali.jpg",
-    "/assets/photo-bali.jpg"
+    "/assets/people/bali-gallery-1.jpg",
+    "/assets/people/bali-gallery-2.jpg",
+    "/assets/people/bali-gallery-3.jpg",
+    "/assets/people/bali-gallery-4.jpg"
   ],
   "gifts": [
     {

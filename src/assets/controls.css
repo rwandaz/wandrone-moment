@@ -360,6 +360,70 @@ body[data-tpl="songket-palembang"] .gallery-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Native Bespoke Couple Portrait Frames */
+.portrait-frame {
+  width: min(100%, 210px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  margin: 0 auto 1.15rem;
+  display: block;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+}
+body[data-tpl="songket-palembang"] .portrait-frame {
+  width: 176px;
+  border-radius: 999px 999px 8px 8px;
+  border-color: #e2b75c;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+body[data-tpl="jawa-pendopo"] .portrait-frame {
+  width: 184px;
+  border-radius: 4px;
+  border-color: #8c6230;
+}
+body[data-tpl="minang-gadang"] .portrait-frame {
+  width: 184px;
+  border-radius: 999px 999px 8px 8px;
+  border-color: #e2b857;
+}
+body[data-tpl="sunda-priangan"] .portrait-frame {
+  width: 184px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 12px 28px rgba(28, 51, 71, 0.16);
+}
+body[data-tpl="wedding-gazette"] .portrait-frame {
+  width: 180px;
+  margin-inline: 0;
+  border-radius: 0;
+  border: 1px solid #151412;
+  filter: grayscale(100%) contrast(1.06);
+}
+body[data-tpl="cinema-reel"] .portrait-frame {
+  width: 220px;
+  margin-inline: 0;
+  border-radius: 2px;
+  border-color: rgba(214, 177, 106, 0.45);
+}
+body[data-tpl="korean-studio"] .portrait-frame {
+  width: 112px;
+  margin: 0 0 0.75rem 0;
+  border-radius: 2px;
+  border: none;
+}
+body[data-tpl="atelier-vogue"] .portrait-frame {
+  width: 200px;
+  margin-inline: 0;
+  border-radius: 0;
+  border-color: rgba(32, 26, 21, 0.18);
+}
+body[data-tpl="botanical-greenhouse"] .portrait-frame {
+  width: 176px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 12px 26px rgba(31, 49, 36, 0.16);
+}
+
 /* Native Typography & Exact Edge Alignment per Template on Desktop & Mobile */
 body[data-tpl="songket-palembang"] .section-title { font-family: "Cinzel", Georgia, serif; color: #f6d992; }
 body[data-tpl="songket-palembang"] .inv-section { padding-inline: clamp(1.25rem, 4vw, 2.8rem); }

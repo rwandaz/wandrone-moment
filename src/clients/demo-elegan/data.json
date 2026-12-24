@@ -22,13 +22,13 @@
   "groom": {
     "fullName": "Raka Pratama, S.Kom",
     "parents": "Putra pertama dari Bapak Hendra Wijaya & Ibu Sari Lestari",
-    "photo": "/assets/groom-modern.jpg",
+    "photo": "/assets/people/ivory-groom.jpg",
     "instagram": "@rakapratama"
   },
   "bride": {
     "fullName": "Aulia Rahma, S.Pd",
     "parents": "Putri kedua dari Bapak Ahmad Fauzi & Ibu Nur Hidayah",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/ivory-bride.jpg",
     "instagram": "@auliarahma"
   },
   "events": [
@@ -67,10 +67,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-ivory.jpg",
-    "/assets/photo-ivory.jpg",
-    "/assets/photo-ivory.jpg",
-    "/assets/photo-ivory.jpg"
+    "/assets/people/ivory-gallery-1.jpg",
+    "/assets/people/ivory-gallery-2.jpg",
+    "/assets/people/ivory-gallery-3.jpg",
+    "/assets/people/ivory-gallery-4.jpg"
   ],
   "gifts": [
     {

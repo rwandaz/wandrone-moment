@@ -22,13 +22,13 @@
   "groom": {
     "fullName": "Dimas Aryo Wibowo, S.T",
     "parents": "Putra Bapak H. Suryanto Wibowo & Ibu Hj. Sri Rahayu",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/jawa-groom.jpg",
     "instagram": "@dimaswibowo"
   },
   "bride": {
     "fullName": "Kirana Larasati, S.Pd",
     "parents": "Putri Bapak Drs. Bambang Sudjatmiko & Ibu Endah Pratiwi",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/jawa-bride.jpg",
     "instagram": "@kiranalarasati"
   },
   "events": [
@@ -67,10 +67,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-jawa.jpg",
-    "/assets/photo-jawa.jpg",
-    "/assets/photo-jawa.jpg",
-    "/assets/photo-jawa.jpg"
+    "/assets/people/jawa-gallery-1.jpg",
+    "/assets/people/jawa-gallery-2.jpg",
+    "/assets/people/jawa-gallery-3.jpg",
+    "/assets/people/jawa-gallery-4.jpg"
   ],
   "gifts": [
     {

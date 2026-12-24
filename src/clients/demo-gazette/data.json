@@ -22,13 +22,13 @@
   "groom": {
     "fullName": "Kevin Wijaya, B.Bus",
     "parents": "Putra Bapak Hendro Wijaya & Ibu Ratna Tan",
-    "photo": "/assets/groom-modern.jpg",
+    "photo": "/assets/people/gazette-groom.jpg",
     "instagram": "@kevinwijaya"
   },
   "bride": {
     "fullName": "Vania Kusuma, S.Ds",
     "parents": "Putri Bapak Anton Kusuma & Ibu Mei Ling",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/gazette-bride.jpg",
     "instagram": "@vaniakusuma"
   },
   "events": [
@@ -67,10 +67,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-gazette.jpg",
-    "/assets/photo-gazette.jpg",
-    "/assets/photo-gazette.jpg",
-    "/assets/photo-gazette.jpg"
+    "/assets/people/gazette-gallery-1.jpg",
+    "/assets/people/gazette-gallery-2.jpg",
+    "/assets/people/gazette-gallery-3.jpg",
+    "/assets/people/gazette-gallery-4.jpg"
   ],
   "gifts": [
     {

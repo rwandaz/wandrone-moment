@@ -1,6 +1,10 @@
 # Build output (generated automatically by GitHub Actions)
 dist/
 
+# Raw uncropped contact sheets (keep only cropped optimized JPGs in src/assets/people/)
+ASET/
+src/assets/sheets/
+
 # Python
 __pycache__/
 *.py[cod]

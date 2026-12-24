@@ -20,13 +20,13 @@
   "groom": {
     "fullName": "Farhan Maulana, S.T",
     "parents": "Putra Bapak H. Ridwan & Ibu Hj. Melati",
-    "photo": "/assets/groom-modern.jpg",
+    "photo": "/assets/people/sunda-groom.jpg",
     "instagram": "@farhanmaulana"
   },
   "bride": {
     "fullName": "Citra Kirani, S.Psi",
     "parents": "Putri Bapak Ir. Wahyu & Ibu Sri Handayani",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/sunda-bride.jpg",
     "instagram": "@citrakirani"
   },
   "events": [
@@ -52,8 +52,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-sunda.jpg",
-    "/assets/photo-ivory.jpg"
+    "/assets/people/sunda-gallery-1.jpg",
+    "/assets/people/sunda-gallery-2.jpg",
+    "/assets/people/sunda-gallery-3.jpg",
+    "/assets/people/sunda-gallery-4.jpg"
   ],
   "gifts": [],
   "initialWishes": [

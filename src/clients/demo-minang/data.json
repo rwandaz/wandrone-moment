@@ -22,13 +22,13 @@
   "groom": {
     "fullName": "Fadli Ramadhan, S.E",
     "parents": "Putra Bapak H. Zainal Abidin & Ibu Hj. Rahmawati",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/minang-groom.jpg",
     "instagram": "@fadliramadhan"
   },
   "bride": {
     "fullName": "Nadira Aulia, S.Ked",
     "parents": "Putri Bapak H. Syafriadi & Ibu Hj. Desmawati",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/minang-bride.jpg",
     "instagram": "@nadiraaulia"
   },
   "events": [
@@ -62,10 +62,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-minang.jpg",
-    "/assets/photo-minang.jpg",
-    "/assets/photo-minang.jpg",
-    "/assets/photo-minang.jpg"
+    "/assets/people/minang-gallery-1.jpg",
+    "/assets/people/minang-gallery-2.jpg",
+    "/assets/people/minang-gallery-3.jpg",
+    "/assets/people/minang-gallery-4.jpg"
   ],
   "gifts": [
     {

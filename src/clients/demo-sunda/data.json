@@ -22,13 +22,13 @@
   "groom": {
     "fullName": "Arif Hidayat, S.Kom",
     "parents": "Putra Bapak H. Asep Supriatna & Ibu Hj. Euis Kartika",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/sunda-groom.jpg",
     "instagram": "@arifhidayat"
   },
   "bride": {
     "fullName": "Rania Putri, S.Psi",
     "parents": "Putri Bapak Ir. Dadan Darmawan & Ibu Nenden Suryani",
-    "photo": "/assets/placeholder-couple.svg",
+    "photo": "/assets/people/sunda-bride.jpg",
     "instagram": "@raniaputri"
   },
   "events": [
@@ -62,10 +62,10 @@
     }
   ],
   "gallery": [
-    "/assets/photo-sunda.jpg",
-    "/assets/photo-sunda.jpg",
-    "/assets/photo-sunda.jpg",
-    "/assets/photo-sunda.jpg"
+    "/assets/people/sunda-gallery-1.jpg",
+    "/assets/people/sunda-gallery-2.jpg",
+    "/assets/people/sunda-gallery-3.jpg",
+    "/assets/people/sunda-gallery-4.jpg"
   ],
   "gifts": [
     {
