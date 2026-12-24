@@ -342,7 +342,8 @@ def main() -> None:
         shutil.copytree(tools_src, DIST / "tools")
 
     site = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
-    inv_template = (SRC / "templates" / "invitation.html").read_text(encoding="utf-8")
+    default_template = (SRC / "templates" / "invitation.html").read_text(encoding="utf-8")
+    template_cache: dict[str, str] = {"invitation.html": default_template}
     domain = site.get("domain", "https://domainanda.com").rstrip("/")
 
     demos: list[dict] = []
@@ -379,6 +380,12 @@ def main() -> None:
         layout_key = client.get("layout") or DEFAULT_LAYOUT.get(theme_key, "editorial-mag")
         font_href = FONT_MAP.get(theme_key, FONT_MAP["elegan-ivory"])
 
+        tpl_name = client.get("template") or "invitation.html"
+        if tpl_name not in template_cache:
+            tpl_path = SRC / "templates" / tpl_name
+            template_cache[tpl_name] = tpl_path.read_text(encoding="utf-8") if tpl_path.exists() else default_template
+        inv_template = template_cache[tpl_name]
+
         rendered = render_template(
             inv_template,
             {
@@ -395,7 +402,7 @@ def main() -> None:
                 "coupleShort": esc(couple_short),
                 "eventDateLabel": esc(client.get("eventDateLabel", "")),
                 "countdownIso": esc(client.get("countdownIso", "")),
-                "coverImage": esc(client.get("coverImage") or "/assets/placeholder-cover.svg"),
+                "coverImage": esc(client.get("coverImage") or "/assets/photo-ivory.jpg"),
                 "musicUrl": esc(client.get("musicUrl", "")),
                 "quoteText": esc(client.get("quoteText", "")),
                 "quoteSource": esc(client.get("quoteSource", "")),
@@ -413,6 +420,12 @@ def main() -> None:
                 "slug": esc(slug),
                 "initialWishesHtml": build_wishes_html(client.get("initialWishes", [])),
                 "brandName": esc(site["brandName"]),
+                "groomName": esc(client.get("groom", {}).get("fullName", client.get("honoree", {}).get("fullName", ""))),
+                "groomParents": esc(client.get("groom", {}).get("parents", client.get("honoree", {}).get("parents", ""))),
+                "brideName": esc(client.get("bride", {}).get("fullName", "")),
+                "brideParents": esc(client.get("bride", {}).get("parents", "")),
+                "primaryVenue": esc(client.get("events", [{}])[0].get("venue", "")),
+                "primaryMaps": esc(client.get("events", [{}])[0].get("mapsUrl", "")),
             },
         )
         (out_dir / "index.html").write_text(rendered, encoding="utf-8")

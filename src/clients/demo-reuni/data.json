@@ -35,11 +35,23 @@
     }
   ],
   "story": [],
-  "gallery": ["/assets/photo-bali.jpg", "/assets/photo-sage.jpg"],
+  "gallery": [
+    "/assets/photo-bali.jpg",
+    "/assets/photo-sage.jpg"
+  ],
   "gifts": [
-    { "bank": "Mandiri (Iuran Panitia)", "number": "113001234567", "owner": "Bendahara Reuni" }
+    {
+      "bank": "Mandiri (Iuran Panitia)",
+      "number": "113001234567",
+      "owner": "Bendahara Reuni"
+    }
   ],
   "initialWishes": [
-    { "nama": "Kelas XII IPA 2", "kehadiran": "Hadir", "ucapan": "Siap kumpul full team! Kangen banget suasana sekolah dulu." }
-  ]
+    {
+      "nama": "Kelas XII IPA 2",
+      "kehadiran": "Hadir",
+      "ucapan": "Siap kumpul full team! Kangen banget suasana sekolah dulu."
+    }
+  ],
+  "template": "bali-resort.html"
 }

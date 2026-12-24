@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #07080a; color: #f2ece2; font-family: "Space Grotesk", sans-serif; line-height: 1.65; overflow-x: clip; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    /* Film Slate Intro */
+    .slate {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: #050608;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .slate.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .slate-meta { font-size: 0.72rem; letter-spacing: 0.34em; color: #d6b16a; text-transform: uppercase; }
+    .slate h1 { font-family: "Bodoni Moda", serif; font-size: clamp(2.6rem, 7vw, 5.2rem); margin: 0.5rem 0; font-weight: 500; }
+    .play-btn {
+      margin-top: 2rem;
+      background: transparent;
+      border: 1px solid #d6b16a;
+      color: #f2ece2;
+      padding: 0.85rem 2.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .play-btn:hover { background: #d6b16a; color: #07080a; }
+    /* Cinema HUD Strip */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 1.8rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(242,236,226,0.75);
+      pointer-events: none;
+    }
+    .reel-hero {
+      position: relative;
+      height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(2rem, 6vw, 5rem);
+      overflow: hidden;
+    }
+    .reel-hero img {
+      position: absolute;
+      inset: -14% 0;
+      width: 100%;
+      height: 128%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .reel-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(7,8,10,0.28) 0%, rgba(7,8,10,0.88) 100%);
+    }
+    .reel-title { position: relative; z-index: 2; max-width: 780px; }
+    .reel-title h2 { font-family: "Bodoni Moda", serif; font-size: clamp(2.8rem, 7.5vw, 6.2rem); line-height: 0.96; margin: 0.4rem 0 0.8rem; font-weight: 500; }
+    .reel-title p { color: #d6b16a; letter-spacing: 0.22em; font-size: 0.78rem; text-transform: uppercase; margin: 0; }
+    .viewfinder { position: relative; }
+    .viewfinder::before, .viewfinder::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: rgba(214,177,106,0.65);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .viewfinder::before { top: 2rem; left: 2rem; border-width: 1px 0 0 1px; z-index: 3; }
+    .viewfinder::after { top: 2rem; right: 2rem; border-width: 1px 1px 0 0; z-index: 3; }
+    .scene {
+      padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 6vw, 5rem);
+      border-top: 1px solid rgba(214,177,106,0.2);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .scene-split { display: grid; grid-template-columns: 0.35fr 0.65fr; gap: 2.5rem; align-items: start; }
+    .scene-label { font-size: 0.72rem; letter-spacing: 0.26em; color: #d6b16a; text-transform: uppercase; }
+    .scene h3 { font-family: "Bodoni Moda", serif; font-size: clamp(1.9rem, 4vw, 3rem); margin: 0 0 1rem; font-weight: 500; line-height: 1.08; }
+    .event-stack { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .event-stack .event-card { border-top: 1px solid #d6b16a; padding-top: 1.25rem; }
+    .event-stack .event-card h3 { font-family: "Bodoni Moda", serif; font-size: 1.8rem; margin: 0 0 0.4rem; }
+    .event-stack .event-meta { margin: 0.15rem 0; color: #b9b1a3; font-size: 0.92rem; }
+    .event-stack .btn { display: inline-block; margin-top: 0.9rem; color: #d6b16a; text-decoration: none; border-bottom: 1px solid #d6b16a; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; padding-bottom: 0.2rem; }
+    .countdown-line { display: flex; gap: 2rem; margin-top: 1.6rem; flex-wrap: wrap; }
+    .countdown-line strong { font-family: "Bodoni Moda", serif; font-size: 2.4rem; display: block; line-height: 1; color: #d6b16a; }
+    .countdown-line span { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #a79f92; }
+    .line-form { display: grid; gap: 1.35rem; max-width: 560px; }
+    .line-form input, .line-form select, .line-form textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(242,236,226,0.35);
+      padding: 0.7rem 0;
+      outline: none;
+    }
+    .line-form input:focus, .line-form textarea:focus { border-bottom-color: #d6b16a; }
+    .wishes-list { margin-top: 2rem; display: grid; gap: 1rem; max-width: 560px; }
+    .wish-item { border-bottom: 1px solid rgba(242,236,226,0.14); padding-bottom: 0.85rem; }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .wish-badge { color: #d6b16a; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .wish-item p { margin: 0.25rem 0 0; color: #b9b1a3; font-size: 0.88rem; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #d6b16a; color: #07080a; padding: 0.6rem 1.2rem; font-size: 0.78rem; opacity: 0; pointer-events: none; transition: 0.25s ease; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90; }
+    .scroll-progress-bar { height: 100%; background: #d6b16a; transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 780px) {
+      .scene-split { grid-template-columns: 1fr; gap: 1rem; }
+      .viewfinder::before, .viewfinder::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <div class="hud-top">
+    <span>24 FPS · {{coupleShort}}</span>
+    <span>{{eventDateLabel}}</span>
+  </div>
+
+  <!-- Dark Film Slate -->
+  <div id="cover-overlay" class="slate" role="dialog" aria-modal="true">
+    <span class="slate-meta">{{subtitle}}</span>
+    <h1>{{coupleShort}}</h1>
+    <p style="margin:0.4rem 0 0;color:#b9b1a3;font-size:0.9rem;">Undangan khusus untuk <strong id="guest-name" style="color:#f2ece2;">Tamu Undangan</strong></p>
+    <button id="open-invitation" type="button" class="play-btn">Putar Undangan ▸</button>
+  </div>
+
+  <section class="reel-hero viewfinder">
+    <img src="{{coverImage}}" data-parallax-bg="0.38" alt="{{coupleShort}}">
+    <div class="reel-scrim"></div>
+    <div class="reel-title" data-parallax="-0.12" data-parallax-mode="scroll">
+      <p>{{subtitle}} — {{primaryVenue}}</p>
+      <h2>{{coupleShort}}</h2>
+      <div id="countdown" class="countdown-line" data-target="{{countdownIso}}">
+        <div><strong data-unit="days">00</strong><span>Hari</span></div>
+        <div><strong data-unit="hours">00</strong><span>Jam</span></div>
+        <div><strong data-unit="minutes">00</strong><span>Min</span></div>
+        <div><strong data-unit="seconds">00</strong><span>Dtk</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="scene-split">
+      <span class="scene-label">01 / Prolog</span>
+      <div>
+        <h3 style="font-style:italic;">“{{quoteText}}”</h3>
+        <p style="color:#d6b16a;letter-spacing:0.2em;text-transform:uppercase;font-size:0.75rem;">— {{quoteSource}}</p>
+        <p style="color:#b9b1a3;margin-top:2rem;">{{openingNote}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="scene-split">
+      <span class="scene-label">02 / Pemeran</span>
+      <div>
+        <h3 style="margin-bottom:0.25rem;">{{groomName}}</h3>
+        <p style="color:#b9b1a3;margin:0 0 2.2rem;">{{groomParents}}</p>
+        <h3 style="margin-bottom:0.25rem;">{{brideName}}</h3>
+        <p style="color:#b9b1a3;margin:0;">{{brideParents}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene">
+    <div class="scene-split">
+      <span class="scene-label">03 / Jadwal</span>
+      <div>
+        <div class="event-stack">{{eventsHtml}}</div>
+        {{calendarBtn}}
+        {{liveStreamSection}}
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="rsvp">
+    <div class="scene-split">
+      <span class="scene-label">04 / RSVP</span>
+      <div>
+        <h3>Konfirmasi Kehadiran</h3>
+        <form id="rsvp-form" class="line-form" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+          <input type="hidden" name="slug" value="{{slug}}">
+          <input id="rsvp-name" name="nama" required placeholder="Nama lengkap Anda">
+          <select id="rsvp-status" name="kehadiran"><option value="Hadir" style="color:#000;">Hadir</option><option value="Tidak Hadir" style="color:#000;">Belum bisa hadir</option><option value="Ragu-ragu" style="color:#000;">Masih ragu</option></select>
+          <select id="rsvp-count" name="jumlah"><option value="1" style="color:#000;">1 Orang</option><option value="2" style="color:#000;">2 Orang</option><option value="3" style="color:#000;">3 Orang</option></select>
+          <textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Ucapan &amp; doa Anda..."></textarea>
+          <button type="submit" class="play-btn" style="margin-top:0.5rem;width:max-content;">Kirim Konfirmasi</button>
+        </form>
+        <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="scene" style="text-align:center;color:#9b9284;font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;">
+    Produksi oleh <a href="/" style="color:#d6b16a;text-decoration:none;">{{brandName}}</a>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>

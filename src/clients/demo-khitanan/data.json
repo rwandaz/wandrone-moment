@@ -35,11 +35,23 @@
     }
   ],
   "story": [],
-  "gallery": ["/assets/photo-minang.jpg", "/assets/photo-jawa.jpg"],
+  "gallery": [
+    "/assets/photo-minang.jpg",
+    "/assets/photo-jawa.jpg"
+  ],
   "gifts": [
-    { "bank": "BSI", "number": "7112233445", "owner": "Ahmad Fauzi" }
+    {
+      "bank": "BSI",
+      "number": "7112233445",
+      "owner": "Ahmad Fauzi"
+    }
   ],
   "initialWishes": [
-    { "nama": "Om Rudi & Tante Dewi", "kehadiran": "Hadir", "ucapan": "Barakallah Rayyan, semoga lekas pulih dan tumbuh menjadi anak yang shaleh & membanggakan!" }
-  ]
+    {
+      "nama": "Om Rudi & Tante Dewi",
+      "kehadiran": "Hadir",
+      "ucapan": "Barakallah Rayyan, semoga lekas pulih dan tumbuh menjadi anak yang shaleh & membanggakan!"
+    }
+  ],
+  "template": "songket-palembang.html"
 }

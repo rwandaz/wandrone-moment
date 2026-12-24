@@ -43,9 +43,17 @@
     }
   ],
   "story": [],
-  "gallery": ["/assets/photo-cinematic.jpg", "/assets/photo-gazette.jpg"],
+  "gallery": [
+    "/assets/photo-cinematic.jpg",
+    "/assets/photo-gazette.jpg"
+  ],
   "gifts": [],
   "initialWishes": [
-    { "nama": "Tim Kreatif Palembang", "kehadiran": "Hadir", "ucapan": "Terima kasih atas undangannya, siap hadir dan sukseskan acara!" }
-  ]
+    {
+      "nama": "Tim Kreatif Palembang",
+      "kehadiran": "Hadir",
+      "ucapan": "Terima kasih atas undangannya, siap hadir dan sukseskan acara!"
+    }
+  ],
+  "template": "cinema-reel.html"
 }

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #e6e0d3;
+      color: #151412;
+      font-family: "Libre Baskerville", Georgia, serif;
+      line-height: 1.72;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; }
+    .paper {
+      width: min(100%, 1060px);
+      margin: 0 auto;
+      background: #f6f2e9;
+      border-inline: 2px solid #151412;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.16);
+      position: relative;
+      overflow-x: clip;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 1.4rem;
+      border-bottom: 1px solid #151412;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    .topbar nav a { text-decoration: none; border-bottom: 1px solid transparent; }
+    .topbar nav a:hover { border-color: #7c1f28; color: #7c1f28; }
+    .masthead {
+      text-align: center;
+      padding: 1.7rem 1.4rem 1.3rem;
+      border-bottom: 4px double #151412;
+    }
+    .masthead h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 6.5vw, 4.6rem);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .edition-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 1.4rem;
+      border-bottom: 1px solid #151412;
+      color: #7c1f28;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .frontpage {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      border-bottom: 2px solid #151412;
+    }
+    .front-lead {
+      padding: 2rem 1.8rem;
+      border-right: 1px solid #151412;
+    }
+    .front-lead h2 {
+      font-size: clamp(2rem, 4.6vw, 3.25rem);
+      line-height: 1.05;
+      margin: 0.45rem 0 1rem;
+    }
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.4rem;
+      line-height: 0.82;
+      padding: 0.1rem 0.5rem 0 0;
+      font-weight: 700;
+      color: #7c1f28;
+    }
+    .front-photo {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #eee8db;
+    }
+    .photo-box {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #151412;
+      aspect-ratio: 3/4;
+    }
+    .photo-box img {
+      position: absolute;
+      inset: -12% 0;
+      width: 100%;
+      height: 124%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+    }
+    .photo-caption {
+      margin-top: 0.65rem;
+      font-style: italic;
+      font-size: 0.8rem;
+      color: #4a453f;
+    }
+    .band {
+      padding: 2.2rem 1.8rem;
+      border-bottom: 1px solid #151412;
+    }
+    .band-title {
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #151412;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .band-title h3 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); }
+    .columns-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .col-rule { border-right: 1px solid #151412; padding-right: 2rem; }
+    .classified-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .classified-grid .event-card {
+      border: 1px solid #151412;
+      padding: 1.25rem;
+      background: #faf7f0;
+    }
+    .classified-grid .event-card h3 { margin: 0 0 0.4rem; color: #7c1f28; font-size: 1.35rem; }
+    .classified-grid .event-meta { margin: 0.15rem 0; font-size: 0.88rem; }
+    .classified-grid .btn {
+      display: inline-block;
+      margin-top: 0.85rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid #151412;
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      background: #151412;
+      color: #f6f2e9;
+    }
+    .countdown-strip {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1rem 0 0;
+      margin-top: 1.25rem;
+      border-top: 1px dashed #151412;
+      flex-wrap: wrap;
+    }
+    .countdown-strip div strong { font-size: 1.55rem; display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+    .coupon {
+      border: 2px dashed #151412;
+      padding: 1.6rem;
+      background: #faf7f0;
+    }
+    .coupon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field label { display: block; font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #151412;
+      background: #fffdf8;
+      border-radius: 0;
+    }
+    .press-btn {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border: 2px solid #151412;
+      background: #7c1f28;
+      color: #fffdf8;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .wishes-list { margin-top: 1.4rem; display: grid; gap: 0.75rem; }
+    .wish-item { border-bottom: 1px solid rgba(21,20,18,0.28); padding-bottom: 0.7rem; }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .wish-badge { color: #7c1f28; font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; }
+    .wish-item p { margin: 0.25rem 0 0; font-size: 0.88rem; color: #3c3832; }
+    .gift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .gift-card { border: 1px solid #151412; padding: 1.1rem; background: #faf7f0; }
+    .gift-bank { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: #7c1f28; font-weight: 600; }
+    .gift-number { font-size: 1.2rem; font-weight: 700; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+    .gift-card button { background: #151412; color: #f6f2e9; border: none; padding: 0.4rem 0.85rem; cursor: pointer; font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #151412; color: #f6f2e9; padding: 0.6rem 1.2rem; font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; opacity: 0; pointer-events: none; transition: 0.25s ease; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .footer { padding: 1.5rem 1.8rem; text-align: center; background: #151412; color: #f6f2e9; }
+    .footer a { color: #e8c98e; }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; pointer-events: none; }
+    .scroll-progress-bar { height: 100%; background: #7c1f28; transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 780px) {
+      .frontpage, .columns-2, .coupon-grid { grid-template-columns: 1fr; }
+      .front-lead { border-right: none; border-bottom: 1px solid #151412; }
+      .col-rule { border-right: none; padding-right: 0; border-bottom: 1px solid #151412; padding-bottom: 1.4rem; }
+      .band, .front-lead { padding: 1.4rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <article class="paper">
+    <header class="topbar mono">
+      <span>KEPADA: <strong id="guest-name">Tamu Undangan</strong></span>
+      <nav aria-label="Navigasi koran">
+        <a href="#headline">Berita</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#rsvp">Kupon RSVP</a>
+      </nav>
+    </header>
+
+    <div class="masthead">
+      <h1>The Wedding Gazette</h1>
+    </div>
+    <div class="edition-bar mono">
+      <span>{{subtitle}}</span>
+      <span>{{eventDateLabel}}</span>
+      <span>{{primaryVenue}}</span>
+    </div>
+
+    <section class="frontpage" id="headline">
+      <div class="front-lead">
+        <span class="mono" style="color:#7c1f28;">Headline Utama</span>
+        <h2>{{coupleShort}}</h2>
+        <p class="dropcap">{{openingNote}}</p>
+        <p style="font-style:italic;color:#4a453f;">“{{quoteText}}” — <strong>{{quoteSource}}</strong></p>
+        <div id="countdown" class="countdown-strip mono" data-target="{{countdownIso}}">
+          <div><strong data-unit="days">00</strong>Hari</div>
+          <div><strong data-unit="hours">00</strong>Jam</div>
+          <div><strong data-unit="minutes">00</strong>Min</div>
+          <div><strong data-unit="seconds">00</strong>Dtk</div>
+        </div>
+        {{calendarBtn}}
+      </div>
+      <div class="front-photo">
+        <div class="photo-box">
+          <img src="{{coverImage}}" data-parallax-bg="0.32" alt="Foto {{coupleShort}}">
+        </div>
+        <p class="photo-caption">Foto edisi spesial — {{coupleShort}} ({{eventDateLabel}})</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="band-title"><h3>Profil Utama</h3><span class="mono">Halaman 02</span></div>
+      <div class="columns-2">
+        <div class="col-rule">
+          <h4 style="margin:0 0 0.25rem;font-size:1.4rem;">{{groomName}}</h4>
+          <p style="margin:0;font-size:0.9rem;color:#4a453f;">{{groomParents}}</p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 0.25rem;font-size:1.4rem;">{{brideName}}</h4>
+          <p style="margin:0;font-size:0.9rem;color:#4a453f;">{{brideParents}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="jadwal">
+      <div class="band-title"><h3>Iklan Jadwal &amp; Lokasi</h3><span class="mono">Halaman 03</span></div>
+      <div class="classified-grid">{{eventsHtml}}</div>
+      {{liveStreamSection}}
+    </section>
+
+    <section class="band" id="rsvp">
+      <div class="band-title"><h3>Kupon Konfirmasi &amp; Doa</h3><span class="mono">Potong &amp; Kirim</span></div>
+      <form id="rsvp-form" class="coupon" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+        <input type="hidden" name="slug" value="{{slug}}">
+        <div class="coupon-grid">
+          <div class="field"><label for="rsvp-name">Nama Pembaca / Tamu</label><input id="rsvp-name" name="nama" required placeholder="Nama Anda"></div>
+          <div class="field"><label for="rsvp-status">Status Hadir</label><select id="rsvp-status" name="kehadiran"><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option><option value="Ragu-ragu">Ragu-ragu</option></select></div>
+        </div>
+        <div class="field" style="margin-top:0.85rem;"><label for="rsvp-count">Jumlah</label><select id="rsvp-count" name="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option></select></div>
+        <div class="field" style="margin-top:0.85rem;"><label for="rsvp-wish">Ucapan / Surat Pembaca</label><textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Tulis doa terbaik Anda..."></textarea></div>
+        <button type="submit" class="press-btn">Kirim Konfirmasi Redaksi</button>
+      </form>
+      <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+    </section>
+
+    <footer class="footer mono">
+      Diterbitkan oleh <a href="/">{{brandName}}</a> · {{coupleShort}}
+    </footer>
+  </article>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>

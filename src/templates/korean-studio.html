@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f6f3ee; color: #2b2926; font-family: "Manrope", sans-serif; line-height: 1.8; overflow-x: clip; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .quiet-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.35rem clamp(1.25rem, 5vw, 3.5rem);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #776d62;
+    }
+    .quiet-nav a { color: #2b2926; text-decoration: none; border-bottom: 1px solid #2b2926; padding-bottom: 0.15rem; }
+    .book-hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem clamp(1.25rem, 5vw, 3rem) 5rem;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .book-photo { position: relative; overflow: hidden; aspect-ratio: 3/4; background: #e8e1d7; }
+    .book-photo img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; }
+    .book-copy h1 { font-family: "Newsreader", Georgia, serif; font-weight: 300; font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: 1.05; margin: 0.6rem 0 1.2rem; }
+    .book-copy p { color: #6c6359; font-size: 0.95rem; max-width: 36ch; }
+    .book-section {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4.5rem clamp(1.25rem, 5vw, 2rem);
+      border-top: 1px solid rgba(43,41,38,0.1);
+    }
+    .book-section h2 { font-family: "Newsreader", serif; font-weight: 300; font-style: italic; font-size: clamp(1.85rem, 3.5vw, 2.5rem); margin: 0 0 1.6rem; }
+    .book-row { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid rgba(43,41,38,0.08); }
+    .book-row small { color: #847a6e; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.68rem; }
+    .event-stack .event-card { padding: 1.5rem 0; border-top: 1px solid rgba(43,41,38,0.12); }
+    .event-stack .event-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 1.6rem; margin: 0 0 0.3rem; }
+    .event-stack .event-meta { margin: 0.12rem 0; color: #6c6359; font-size: 0.92rem; }
+    .event-stack .btn { display: inline-block; margin-top: 0.7rem; color: #2b2926; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid #2b2926; padding-bottom: 0.15rem; }
+    .countdown-quiet { display: flex; gap: 1.8rem; margin-top: 1.8rem; flex-wrap: wrap; }
+    .countdown-quiet strong { font-family: "Newsreader", serif; font-weight: 300; font-size: 2rem; display: block; line-height: 1; }
+    .countdown-quiet span { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: #847a6e; }
+    .quiet-form { display: grid; gap: 1.2rem; }
+    .quiet-form input, .quiet-form select, .quiet-form textarea {
+      width: 100%; border: none; border-bottom: 1px solid rgba(43,41,38,0.28); background: transparent; padding: 0.65rem 0; outline: none;
+    }
+    .quiet-btn { margin-top: 0.6rem; width: max-content; background: #2b2926; color: #f6f3ee; border: none; padding: 0.8rem 2rem; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.74rem; cursor: pointer; }
+    .wishes-list { margin-top: 2.5rem; display: grid; gap: 1.2rem; }
+    .wish-item { border-top: 1px solid rgba(43,41,38,0.1); padding-top: 1rem; }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .wish-badge { color: #847a6e; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .wish-item p { margin: 0.3rem 0 0; color: #6c6359; font-size: 0.9rem; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #2b2926; color: #f6f3ee; padding: 0.6rem 1.2rem; font-size: 0.78rem; opacity: 0; pointer-events: none; transition: 0.25s ease; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90; }
+    .scroll-progress-bar { height: 100%; background: #2b2926; transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 780px) {
+      .book-hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 1rem; }
+      .book-row { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <header class="quiet-nav">
+    <span>For <strong id="guest-name" style="color:#2b2926;">Tamu Undangan</strong></span>
+    <a href="#rsvp">RSVP</a>
+  </header>
+
+  <section class="book-hero">
+    <div class="book-photo">
+      <img src="{{coverImage}}" data-parallax-bg="0.28" alt="{{coupleShort}}">
+    </div>
+    <div class="book-copy">
+      <small style="letter-spacing:0.22em;text-transform:uppercase;color:#847a6e;font-size:0.68rem;">{{subtitle}}</small>
+      <h1>{{coupleShort}}</h1>
+      <p>{{eventDateLabel}} · {{primaryVenue}}</p>
+      <p style="margin-top:1.4rem;font-family:'Newsreader',serif;font-style:italic;font-size:1.18rem;color:#4a433c;">“{{quoteText}}”</p>
+      <div id="countdown" class="countdown-quiet" data-target="{{countdownIso}}">
+        <div><strong data-unit="days">00</strong><span>Days</span></div>
+        <div><strong data-unit="hours">00</strong><span>Hrs</span></div>
+        <div><strong data-unit="minutes">00</strong><span>Min</span></div>
+        <div><strong data-unit="seconds">00</strong><span>Sec</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book-section">
+    <h2>The Invitation</h2>
+    <p style="color:#6c6359;margin-bottom:2rem;">{{openingNote}}</p>
+    <div class="book-row"><small>Groom / Honoree</small><div><strong>{{groomName}}</strong><br><span style="color:#6c6359;font-size:0.9rem;">{{groomParents}}</span></div></div>
+    <div class="book-row"><small>Bride</small><div><strong>{{brideName}}</strong><br><span style="color:#6c6359;font-size:0.9rem;">{{brideParents}}</span></div></div>
+  </section>
+
+  <section class="book-section">
+    <h2>Itinerary</h2>
+    <div class="event-stack">{{eventsHtml}}</div>
+    {{calendarBtn}}
+    {{liveStreamSection}}
+  </section>
+
+  <section class="book-section" id="rsvp">
+    <h2>Leave a note</h2>
+    <form id="rsvp-form" class="quiet-form" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+      <input type="hidden" name="slug" value="{{slug}}">
+      <input id="rsvp-name" name="nama" required placeholder="Your name">
+      <select id="rsvp-status" name="kehadiran"><option value="Hadir">Will attend</option><option value="Tidak Hadir">Unable to attend</option><option value="Ragu-ragu">Not sure yet</option></select>
+      <select id="rsvp-count" name="jumlah"><option value="1">1 Guest</option><option value="2">2 Guests</option><option value="3">3 Guests</option></select>
+      <textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Write your wishes..."></textarea>
+      <button type="submit" class="quiet-btn">Send RSVP</button>
+    </form>
+    <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+  </section>
+
+  <footer class="book-section" style="text-align:center;color:#847a6e;font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;">
+    <a href="/" style="color:#2b2926;text-decoration:none;">{{brandName}}</a>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>

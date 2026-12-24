@@ -85,5 +85,6 @@
       "kehadiran": "Hadir",
       "ucapan": "Rahajeng ngemargiang grahasta asrama Gede & Luh! Dumogi langgeng riwekasan."
     }
-  ]
+  ],
+  "template": "bali-resort.html"
 }

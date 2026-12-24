@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #1c070b;
+      color: #faf0e1;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    /* Split Velvet Curtain Cover */
+    .curtain-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: grid;
+      place-items: center;
+      pointer-events: auto;
+    }
+    .curtain-wrap.is-hidden { pointer-events: none; visibility: hidden; transition: visibility 1s ease; }
+    .curtain-left, .curtain-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z' fill='none' stroke='%23e2b75c' stroke-width='1' opacity='0.22'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23e2b75c' opacity='0.26'/%3E%3C/svg%3E"),
+        linear-gradient(135deg, #3c0f17, #20070c);
+      border-color: #e2b75c;
+      transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .curtain-left { left: 0; border-right: 1px solid #e2b75c; }
+    .curtain-right { right: 0; border-left: 1px solid #e2b75c; }
+    .curtain-wrap.is-hidden .curtain-left { transform: translateX(-100%); }
+    .curtain-wrap.is-hidden .curtain-right { transform: translateX(100%); }
+    .curtain-center {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 2.2rem 1.8rem;
+      width: min(90%, 380px);
+      background: rgba(24, 6, 10, 0.92);
+      border: 1px solid #e2b75c;
+      outline: 1px solid rgba(226,183,92,0.45);
+      outline-offset: -8px;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+    .curtain-wrap.is-hidden .curtain-center { opacity: 0; transform: scale(0.92); }
+    .palace-title { font-family: "Cinzel", Georgia, serif; letter-spacing: 0.08em; color: #f2d287; margin: 0.35rem 0; }
+    .palace-btn {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: 0.78rem 1.8rem;
+      border: 1px solid #e2b75c;
+      background: #e2b75c;
+      color: #21070b;
+      font-family: "Cinzel", serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    /* Palace Split Layout */
+    .palace { display: grid; grid-template-columns: 44% 56%; min-height: 100dvh; }
+    .pillar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem 2.4rem;
+      border-right: 1px solid rgba(226,183,92,0.45);
+    }
+    .pillar img {
+      position: absolute;
+      inset: -10% 0;
+      width: 100%;
+      height: 120%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .pillar-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(28,7,11,0.28) 0%, rgba(28,7,11,0.88) 100%);
+    }
+    .pillar-copy { position: relative; z-index: 2; }
+    .pillar-copy h1 { font-family: "Cinzel", serif; font-size: clamp(2.1rem, 3.6vw, 3.3rem); margin: 0.25rem 0; color: #f6d992; line-height: 1.08; }
+    .scroll-col {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cpath d='M34 4 L64 34 L34 64 L4 34 Z' fill='none' stroke='%23e2b75c' stroke-width='0.95' opacity='0.14'/%3E%3Cpath d='M34 18 L50 34 L34 50 L18 34 Z' fill='none' stroke='%23e2b75c' stroke-width='0.8' opacity='0.11'/%3E%3C/svg%3E"),
+        #22090e;
+    }
+    .chapter {
+      padding: 4rem 2.8rem;
+      border-bottom: 1px solid rgba(226,183,92,0.22);
+      text-align: center;
+    }
+    .chapter-tag { font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.26em; color: #e2b75c; text-transform: uppercase; }
+    .chapter h2 { font-family: "Cinzel", serif; font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0.4rem 0 1.4rem; color: #faf0e1; }
+    .arch-name {
+      padding: 1.8rem 1.2rem;
+      border: 1px solid rgba(226,183,92,0.4);
+      border-radius: 999px 999px 10px 10px;
+      background: rgba(34, 9, 14, 0.78);
+      max-width: 380px;
+      margin: 0 auto 1.2rem;
+    }
+    .arch-name h3 { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 2rem; color: #f6d992; margin: 0; }
+    .arch-name p { font-size: 0.88rem; color: #d8c1b0; margin: 0.4rem 0 0; }
+    .event-stack { display: grid; gap: 1.2rem; max-width: 460px; margin: 0 auto; }
+    .event-stack .event-card { padding: 1.6rem; border: 1px solid rgba(226,183,92,0.38); background: rgba(18,5,8,0.55); }
+    .event-stack .event-card h3 { font-family: "Cinzel", serif; color: #f6d992; margin: 0 0 0.4rem; }
+    .event-stack .event-meta { margin: 0.2rem 0; color: #e3cec0; font-size: 0.9rem; }
+    .event-stack .btn { display: inline-block; margin-top: 0.85rem; padding: 0.5rem 1.2rem; border: 1px solid #e2b75c; color: #f6d992; text-decoration: none; font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.12em; }
+    .countdown-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 400px; margin: 1.5rem auto 0; }
+    .countdown-row div { border: 1px solid rgba(226,183,92,0.45); padding: 0.75rem 0.25rem; }
+    .countdown-row strong { display: block; font-family: "Cinzel", serif; font-size: 1.5rem; color: #f6d992; }
+    .countdown-row span { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: #d8c1b0; }
+    .rsvp-palace { max-width: 460px; margin: 0 auto; text-align: left; display: grid; gap: 0.9rem; }
+    .rsvp-palace label { display: block; font-family: "Cinzel", serif; font-size: 0.72rem; letter-spacing: 0.14em; color: #f6d992; margin-bottom: 0.25rem; }
+    .rsvp-palace input, .rsvp-palace select, .rsvp-palace textarea {
+      width: 100%; padding: 0.7rem 0.85rem; background: rgba(18,5,8,0.65); border: 1px solid rgba(226,183,92,0.42); color: #faf0e1;
+    }
+    .wishes-list { max-width: 460px; margin: 1.5rem auto 0; text-align: left; display: grid; gap: 0.75rem; }
+    .wish-item { border: 1px solid rgba(226,183,92,0.28); padding: 0.9rem 1rem; background: rgba(18,5,8,0.45); }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .wish-badge { color: #f6d992; font-size: 0.7rem; font-family: "Cinzel", serif; }
+    .wish-item p { margin: 0.25rem 0 0; font-size: 0.86rem; color: #dfd0c4; }
+    .gift-card { border: 1px solid rgba(226,183,92,0.42); padding: 1.3rem; max-width: 380px; margin: 0 auto 0.9rem; background: rgba(18,5,8,0.55); }
+    .gift-number { font-family: "Cinzel", serif; font-size: 1.35rem; color: #f6d992; margin: 0.3rem 0; }
+    .gift-card button { padding: 0.45rem 1.1rem; border: 1px solid #e2b75c; background: transparent; color: #f6d992; cursor: pointer; font-family: "Cinzel", serif; font-size: 0.7rem; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #e2b75c; color: #21070b; padding: 0.65rem 1.2rem; font-weight: 700; font-size: 0.8rem; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 200; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; }
+    .scroll-progress-bar { height: 100%; background: #e2b75c; transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 900px) {
+      .palace { grid-template-columns: 1fr; }
+      .pillar { position: relative; height: 78dvh; border-right: none; border-bottom: 1px solid #e2b75c; }
+      .chapter { padding: 3rem 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+
+  <!-- Split Velvet Songket Curtain -->
+  <div id="cover-overlay" class="curtain-wrap" role="dialog" aria-modal="true">
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+    <div class="curtain-center">
+      <p style="margin:0;font-size:0.72rem;letter-spacing:0.22em;color:#e2b75c;text-transform:uppercase;">{{subtitle}}</p>
+      <h2 class="palace-title" style="font-size:2.1rem;">{{coupleShort}}</h2>
+      <p style="margin:0;font-size:0.86rem;color:#d8c1b0;">{{eventDateLabel}}</p>
+      <p style="margin:1.2rem 0 0;font-size:0.76rem;color:#cbb09d;">Kepada Yth.</p>
+      <strong id="guest-name" style="display:block;font-size:1.1rem;color:#faf0e1;">Tamu Undangan</strong>
+      <button id="open-invitation" type="button" class="palace-btn">Buka Tirai</button>
+    </div>
+  </div>
+
+  <div class="palace">
+    <aside class="pillar">
+      <img src="{{coverImage}}" data-parallax-bg="0.3" alt="{{coupleShort}}">
+      <div class="pillar-scrim"></div>
+      <div class="pillar-copy">
+        <span class="chapter-tag">{{subtitle}}</span>
+        <h1>{{coupleShort}}</h1>
+        <p style="margin:0;color:#e8d3c1;font-size:0.95rem;">{{eventDateLabel}} · {{primaryVenue}}</p>
+        <div id="countdown" class="countdown-row" data-target="{{countdownIso}}" style="margin-inline:0;">
+          <div><strong data-unit="days">00</strong><span>Hari</span></div>
+          <div><strong data-unit="hours">00</strong><span>Jam</span></div>
+          <div><strong data-unit="minutes">00</strong><span>Min</span></div>
+          <div><strong data-unit="seconds">00</strong><span>Dtk</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="scroll-col">
+      <section class="chapter">
+        <div class="chapter-tag">Bab I · Doa</div>
+        <h2>Salam &amp; Restu</h2>
+        <p style="max-width:44ch;margin:0 auto 1.2rem;color:#e2cfbf;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;">“{{quoteText}}”</p>
+        <small style="letter-spacing:0.18em;text-transform:uppercase;color:#e2b75c;">{{quoteSource}}</small>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-tag">Bab II · Mempelai</div>
+        <h2>Yang Berbahagia</h2>
+        <p style="max-width:46ch;margin:0 auto 2rem;color:#d8c1b0;font-size:0.92rem;">{{openingNote}}</p>
+        <div class="arch-name"><h3>{{groomName}}</h3><p>{{groomParents}}</p></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.4rem;color:#e2b75c;margin:0.4rem 0 1rem;">&amp;</div>
+        <div class="arch-name"><h3>{{brideName}}</h3><p>{{brideParents}}</p></div>
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-tag">Bab III · Majelis</div>
+        <h2>Rangkaian Acara</h2>
+        <div class="event-stack">{{eventsHtml}}</div>
+        {{calendarBtn}}
+        {{liveStreamSection}}
+      </section>
+
+      <section class="chapter">
+        <div class="chapter-tag">Bab IV · Konfirmasi</div>
+        <h2>RSVP &amp; Ucapan</h2>
+        <form id="rsvp-form" class="rsvp-palace" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+          <input type="hidden" name="slug" value="{{slug}}">
+          <div><label for="rsvp-name">Nama Lengkap</label><input id="rsvp-name" name="nama" required placeholder="Nama Anda"></div>
+          <div><label for="rsvp-status">Kehadiran</label><select id="rsvp-status" name="kehadiran"><option value="Hadir">InsyaAllah Hadir</option><option value="Tidak Hadir">Belum Bisa Hadir</option><option value="Ragu-ragu">Masih Ragu</option></select></div>
+          <div><label for="rsvp-count">Jumlah Tamu</label><select id="rsvp-count" name="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option></select></div>
+          <div><label for="rsvp-wish">Doa &amp; Ucapan</label><textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Tulis doa terbaik..."></textarea></div>
+          <button type="submit" class="palace-btn" style="width:100%;">Kirim RSVP</button>
+        </form>
+        <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+      </section>
+
+      <footer class="chapter" style="border-bottom:none;font-size:0.8rem;color:#c9b09f;">
+        Undangan Kerajaan oleh <a href="/" style="color:#f6d992;">{{brandName}}</a>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>

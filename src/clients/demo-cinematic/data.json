@@ -80,5 +80,6 @@
       "kehadiran": "Hadir",
       "ucapan": "Keren banget undangannya! Selamat untuk Rizal & Tari, semoga langgeng selalu."
     }
-  ]
+  ],
+  "template": "cinema-reel.html"
 }

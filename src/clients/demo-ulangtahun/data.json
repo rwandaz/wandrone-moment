@@ -35,9 +35,17 @@
     }
   ],
   "story": [],
-  "gallery": ["/assets/photo-ivory.jpg", "/assets/photo-korean.jpg"],
+  "gallery": [
+    "/assets/photo-ivory.jpg",
+    "/assets/photo-korean.jpg"
+  ],
   "gifts": [],
   "initialWishes": [
-    { "nama": "Dinda & Circle", "kehadiran": "Hadir", "ucapan": "Happy sweet 17 Kayla!! Pasti datang dong!" }
-  ]
+    {
+      "nama": "Dinda & Circle",
+      "kehadiran": "Hadir",
+      "ucapan": "Happy sweet 17 Kayla!! Pasti datang dong!"
+    }
+  ],
+  "template": "korean-studio.html"
 }

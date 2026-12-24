@@ -35,9 +35,17 @@
     }
   ],
   "story": [],
-  "gallery": ["/assets/photo-gazette.jpg", "/assets/photo-cinematic.jpg"],
+  "gallery": [
+    "/assets/photo-gazette.jpg",
+    "/assets/photo-cinematic.jpg"
+  ],
   "gifts": [],
   "initialWishes": [
-    { "nama": "Geng Lab Komputer", "kehadiran": "Hadir", "ucapan": "Congrats bro!! Akhirnya lulus juga, sukses terus karier ke depannya!" }
-  ]
+    {
+      "nama": "Geng Lab Komputer",
+      "kehadiran": "Hadir",
+      "ucapan": "Congrats bro!! Akhirnya lulus juga, sukses terus karier ke depannya!"
+    }
+  ],
+  "template": "wedding-gazette.html"
 }

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f4ebe0; color: #3d2116; font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.7; overflow-x: clip; }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .pill-nav {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      gap: 0.35rem;
+      background: rgba(252,247,240,0.92);
+      border: 1px solid rgba(166,75,48,0.28);
+      padding: 0.35rem 0.45rem;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+    }
+    .pill-nav a { text-decoration: none; font-size: 0.72rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 999px; color: #6e3522; }
+    .pill-nav a:hover { background: #a64b30; color: #fff8f0; }
+    .villa-hero {
+      min-height: 96dvh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5.5rem 1.5rem 3.5rem;
+      overflow: hidden;
+    }
+    .villa-hero-bg {
+      position: absolute;
+      inset: -14% 0;
+      width: 100%;
+      height: 128%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .villa-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(61,33,22,0.22), rgba(61,33,22,0.68));
+    }
+    .villa-arch-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 500px);
+      background: rgba(252,246,238,0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 260px 260px 28px 28px;
+      padding: 4.5rem 2rem 2.6rem;
+      text-align: center;
+      border: 1px solid rgba(166,75,48,0.35);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.28);
+    }
+    .villa-arch-card h1 { font-family: "Cormorant Infant", serif; font-size: clamp(2.5rem, 6vw, 3.8rem); margin: 0.25rem 0; color: #7e341e; line-height: 1; }
+    .wave { display: block; width: 100%; height: 48px; }
+    .sand-band { padding: 4rem 1.5rem; background: #9c4b32; color: #fff6ed; text-align: center; }
+    .cream-band { padding: 4.5rem 1.5rem; max-width: 960px; margin: 0 auto; text-align: center; }
+    .cream-band h2, .sand-band h2 { font-family: "Cormorant Infant", serif; font-size: clamp(2rem, 4.5vw, 3rem); margin: 0 0 1rem; font-style: italic; }
+    .resort-events { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; margin-top: 2rem; }
+    .resort-events .event-card { background: #fff9f2; border: 1px solid rgba(166,75,48,0.28); border-radius: 24px; padding: 2rem 1.5rem; }
+    .resort-events .event-card h3 { font-family: "Cormorant Infant", serif; font-size: 1.8rem; color: #9c4b32; margin: 0 0 0.4rem; }
+    .resort-events .event-meta { margin: 0.15rem 0; font-size: 0.92rem; color: #6c4a3c; }
+    .resort-events .btn { display: inline-block; margin-top: 0.9rem; padding: 0.55rem 1.3rem; border-radius: 999px; background: #9c4b32; color: #fff6ed; text-decoration: none; font-size: 0.8rem; font-weight: 600; }
+    .rsvp-pill { max-width: 540px; margin: 1.5rem auto 0; background: #fff9f2; border-radius: 28px; padding: 2rem 1.6rem; border: 1px solid rgba(166,75,48,0.25); text-align: left; display: grid; gap: 0.9rem; }
+    .rsvp-pill input, .rsvp-pill select, .rsvp-pill textarea { width: 100%; padding: 0.72rem 1rem; border-radius: 16px; border: 1px solid rgba(166,75,48,0.3); background: #f8f1e8; }
+    .rsvp-pill button { padding: 0.85rem; border-radius: 999px; border: none; background: #9c4b32; color: #fff6ed; font-weight: 700; cursor: pointer; }
+    .wishes-list { max-width: 540px; margin: 1.5rem auto 0; text-align: left; display: grid; gap: 0.75rem; }
+    .wish-item { background: #fff9f2; border-radius: 18px; padding: 1rem 1.2rem; border: 1px solid rgba(166,75,48,0.18); }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .wish-badge { background: #ebd5c5; color: #7e341e; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+    .wish-item p { margin: 0.25rem 0 0; font-size: 0.88rem; color: #6c4a3c; }
+    .countdown-pill { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 1.3rem; }
+    .countdown-pill div { background: rgba(166,75,48,0.1); border-radius: 14px; padding: 0.55rem 0.2rem; }
+    .countdown-pill strong { display: block; font-family: "Cormorant Infant", serif; font-size: 1.55rem; color: #7e341e; }
+    .countdown-pill span { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em; color: #6c4a3c; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #3d2116; color: #fff6ed; padding: 0.6rem 1.2rem; border-radius: 999px; font-size: 0.8rem; opacity: 0; pointer-events: none; transition: 0.25s ease; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; }
+    .scroll-progress-bar { height: 100%; background: #a64b30; transform-origin: 0 50%; transform: scaleX(0); }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <nav class="pill-nav" aria-label="Navigasi">
+    <a href="#sampul">Home</a>
+    <a href="#acara">Acara</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <section class="villa-hero" id="sampul">
+    <img class="villa-hero-bg" src="{{coverImage}}" data-parallax-bg="0.34" alt="{{coupleShort}}">
+    <div class="villa-hero-scrim"></div>
+    <div class="villa-arch-card">
+      <small style="letter-spacing:0.2em;text-transform:uppercase;color:#9c4b32;font-weight:700;">{{subtitle}}</small>
+      <h1>{{coupleShort}}</h1>
+      <p style="margin:0;color:#6c4a3c;font-size:0.9rem;">{{eventDateLabel}}</p>
+      <p style="margin:0.8rem 0 0;font-size:0.82rem;color:#6c4a3c;">Untuk <strong id="guest-name" style="color:#3d2116;">Tamu Undangan</strong></p>
+      <div id="countdown" class="countdown-pill" data-target="{{countdownIso}}">
+        <div><strong data-unit="days">00</strong><span>Hari</span></div>
+        <div><strong data-unit="hours">00</strong><span>Jam</span></div>
+        <div><strong data-unit="minutes">00</strong><span>Min</span></div>
+        <div><strong data-unit="seconds">00</strong><span>Dtk</span></div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" style="background:#f4ebe0;"><path fill="#9c4b32" d="M0,24 C360,52 1080,-4 1440,24 L1440,48 L0,48 Z"/></svg>
+  <section class="sand-band">
+    <h2 style="max-width:22ch;margin-inline:auto;">“{{quoteText}}”</h2>
+    <p style="margin:0;opacity:0.86;font-size:0.85rem;letter-spacing:0.16em;text-transform:uppercase;">{{quoteSource}}</p>
+  </section>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" style="background:#9c4b32;"><path fill="#f4ebe0" d="M0,24 C360,-4 1080,52 1440,24 L1440,48 L0,48 Z"/></svg>
+
+  <section class="cream-band" id="acara">
+    <h2>Rangkaian Acara</h2>
+    <p style="max-width:52ch;margin:0 auto;color:#6c4a3c;">{{openingNote}}</p>
+    <div class="resort-events">{{eventsHtml}}</div>
+    {{calendarBtn}}
+    {{liveStreamSection}}
+  </section>
+
+  <section class="cream-band" id="rsvp" style="padding-top:1rem;">
+    <h2>RSVP &amp; Ucapan</h2>
+    <form id="rsvp-form" class="rsvp-pill" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+      <input type="hidden" name="slug" value="{{slug}}">
+      <input id="rsvp-name" name="nama" required placeholder="Nama Anda">
+      <select id="rsvp-status" name="kehadiran"><option value="Hadir">Hadir</option><option value="Tidak Hadir">Belum bisa hadir</option><option value="Ragu-ragu">Masih ragu</option></select>
+      <select id="rsvp-count" name="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option></select>
+      <textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Doa &amp; ucapan terbaik..."></textarea>
+      <button type="submit">Kirim Konfirmasi</button>
+    </form>
+    <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+  </section>
+
+  <footer class="cream-band" style="padding-bottom:3.5rem;font-size:0.84rem;color:#6c4a3c;">
+    <a href="/" style="color:#9c4b32;font-weight:700;text-decoration:none;">{{brandName}}</a>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>
