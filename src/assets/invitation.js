@@ -23,44 +23,7 @@
     if (rsvpNameEl && !rsvpNameEl.value) rsvpNameEl.value = guestName;
   }
 
-  // 2. Music player (optional, handles missing audio cleanly)
-  const audioEl = document.getElementById("bg-music");
-  const musicBtn = document.getElementById("music-toggle");
-  let isPlaying = false;
-
-  function updateMusicUI() {
-    if (!musicBtn) return;
-    musicBtn.classList.toggle("is-playing", isPlaying);
-    musicBtn.setAttribute("aria-pressed", String(isPlaying));
-    musicBtn.setAttribute("aria-label", isPlaying ? "Matikan musik" : "Putar musik");
-  }
-
-  function tryPlayMusic() {
-    if (!audioEl || !audioEl.getAttribute("src")) return;
-    audioEl.play().then(() => {
-      isPlaying = true;
-      updateMusicUI();
-    }).catch(() => {
-      isPlaying = false;
-      updateMusicUI();
-    });
-  }
-
-  if (musicBtn) {
-    if (!audioEl || !audioEl.getAttribute("src")) {
-      musicBtn.hidden = true;
-    } else {
-      musicBtn.addEventListener("click", () => {
-        if (isPlaying) {
-          audioEl.pause();
-          isPlaying = false;
-          updateMusicUI();
-        } else {
-          tryPlayMusic();
-        }
-      });
-    }
-  }
+  // 2. Music is handled globally by /assets/music.js (MP3 + built-in Web Audio fallback + Mute toggle)
 
   // 3. Cover overlay open button
   const coverEl = document.getElementById("cover-overlay");
@@ -71,7 +34,6 @@
       openBtn.addEventListener("click", () => {
         coverEl.classList.add("is-hidden");
         body.style.overflow = "";
-        tryPlayMusic();
       });
     }
   }
