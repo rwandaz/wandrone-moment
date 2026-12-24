@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cpath d='M34 4 L64 34 L34 64 L4 34 Z' fill='none' stroke='%23e2b857' stroke-width='0.9' opacity='0.14'/%3E%3Ccircle cx='34' cy='34' r='3' fill='none' stroke='%23e2b857' opacity='0.16'/%3E%3C/svg%3E"),
+        #09211a;
+      color: #f6efe2;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.72;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .gadang-crest {
+      text-align: center;
+      padding: 2.2rem 1rem 1.2rem;
+      border-bottom: 1px solid rgba(226,184,87,0.35);
+    }
+    .gonjong-svg { width: min(260px, 70vw); height: 76px; margin: 0 auto 0.4rem; stroke: #e2b857; fill: none; stroke-width: 1.6; }
+    .gadang-hall {
+      max-width: 1040px;
+      margin: 0 auto;
+      border-inline: 1px solid rgba(226,184,87,0.38);
+      background: rgba(9,33,26,0.72);
+    }
+    .gadang-hero {
+      position: relative;
+      height: 78dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-bottom: 2px solid #e2b857;
+    }
+    .gadang-hero img { position: absolute; inset: -14% 0; width: 100%; height: 128%; object-fit: cover; z-index: 0; }
+    .gadang-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(9,33,26,0.22), rgba(9,33,26,0.88)); }
+    .gadang-title { position: relative; z-index: 2; }
+    .gadang-title h1 { font-family: "Prata", Georgia, serif; font-size: clamp(2.4rem, 6.5vw, 4.6rem); margin: 0.25rem 0; color: #f4d685; font-weight: 400; }
+    .gadang-sec { padding: 4rem clamp(1.4rem, 5vw, 3.2rem); text-align: center; border-bottom: 1px solid rgba(226,184,87,0.25); }
+    .gadang-sec h2 { font-family: "Prata", serif; font-weight: 400; font-size: clamp(1.75rem, 3.6vw, 2.5rem); color: #f4d685; margin: 0 0 1rem; }
+    .petuah-band { background: #10352a; padding: 3rem 2rem; border-bottom: 1px solid rgba(226,184,87,0.35); text-align: center; }
+    .marapulai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 2rem; }
+    .marapulai-box { border: 1px solid #e2b857; padding: 2rem 1.4rem; background: rgba(7,25,20,0.68); }
+    .marapulai-box h3 { font-family: "Prata", serif; font-size: 1.65rem; color: #f4d685; margin: 0 0 0.4rem; font-weight: 400; }
+    .event-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; margin-top: 1.6rem; }
+    .event-stack .event-card { border: 1px solid rgba(226,184,87,0.5); padding: 1.8rem 1.3rem; background: rgba(7,25,20,0.68); }
+    .event-stack .event-card h3 { font-family: "Prata", serif; color: #f4d685; margin: 0 0 0.35rem; font-weight: 400; }
+    .event-stack .event-meta { margin: 0.15rem 0; color: #cfe0d6; font-size: 0.9rem; }
+    .event-stack .btn { display: inline-block; margin-top: 0.9rem; padding: 0.52rem 1.3rem; border: 1px solid #e2b857; color: #f4d685; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; }
+    .countdown-minang { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; max-width: 420px; margin: 1.4rem auto 0; }
+    .countdown-minang div { border: 1px solid rgba(226,184,87,0.5); padding: 0.6rem 0.25rem; background: rgba(9,33,26,0.55); }
+    .countdown-minang strong { display: block; font-family: "Prata", serif; font-size: 1.6rem; color: #f4d685; }
+    .countdown-minang span { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: #cfe0d6; }
+    .minang-form { max-width: 520px; margin: 1.5rem auto 0; text-align: left; display: grid; gap: 0.95rem; }
+    .minang-form input, .minang-form select, .minang-form textarea { width: 100%; padding: 0.74rem 0.9rem; background: rgba(7,25,20,0.8); border: 1px solid rgba(226,184,87,0.45); color: #f6efe2; }
+    .minang-btn { padding: 0.85rem; background: #e2b857; color: #09211a; border: none; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+    .wishes-list { max-width: 520px; margin: 1.6rem auto 0; text-align: left; display: grid; gap: 0.8rem; }
+    .wish-item { border: 1px solid rgba(226,184,87,0.28); padding: 0.95rem 1.1rem; background: rgba(7,25,20,0.65); }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
+    .wish-badge { color: #f4d685; font-size: 0.7rem; }
+    .wish-item p { margin: 0.25rem 0 0; font-size: 0.88rem; color: #cfe0d6; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #e2b857; color: #09211a; padding: 0.6rem 1.2rem; font-weight: 700; font-size: 0.8rem; opacity: 0; pointer-events: none; transition: 0.25s ease; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; }
+    .scroll-progress-bar { height: 100%; background: #e2b857; transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 720px) { .marapulai-grid { grid-template-columns: 1fr; } .gadang-hall { border-inline: none; } }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <div class="gadang-hall">
+    <header class="gadang-crest">
+      <svg class="gonjong-svg" viewBox="0 0 260 76" aria-hidden="true">
+        <path d="M12 68 C58 60, 82 28, 92 6 C98 34, 114 48, 130 50 C146 48, 162 34, 168 6 C178 28, 202 60, 248 68 C196 62, 162 64, 130 66 C98 64, 64 62, 12 68 Z"/>
+      </svg>
+      <p style="margin:0;letter-spacing:0.24em;text-transform:uppercase;font-size:0.72rem;color:#e2b857;">{{subtitle}} · Kepada <span id="guest-name">Tamu Undangan</span></p>
+    </header>
+
+    <section class="gadang-hero">
+      <img src="{{coverImage}}" data-parallax-bg="0.36" alt="{{coupleShort}}">
+      <div class="gadang-scrim"></div>
+      <div class="gadang-title">
+        <h1>{{coupleShort}}</h1>
+        <p style="margin:0;color:#e8dcc5;letter-spacing:0.14em;font-size:0.88rem;text-transform:uppercase;">{{eventDateLabel}}</p>
+        <div id="countdown" class="countdown-minang" data-target="{{countdownIso}}">
+          <div><strong data-unit="days">00</strong><span>Hari</span></div>
+          <div><strong data-unit="hours">00</strong><span>Jam</span></div>
+          <div><strong data-unit="minutes">00</strong><span>Min</span></div>
+          <div><strong data-unit="seconds">00</strong><span>Dtk</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="petuah-band">
+      <p style="max-width:56ch;margin:0 auto;font-family:'Prata',serif;font-size:1.25rem;color:#f4d685;">“{{quoteText}}”</p>
+      <small style="display:block;margin-top:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:#b8ccb9;">{{quoteSource}}</small>
+    </section>
+
+    <section class="gadang-sec">
+      <h2>Marapulai &amp; Anak Daro</h2>
+      <p style="max-width:56ch;margin:0 auto;color:#cfe0d6;">{{openingNote}}</p>
+      <div class="marapulai-grid">
+        <div class="marapulai-box"><h3>{{groomName}}</h3><p style="margin:0;color:#cfe0d6;font-size:0.9rem;">{{groomParents}}</p></div>
+        <div class="marapulai-box"><h3>{{brideName}}</h3><p style="margin:0;color:#cfe0d6;font-size:0.9rem;">{{brideParents}}</p></div>
+      </div>
+    </section>
+
+    <section class="gadang-sec">
+      <h2>Alekan &amp; Lokasi</h2>
+      <div class="event-stack">{{eventsHtml}}</div>
+      {{calendarBtn}}
+      {{liveStreamSection}}
+    </section>
+
+    <section class="gadang-sec" id="rsvp">
+      <h2>RSVP &amp; Doa</h2>
+      <form id="rsvp-form" class="minang-form" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+        <input type="hidden" name="slug" value="{{slug}}">
+        <input id="rsvp-name" name="nama" required placeholder="Nama Lengkap">
+        <select id="rsvp-status" name="kehadiran"><option value="Hadir">InsyaAllah Hadir</option><option value="Tidak Hadir">Maaf Belum Bisa Hadir</option><option value="Ragu-ragu">Masih Ragu</option></select>
+        <select id="rsvp-count" name="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option></select>
+        <textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Tulis doa terbaik..."></textarea>
+        <button type="submit" class="minang-btn">Kirim Konfirmasi</button>
+      </form>
+      <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+    </section>
+
+    <footer class="gadang-sec" style="border-bottom:none;font-size:0.82rem;color:#b8ccb9;">
+      <a href="/" style="color:#f4d685;text-decoration:none;">{{brandName}}</a>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>

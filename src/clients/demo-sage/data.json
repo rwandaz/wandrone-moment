@@ -80,5 +80,6 @@
       "kehadiran": "Hadir",
       "ucapan": "Barakallahu lakuma wa baraka ‘alaikuma! Lancar sampai hari H ya Nadia & Fajar."
     }
-  ]
+  ],
+  "template": "botanical-greenhouse.html"
 }

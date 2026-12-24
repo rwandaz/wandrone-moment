@@ -90,5 +90,6 @@
       "kehadiran": "Hadir",
       "ucapan": "Sugeng mangayu bagya Dimas & Kirana. Mugi dados kaluwarga ingkang ayem tentrem lan langgeng."
     }
-  ]
+  ],
+  "template": "jawa-pendopo.html"
 }

@@ -40,12 +40,28 @@
     }
   ],
   "story": [
-    { "year": "2024", "title": "Awal Kenalan", "text": "Bertemu di lingkungan kerja dan mulai sering berbagi cerita tentang masa depan." },
-    { "year": "2027", "title": "Mengikat Niat", "text": "Melangkah ke tahap khitbah bersama restu kedua orang tua." }
+    {
+      "year": "2024",
+      "title": "Awal Kenalan",
+      "text": "Bertemu di lingkungan kerja dan mulai sering berbagi cerita tentang masa depan."
+    },
+    {
+      "year": "2027",
+      "title": "Mengikat Niat",
+      "text": "Melangkah ke tahap khitbah bersama restu kedua orang tua."
+    }
   ],
-  "gallery": ["/assets/photo-sunda.jpg", "/assets/photo-ivory.jpg"],
+  "gallery": [
+    "/assets/photo-sunda.jpg",
+    "/assets/photo-ivory.jpg"
+  ],
   "gifts": [],
   "initialWishes": [
-    { "nama": "Keluarga Bandung", "kehadiran": "Hadir", "ucapan": "Selamat lamaran Farhan & Citra! Lancar sampai hari pernikahan." }
-  ]
+    {
+      "nama": "Keluarga Bandung",
+      "kehadiran": "Hadir",
+      "ucapan": "Selamat lamaran Farhan & Citra! Lancar sampai hari pernikahan."
+    }
+  ],
+  "template": "sunda-priangan.html"
 }

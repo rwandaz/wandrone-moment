@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{robotsMeta}}
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{metaDescription}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{metaDescription}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #e9dcc4;
+      color: #342214;
+      font-family: "Lora", Georgia, serif;
+      line-height: 1.75;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    /* Pendopo Double-Framed Manuscript */
+    .manuscript {
+      width: min(100% - 1.5rem, 1000px);
+      margin: 1.5rem auto;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cellipse cx='16' cy='16' rx='11' ry='7.5' transform='rotate(45 16 16)' fill='none' stroke='%236b4827' stroke-width='0.95' opacity='0.14'/%3E%3Cellipse cx='40' cy='16' rx='11' ry='7.5' transform='rotate(-45 40 16)' fill='none' stroke='%236b4827' stroke-width='0.95' opacity='0.14'/%3E%3Cellipse cx='16' cy='40' rx='11' ry='7.5' transform='rotate(-45 16 40)' fill='none' stroke='%236b4827' stroke-width='0.95' opacity='0.14'/%3E%3Cellipse cx='40' cy='40' rx='11' ry='7.5' transform='rotate(45 40 40)' fill='none' stroke='%236b4827' stroke-width='0.95' opacity='0.14'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%238c6230' opacity='0.18'/%3E%3C/svg%3E"),
+        #f8f1e4;
+      border: 2px solid #5a3c22;
+      outline: 1px solid #8c6230;
+      outline-offset: -10px;
+      box-shadow: 0 28px 64px rgba(52,34,20,0.22);
+    }
+    .pendopo-hero {
+      position: relative;
+      min-height: 82dvh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 4rem 1.8rem;
+      border-bottom: 1px solid #8c6230;
+    }
+    .pendopo-hero img {
+      position: absolute;
+      inset: -14% 0;
+      width: 100%;
+      height: 128%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .pendopo-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(46,29,16,0.34), rgba(46,29,16,0.74));
+    }
+    .gunungan-box {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      color: #fdf6e9;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(232,199,134,0.65);
+      background: rgba(42,26,14,0.68);
+      backdrop-filter: blur(6px);
+    }
+    .gunungan-svg { width: 58px; height: 74px; margin: 0 auto 0.8rem; stroke: #e8c786; fill: none; stroke-width: 1.4; }
+    .gunungan-box h1 { font-family: "Playfair Display", serif; font-size: clamp(2.4rem, 6vw, 3.8rem); margin: 0.2rem 0; font-weight: 600; color: #f6dfad; }
+    .jawa-sec { padding: 3.8rem clamp(1.5rem, 5vw, 3.5rem); text-align: center; border-bottom: 1px solid rgba(90,60,34,0.28); }
+    .jawa-sec h2 { font-family: "Playfair Display", serif; font-size: clamp(1.85rem, 3.8vw, 2.6rem); margin: 0 0 0.8rem; color: #4d321c; font-style: italic; }
+    .sogan-rule { width: 120px; height: 1px; background: #8c6230; margin: 0 auto 1.4rem; }
+    .pranata-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; margin-top: 2rem; }
+    .pranata-card { border: 1px solid #8c6230; padding: 1.8rem 1.4rem; background: rgba(252,247,238,0.85); }
+    .pranata-card h3 { font-family: "Playfair Display", serif; color: #5a3c22; margin: 0 0 0.35rem; font-size: 1.6rem; }
+    .event-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; margin-top: 1.8rem; }
+    .event-stack .event-card { border: 1px solid #8c6230; padding: 1.8rem 1.4rem; background: rgba(252,247,238,0.88); }
+    .event-stack .event-card h3 { font-family: "Playfair Display", serif; color: #4d321c; margin: 0 0 0.4rem; }
+    .event-stack .event-meta { margin: 0.18rem 0; font-size: 0.92rem; color: #64472e; }
+    .event-stack .btn { display: inline-block; margin-top: 0.9rem; padding: 0.5rem 1.3rem; border: 1px solid #5a3c22; background: #5a3c22; color: #fdf6e9; text-decoration: none; font-size: 0.8rem; }
+    .countdown-jawa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: 1.4rem; }
+    .countdown-jawa div { border: 1px solid rgba(232,199,134,0.55); padding: 0.55rem 0.2rem; }
+    .countdown-jawa strong { display: block; font-family: "Playfair Display", serif; font-size: 1.6rem; color: #f6dfad; }
+    .countdown-jawa span { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: #ebd9b8; }
+    .jawa-form { max-width: 520px; margin: 1.6rem auto 0; text-align: left; display: grid; gap: 0.95rem; }
+    .jawa-form label { display: block; font-size: 0.82rem; font-weight: 600; color: #4d321c; margin-bottom: 0.25rem; }
+    .jawa-form input, .jawa-form select, .jawa-form textarea { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid #8c6230; background: #fffbf4; }
+    .jawa-btn { padding: 0.85rem; border: 1px solid #4d321c; background: #4d321c; color: #fdf6e9; font-family: "Playfair Display", serif; font-size: 1rem; cursor: pointer; }
+    .wishes-list { max-width: 520px; margin: 1.6rem auto 0; text-align: left; display: grid; gap: 0.8rem; }
+    .wish-item { border: 1px solid rgba(90,60,34,0.35); padding: 0.95rem 1.1rem; background: #fffbf4; }
+    .wish-head { display: flex; justify-content: space-between; font-size: 0.9rem; }
+    .wish-badge { color: #7a5228; font-style: italic; font-size: 0.78rem; }
+    .wish-item p { margin: 0.25rem 0 0; font-size: 0.88rem; color: #5b4029; }
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 16px); background: #4d321c; color: #fdf6e9; padding: 0.6rem 1.2rem; font-size: 0.8rem; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 200; }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; }
+    .scroll-progress-bar { height: 100%; background: #8c6230; transform-origin: 0 50%; transform: scaleX(0); }
+    @media (max-width: 720px) { .pranata-grid { grid-template-columns: 1fr; } .manuscript { width: 100%; margin: 0; border-inline: none; } }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <article class="manuscript">
+    <section class="pendopo-hero">
+      <img src="{{coverImage}}" data-parallax-bg="0.34" alt="{{coupleShort}}">
+      <div class="pendopo-scrim"></div>
+      <div class="gunungan-box">
+        <svg class="gunungan-svg" viewBox="0 0 60 80" aria-hidden="true">
+          <path d="M30 4 C38 22, 50 38, 54 62 C42 58, 36 62, 30 62 C24 62, 18 58, 6 62 C10 38, 22 22, 30 4 Z"/>
+          <line x1="30" y1="12" x2="30" y2="62"/>
+          <path d="M18 44 Q30 34 42 44 M21 30 Q30 22 39 30"/>
+        </svg>
+        <p style="margin:0;letter-spacing:0.2em;text-transform:uppercase;font-size:0.72rem;color:#e8c786;">{{subtitle}}</p>
+        <h1>{{coupleShort}}</h1>
+        <p style="margin:0;font-size:0.9rem;color:#f1e2c5;">{{eventDateLabel}} · Kepada <strong id="guest-name">Tamu Undangan</strong></p>
+        <div id="countdown" class="countdown-jawa" data-target="{{countdownIso}}">
+          <div><strong data-unit="days">00</strong><span>Dina</span></div>
+          <div><strong data-unit="hours">00</strong><span>Jam</span></div>
+          <div><strong data-unit="minutes">00</strong><span>Menit</span></div>
+          <div><strong data-unit="seconds">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jawa-sec">
+      <h2>Salam &amp; Pangestu</h2>
+      <div class="sogan-rule"></div>
+      <p style="max-width:56ch;margin:0 auto;font-style:italic;font-size:1.15rem;">“{{quoteText}}”</p>
+      <small style="display:block;margin-top:0.8rem;letter-spacing:0.16em;text-transform:uppercase;color:#7a5228;">{{quoteSource}}</small>
+    </section>
+
+    <section class="jawa-sec">
+      <h2>Manten Kekalih</h2>
+      <div class="sogan-rule"></div>
+      <p style="max-width:58ch;margin:0 auto;color:#5b4029;">{{openingNote}}</p>
+      <div class="pranata-grid">
+        <div class="pranata-card"><h3>{{groomName}}</h3><p style="margin:0;color:#64472e;font-size:0.9rem;">{{groomParents}}</p></div>
+        <div class="pranata-card"><h3>{{brideName}}</h3><p style="margin:0;color:#64472e;font-size:0.9rem;">{{brideParents}}</p></div>
+      </div>
+    </section>
+
+    <section class="jawa-sec">
+      <h2>Pranata Adicara</h2>
+      <div class="sogan-rule"></div>
+      <div class="event-stack">{{eventsHtml}}</div>
+      {{calendarBtn}}
+      {{liveStreamSection}}
+    </section>
+
+    <section class="jawa-sec" id="rsvp">
+      <h2>Wangsulan &amp; Pangestu</h2>
+      <div class="sogan-rule"></div>
+      <form id="rsvp-form" class="jawa-form" name="rsvp" data-sheets-url="{{googleSheetsUrl}}" data-wa-fallback="{{rsvpWhatsapp}}">
+        <input type="hidden" name="slug" value="{{slug}}">
+        <div><label for="rsvp-name">Asma / Nama Lengkap</label><input id="rsvp-name" name="nama" required placeholder="Nama panjenengan"></div>
+        <div><label for="rsvp-status">Konfirmasi Rawuh</label><select id="rsvp-status" name="kehadiran"><option value="Hadir">InsyaAllah Rawuh</option><option value="Tidak Hadir">Nyuwun Pangapunten Dereng Saged</option><option value="Ragu-ragu">Dereng Temtu</option></select></div>
+        <div><label for="rsvp-count">Jumlah Tamu</label><select id="rsvp-count" name="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option></select></div>
+        <div><label for="rsvp-wish">Doa &amp; Ucapan</label><textarea id="rsvp-wish" name="ucapan" rows="3" required placeholder="Serat pangestu panjenengan..."></textarea></div>
+        <button type="submit" class="jawa-btn">Kirim Wangsulan</button>
+      </form>
+      <div id="wishes-list" class="wishes-list">{{initialWishesHtml}}</div>
+    </section>
+
+    <footer class="jawa-sec" style="border-bottom:none;font-size:0.84rem;color:#6b4d34;">
+      Serat Ulem Digital dening <a href="/" style="color:#4d321c;font-weight:700;">{{brandName}}</a>
+    </footer>
+  </article>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/assets/invitation.js" defer></script>
+  <script src="/assets/parallax.js" defer></script>
+</body>
+</html>

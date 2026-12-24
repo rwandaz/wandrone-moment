@@ -90,5 +90,6 @@
       "kehadiran": "Hadir",
       "ucapan": "Selamat menempuh hidup baru Raka & Aulia! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah."
     }
-  ]
+  ],
+  "template": "atelier-vogue.html"
 }
